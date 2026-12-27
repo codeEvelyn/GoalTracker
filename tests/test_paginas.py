@@ -1,5 +1,7 @@
 """Testes das páginas: o que a pessoa vê e o que acontece ao enviar formulários."""
 
+import re
+
 import pytest
 
 from app import repositorio
@@ -266,3 +268,29 @@ def test_radar_sem_chave_explica_como_ligar(cliente, monkeypatch):
     monkeypatch.setattr("app.rotas.radar.CHAVE_DO_YOUTUBE", "")
 
     assert "Como ligar o radar" in cliente.get("/metas/livros/radar?nicho=python").text
+
+
+# ---------- Aparência ----------
+
+
+def test_links_tem_a_cor_do_painel_mesmo_sem_classe(cliente):
+    """Já aconteceu de um link novo aparecer com o azul padrão do navegador."""
+    css = cliente.get("/static/estilo.css").text
+
+    assert re.search(r"^a \{ color: inherit;", css, re.MULTILINE)
+
+
+def test_galeria_explica_a_falta_do_grafico(cliente, conexao, livros):
+    assert "Ainda sem gráfico" in cliente.get("/?ver=galeria").text
+
+    dados = {"valor": "5", "dia": "2027-07-01", "modo": "total"}
+    cliente.post("/metas/livros/registros", data=dados)
+    assert "Ainda sem gráfico" not in cliente.get("/?ver=galeria").text
+
+
+def test_check_sem_habitos_nao_fala_em_editar(cliente, conexao):
+    assert "Editar hábitos" in cliente.get("/semana").text
+
+    conexao.execute("DELETE FROM habitos")
+    assert "Novo hábito" in cliente.get("/semana").text
+    assert "Editar hábitos" not in cliente.get("/semana").text

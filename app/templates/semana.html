@@ -50,7 +50,7 @@
 {% endif %}
 
 <details id="editar-habitos" {% if not linhas %}open{% endif %}>
-  <summary>Editar hábitos</summary>
+  <summary>{{ "Editar hábitos" if linhas else "Novo hábito" }}</summary>
   <ul class="plano">
     {% for linha in linhas %}
     <li>
@@ -71,6 +71,6 @@
     </label>
     <button class="botao secundario" type="submit">Salvar</button>
   </form>
-  <p class="nota">Para mudar a frequência, salve de novo com o mesmo nome.</p>
+  {% if linhas %}<p class="nota">Para mudar a frequência, salve de novo com o mesmo nome.</p>{% endif %}
 </details>
 {% endblock %}

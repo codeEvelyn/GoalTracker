@@ -41,7 +41,7 @@
         {% endfor %}
       </select>
       <noscript><button class="botao secundario" type="submit">Mudar</button></noscript>
-      <a class="link suave" href="{{ url_for('pagina_da_meta', slug=escolhida.meta.slug) }}">Abrir meta</a>
+      <a class="suave" href="{{ url_for('pagina_da_meta', slug=escolhida.meta.slug) }}">Abrir meta</a>
     </form>
     <ul>{% for texto in observacoes %}<li>{{ texto }}</li>{% endfor %}</ul>
   </div>

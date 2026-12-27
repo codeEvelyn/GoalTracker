@@ -47,7 +47,7 @@
   {% endif %}
   {% if meta.link %}
   <dt>{{ icone("link") }} Link</dt>
-  <dd class="corta"><a class="link" href="{{ meta.link }}" target="_blank" rel="noopener noreferrer">{{ meta.link }}</a></dd>
+  <dd class="corta"><a href="{{ meta.link }}" target="_blank" rel="noopener noreferrer">{{ meta.link }}</a></dd>
   {% endif %}
 </dl>
 
@@ -150,7 +150,7 @@
       <li class="suave">Você já usou todas as ideias prontas. Peça outras para a ajudante.</li>
       {% endfor %}
     </ul>
-    {% if ideias %}<p><a class="link" href="{{ url_for('pagina_da_meta', slug=meta.slug) }}?rodada={{ rodada + 1 }}#ideias">Ver outras ideias</a></p>{% endif %}
+    {% if ideias %}<p><a href="{{ url_for('pagina_da_meta', slug=meta.slug) }}?rodada={{ rodada + 1 }}#ideias">Ver outras ideias</a></p>{% endif %}
     {% if meta.categoria == "redes" %}
     <a class="foco" href="{{ url_for('radar', slug=meta.slug) }}">
       {{ icone("radar") }}

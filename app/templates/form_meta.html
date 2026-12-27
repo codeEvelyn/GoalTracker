@@ -10,7 +10,7 @@
 {% set slug_aberto = meta.slug if meta else "" %}
 
 {% block conteudo %}
-{% if not meta %}<p class="acima"><a class="link" href="{{ url_for('nova_meta') }}#modelos">Escolher outro modelo</a></p>{% endif %}
+{% if not meta %}<p class="acima"><a href="{{ url_for('nova_meta') }}#modelos">Escolher outro modelo</a></p>{% endif %}
 
 <form class="campos" method="post" action="{{ url_for('salvar_edicao', slug=meta.slug) if meta else url_for('criar_meta') }}" data-previa="{{ url_for('previa') }}">
   <label class="inteiro">Nome da meta

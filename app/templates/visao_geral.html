@@ -113,7 +113,7 @@
 <h2 class="acima">O que você quer para 2027?</h2>
 <p class="suave">Escreva do seu jeito, uma coisa ou várias. O painel cuida do alvo, do prazo e do ritmo.</p>
 {{ caixa_de_criar() }}
-<p><a class="link suave" href="{{ url_for('nova_meta') }}#modelos">Prefiro escolher um modelo</a></p>
+<p><a class="suave" href="{{ url_for('nova_meta') }}#modelos">Prefiro escolher um modelo</a></p>
 {% endif %}
 
 {# Quem só criou hábitos ainda não tem metas, mas já tem o que marcar hoje. #}
@@ -154,7 +154,7 @@
         <span class="etiqueta">{{ linha.total }} de {{ linha.habito.vezes_por_semana }}</span>
       </li>
       {% else %}
-      <li class="suave">Nenhum hábito ainda. <a href="{{ url_for('semana') }}">Criar o primeiro</a></li>
+      <li class="suave"><span>Nenhum hábito ainda. <a href="{{ url_for('semana') }}">Criar o primeiro</a></span></li>
       {% endfor %}
     </ul>
   </section>

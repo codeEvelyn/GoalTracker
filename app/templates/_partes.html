@@ -61,7 +61,7 @@
           <strong>{{ item.nome }}</strong>{% if item.sugerido %} <span class="etiqueta">Sugestão</span>{% endif %}
           <span class="suave">{{ item.detalhe }}</span>
         </span>
-        <a class="link" href="{{ url_for('editar_meta', slug=item.slug) if item.slug else url_for('semana') ~ '#editar-habitos' }}" aria-label="Editar: {{ item.nome }}">Editar</a>
+        <a href="{{ url_for('editar_meta', slug=item.slug) if item.slug else url_for('semana') ~ '#editar-habitos' }}" aria-label="Editar: {{ item.nome }}">Editar</a>
         {% if criados | length > 1 %}
         <button class="botao-icone" type="submit" name="so" value="{{ item.etiqueta }}" aria-label="Desfazer: {{ item.nome }}" title="Desfazer">{{ icone("lixeira") }}</button>
         {% endif %}
@@ -76,7 +76,7 @@
   <p>“{{ nome }}” continua aqui, porque você já marcou progresso. Para apagar mesmo assim, use Excluir.</p>
   {% endfor %}
   {% if faltou %}
-  <p>Não entendi {% for texto in faltou %}“{{ texto }}”{{ ", " if not loop.last }}{% endfor %}. Tente <a class="link" href="{{ url_for('nova_meta') }}">escrever de outro jeito</a> ou <a class="link" href="{{ url_for('nova_meta') }}#modelos">escolher um modelo</a>.</p>
+  <p>Não entendi {% for texto in faltou %}“{{ texto }}”{{ ", " if not loop.last }}{% endfor %}. Tente <a href="{{ url_for('nova_meta') }}">escrever de outro jeito</a> ou <a href="{{ url_for('nova_meta') }}#modelos">escolher um modelo</a>.</p>
   {% endif %}
 </section>
 {%- endmacro %}
@@ -92,12 +92,14 @@
 
 {# Linha pequena, sem eixos, para os cartões da galeria. #}
 {% macro minigrafico(evolucao) -%}
+{% if evolucao %}
 <svg class="minigrafico" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-  {% if evolucao %}
   <polyline class="linha-plano" points="{{ evolucao.plano }}"/>
   <polyline class="linha-real" points="{{ evolucao.linha }}"/>
-  {% endif %}
 </svg>
+{% else %}
+<div class="minigrafico sem-grafico">Ainda sem gráfico</div>
+{% endif %}
 {%- endmacro %}
 
 

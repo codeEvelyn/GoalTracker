@@ -6,7 +6,7 @@
 {% set slug_aberto = meta.slug %}
 
 {% block conteudo %}
-<p class="frase">Os vídeos mais vistos do YouTube sobre o assunto de <a class="link" href="{{ url_for('pagina_da_meta', slug=meta.slug) }}">{{ meta.nome }}</a>. Use para achar ângulos, não para copiar.</p>
+<p class="frase">Os vídeos mais vistos do YouTube sobre o assunto de <a href="{{ url_for('pagina_da_meta', slug=meta.slug) }}">{{ meta.nome }}</a>. Use para achar ângulos, não para copiar.</p>
 
 <form class="formulario" method="get" data-espera="Buscando…">
   <label class="cresce">Assunto
@@ -25,7 +25,7 @@
 {% if not ligado %}
 <h2>Como ligar o radar</h2>
 <ol class="instrucoes">
-  <li>No <a class="link" href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, crie um projeto e ative a YouTube Data API v3.</li>
+  <li>No <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, crie um projeto e ative a YouTube Data API v3.</li>
   <li>Crie uma chave de API e limite o uso dela a essa API.</li>
   <li>No arquivo <code>.env</code> do projeto, escreva <code>YOUTUBE_API_KEY=</code> seguido da chave e reinicie o app.</li>
 </ol>
@@ -39,7 +39,7 @@
       <p class="suave">{{ video.canal }}<br>
         {% if video.visualizacoes is not none %}{{ video.visualizacoes | numero }} visualizações, {% endif %}{{ video.publicado | data }}</p>
       {% if com_ia %}
-      <a class="link acima-do-cartao" href="{{ url_for('pagina_da_ajudante') }}?pergunta={{ ('Vi que o vídeo “' ~ video.titulo ~ '” faz sucesso no meu nicho. Que versões minhas desse tema ajudariam a meta “' ~ meta.nome ~ '”?') | urlencode }}">Levar para a ajudante</a>
+      <a class="acima-do-cartao" href="{{ url_for('pagina_da_ajudante') }}?pergunta={{ ('Vi que o vídeo “' ~ video.titulo ~ '” faz sucesso no meu nicho. Que versões minhas desse tema ajudariam a meta “' ~ meta.nome ~ '”?') | urlencode }}">Levar para a ajudante</a>
       {% endif %}
     </div>
   </li>
@@ -49,5 +49,5 @@
 <p class="suave">Nenhum vídeo encontrado. Tente um assunto mais amplo ou um período maior.</p>
 {% endif %}
 
-<p class="nota">Os resultados vêm do YouTube e não são guardados pelo painel. Ao usar o radar, valem os <a class="link" href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço do YouTube</a> e a <a class="link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
+<p class="nota">Os resultados vêm do YouTube e não são guardados pelo painel. Ao usar o radar, valem os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço do YouTube</a> e a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
 {% endblock %}
