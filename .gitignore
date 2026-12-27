@@ -1,0 +1,15 @@
+# Segredos e dados pessoais: nunca vão para o GitHub
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Configurações locais de ferramentas
+.claude/
+.vscode/
