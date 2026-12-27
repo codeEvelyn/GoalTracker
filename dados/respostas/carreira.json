@@ -1,0 +1,114 @@
+[
+  {
+    "id": "primeira-vaga",
+    "titulo": "Como conseguir a primeira vaga sem experiência?",
+    "outras": ["primeiro emprego", "vaga júnior", "estágio", "ninguém responde meu currículo", "mudar de carreira"],
+    "texto": "Sem experiência, o que convence é a prova de que você sabe fazer. Um projeto real, bem explicado, responde à dúvida de quem contrata melhor do que uma lista de cursos.",
+    "hoje": "Abra seu melhor projeto e leia o README como se você nunca tivesse visto. Em um minuto, dá para entender o que ele faz e por quê?",
+    "passos": [
+      { "titulo": "Escolher o melhor projeto e melhorar o README", "como": "Problema, decisões, como rodar e o que você faria diferente. Uma imagem da tela ajuda muito." },
+      { "titulo": "Adaptar o currículo para cada tipo de vaga", "como": "Uma página, com as palavras que a vaga usa e o link do projeto no topo." },
+      { "titulo": "Escrever para três pessoas de empresas que me interessam", "como": "Mensagem curta, com uma pergunta sobre o trabalho delas. Não peça vaga na primeira conversa." },
+      { "titulo": "Enviar cinco candidaturas por semana", "como": "Anote empresa, data e resposta. Candidate-se mesmo sem cumprir todos os requisitos." },
+      { "titulo": "Pedir retorno sobre as recusas", "como": "Nem todas respondem, mas uma resposta sincera vale por dez candidaturas." }
+    ],
+    "exemplo": "Quarenta candidaturas sem resposta. Com um projeto bem documentado e três conversas por semana, vieram duas entrevistas em um mês.",
+    "evite": "Enviar o mesmo currículo para cem vagas. E não esconda que está começando: mostre o que você já fez."
+  },
+  {
+    "id": "portfolio",
+    "titulo": "O que colocar no portfólio?",
+    "outras": ["ideia de projeto", "quantos projetos ter", "github vazio", "meus projetos são simples", "projeto para mostrar"],
+    "texto": "Quem avalia um portfólio olha por poucos minutos e quer entender como você pensa. Dois projetos com história ganham de dez repositórios sem explicação.",
+    "hoje": "Escolha um projeto e escreva três frases: qual era o problema, o que você decidiu e o que aprendeu.",
+    "passos": [
+      { "titulo": "Escolher os dois projetos principais", "como": "Prefira os que resolvem algo de verdade e que você sabe explicar sem olhar o código." },
+      { "titulo": "Escrever as decisões de cada um", "como": "Por que este banco e não outro? O que ficou de fora? É isso que perguntam na entrevista." },
+      { "titulo": "Colocar uma imagem ou um vídeo curto", "como": "Muita gente não vai rodar o projeto. Mostre funcionando em até 30 segundos." },
+      { "titulo": "Testar o README em outro computador", "como": "Peça para alguém seguir os passos. Cada dúvida é uma linha que falta." },
+      { "titulo": "Esconder o que está pela metade", "como": "Exercícios de curso podem ficar privados. Destaque só o que representa você hoje." }
+    ],
+    "exemplo": "Este painel é um bom exemplo: tem um problema claro, decisões escritas, testes e uma busca com a qualidade medida.",
+    "evite": "Copiar o projeto do curso sem mudar nada. Quem avalia já viu o mesmo várias vezes."
+  },
+  {
+    "id": "entrevista",
+    "titulo": "Fico com medo de entrevista",
+    "outras": ["me preparar para entrevista de emprego", "travo na entrevista", "teste técnico", "nervosismo no processo seletivo"],
+    "texto": "O nervosismo diminui quando você já contou as mesmas histórias antes. Boa parte das perguntas muda na forma, mas pede as mesmas coisas: um desafio, um erro e um trabalho em equipe.",
+    "hoje": "Conte em voz alta, em um minuto, o projeto de que você mais se orgulha. Grave e ouça uma vez.",
+    "passos": [
+      { "titulo": "Escrever três histórias curtas", "como": "Um problema que resolveu, um erro e uma situação em grupo. Em cada uma: contexto, o que fez e resultado." },
+      { "titulo": "Pesquisar a empresa por 20 minutos", "como": "O que faz, para quem e uma novidade recente. Prepare duas perguntas de verdade." },
+      { "titulo": "Treinar uma entrevista com alguém", "como": "Peça para a pessoa interromper e perguntar \"por quê?\". É aí que se treina o improviso." },
+      { "titulo": "Praticar pensar em voz alta", "como": "Em teste técnico, explicar o raciocínio conta tanto quanto a resposta. Diga o que você tentaria e por quê." },
+      { "titulo": "Anotar tudo logo depois", "como": "As perguntas que travaram viram o treino da próxima." }
+    ],
+    "exemplo": "Para \"fale de um erro\": um projeto parado por excesso de escopo, o corte para três telas e a entrega em duas semanas.",
+    "evite": "Decorar respostas inteiras. Soa artificial e desmonta na primeira pergunta diferente. Dizer \"não sei, mas eu procuraria assim\" é uma boa resposta."
+  },
+  {
+    "id": "networking",
+    "titulo": "Como conhecer gente da área?",
+    "outras": ["networking", "fazer contatos", "linkedin", "eventos e comunidades", "não conheço ninguém"],
+    "texto": "Contato profissional funciona melhor como curiosidade do que como pedido. As pessoas gostam de falar do próprio trabalho quando a pergunta é boa e curta.",
+    "hoje": "Escolha uma pessoa da área e escreva uma pergunta que só ela saberia responder. Envie hoje.",
+    "passos": [
+      { "titulo": "Mandar uma pergunta específica por semana", "como": "\"Vi que você migrou de área. O que faria diferente no primeiro ano?\" é mais fácil de responder do que \"me dá umas dicas?\"." },
+      { "titulo": "Contar o que fiz com o conselho", "como": "Volte duas semanas depois com o resultado. É assim que um contato vira relação." },
+      { "titulo": "Participar de um evento ou comunidade", "como": "Presencial ou online. Vá com o objetivo de conhecer uma pessoa, e não vinte." },
+      { "titulo": "Ajudar antes de pedir", "como": "Responda uma dúvida, indique um material, divulgue o trabalho de alguém." },
+      { "titulo": "Deixar o perfil dizendo o que eu faço", "como": "Uma frase clara e o link de um projeto. Quem você procurar vai olhar." }
+    ],
+    "exemplo": "Uma pergunta por semana durante três meses: doze mensagens, sete respostas, três conversas longas e uma indicação.",
+    "evite": "Mandar o currículo na primeira mensagem ou o mesmo texto para todo mundo. Dá para perceber."
+  },
+  {
+    "id": "trocar-emprego",
+    "titulo": "Quero mudar de emprego",
+    "outras": ["não gosto do meu trabalho", "pedir demissão", "insatisfação no trabalho", "procurar outra vaga"],
+    "texto": "Antes de procurar, descubra do que você quer sair: da empresa, da função ou da área. Cada resposta leva a um plano diferente, e trocar pelo motivo errado repete o problema.",
+    "hoje": "Faça duas listas: o que eu levaria para o próximo trabalho e o que eu não aceito mais.",
+    "passos": [
+      { "titulo": "Escrever o que quero manter e o que quero mudar", "como": "Horário, chefia, salário, tarefa, propósito. O item que mais pesa define a busca." },
+      { "titulo": "Conversar com duas pessoas que fazem o que eu quero", "como": "Pergunte como é uma semana ruim. A parte boa todo mundo conta." },
+      { "titulo": "Atualizar o currículo e o LinkedIn", "como": "Troque tarefas por resultados: o que melhorou por sua causa?" },
+      { "titulo": "Montar uma reserva para alguns meses", "como": "Ela permite escolher com calma em vez de aceitar a primeira proposta." },
+      { "titulo": "Reservar duas horas por semana para a busca", "como": "Procurar emprego é um projeto. Com hora marcada, ele não invade o resto da vida." }
+    ],
+    "exemplo": "O problema parecia ser a área, mas era a falta de crescimento na empresa. A mesma função em outro lugar resolveu, sem recomeçar do zero.",
+    "evite": "Pedir demissão no dia da raiva. Mas, se o trabalho está adoecendo você ou há assédio, procure apoio e orientação antes de esperar o momento ideal."
+  },
+  {
+    "id": "perdi-emprego",
+    "titulo": "Perdi o emprego",
+    "outras": ["fui demitida", "fui mandada embora", "desemprego", "fiquei sem trabalho", "demissão"],
+    "texto": "Perder o emprego mexe com o dinheiro e com a autoestima ao mesmo tempo. Nos primeiros dias, resolver o prático ajuda a cabeça a respirar.",
+    "hoje": "Anote quanto você tem guardado e quanto custa um mês básico. A divisão mostra quantos meses de calma você tem.",
+    "passos": [
+      { "titulo": "Conferir os meus direitos", "como": "Aviso prévio, FGTS e seguro-desemprego têm prazos e regras. O site gov.br e o sindicato da categoria orientam." },
+      { "titulo": "Cortar para o mês básico", "como": "Pause assinaturas e negocie contas antes de atrasar. É temporário." },
+      { "titulo": "Contar para as pessoas próximas", "como": "Muitas vagas circulam em conversas. Diga que tipo de trabalho você procura." },
+      { "titulo": "Criar uma rotina de busca", "como": "Duas ou três horas por dia, com pausa. O dia inteiro procurando desgasta e rende menos." },
+      { "titulo": "Pausar ou reduzir as outras metas", "como": "Ajuste os alvos no painel sem culpa. Eles voltam quando a fase passar." }
+    ],
+    "exemplo": "Manhãs para candidaturas e conversas, tardes para um projeto e uma caminhada. A primeira entrevista veio por uma ex-colega.",
+    "evite": "Aceitar proposta que cobra para contratar você. E, se a tristeza pesar demais, procure alguém de confiança ou um profissional. O CVV atende de graça, 24 horas, pelo 188."
+  },
+  {
+    "id": "falar-em-publico",
+    "titulo": "Tenho medo de falar em público",
+    "outras": ["apresentação no trabalho", "nervosismo para apresentar", "falar em reunião", "dar uma palestra"],
+    "texto": "O medo de falar em público é um dos mais comuns, e ele quase não aparece para quem ouve. A plateia presta atenção no assunto, e não no seu coração acelerado.",
+    "hoje": "Escolha um assunto que você domina e explique em voz alta, de pé, por dois minutos. Em casa, sem plateia, já vale.",
+    "passos": [
+      { "titulo": "Fazer uma pergunta na próxima reunião", "como": "É a menor versão de falar em público. Escreva antes, para não travar." },
+      { "titulo": "Decorar só a primeira frase", "como": "O começo é o momento mais tenso. Com ele garantido, o resto sai do seu conhecimento." },
+      { "titulo": "Montar a fala com três pontos", "como": "Diga quais são, desenvolva e repita no final. Você não se perde, e as pessoas lembram." },
+      { "titulo": "Ensaiar uma apresentação em voz alta", "como": "Duas vezes, de pé e com relógio. Ler em silêncio não treina a voz." },
+      { "titulo": "Apresentar para um grupo pequeno", "como": "Família, colegas, um clube de oratória. Aumente o público aos poucos." }
+    ],
+    "exemplo": "Primeiro, uma pergunta por reunião. Depois, cinco minutos para a equipe. Quatro meses depois, uma palestra para trinta pessoas.",
+    "evite": "Escrever tudo e ler. Também evite pedir desculpas pelo nervosismo: na maioria das vezes, ninguém tinha notado."
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "ler-mais",
+    "titulo": "Como ler mais livros?",
+    "outras": ["criar o hábito de leitura", "leio muito devagar", "quantas páginas por dia", "aumentar a leitura", "ler todo dia"],
+    "texto": "Ler mais é uma questão de encontrar minutos, e não de ler mais rápido. Dez páginas por dia somam mais de 3.600 no ano, o que dá mais de dez livros de tamanho médio.",
+    "hoje": "Deixe o livro que você está lendo no lugar onde o celular costuma ficar. Leia duas páginas antes de tocar na tela.",
+    "passos": [
+      { "titulo": "Ler 10 páginas por dia nesta semana", "como": "Conte páginas, e não livros. É um número que você controla até no pior dia." },
+      { "titulo": "Deixar o livro em três lugares", "como": "Na bolsa, na cabeceira e no celular, em versão digital. A leitura acontece onde o livro está." },
+      { "titulo": "Alternar um livro fácil e um difícil", "como": "O fácil mantém o ritmo nos dias cansados. O difícil avança nos dias bons." },
+      { "titulo": "Usar audiolivro nas tarefas da casa", "como": "Louça, transporte e caminhada viram tempo de leitura." },
+      { "titulo": "Montar uma fila com os próximos cinco", "como": "O intervalo entre um livro e outro é onde muita gente para." }
+    ],
+    "exemplo": "Dez páginas no café e dez antes de dormir. Um livro de 240 páginas termina em doze dias, sem nenhuma maratona.",
+    "evite": "Escolher só livros enormes ou \"importantes\". E não conte como fracasso largar um livro ruim."
+  },
+  {
+    "id": "concentracao-leitura",
+    "titulo": "Não consigo me concentrar para ler",
+    "outras": ["leio e não entendo nada", "durmo lendo", "perco o foco na leitura", "releio a mesma página"],
+    "texto": "A atenção para ler longamente se treina, e o celular treina o contrário. Também pode ser só horário errado: muita gente tenta ler quando o corpo já pediu cama.",
+    "hoje": "Marque dez minutos, deixe o celular em outro cômodo e leia algo fácil. Pare quando tocar, mesmo querendo continuar.",
+    "passos": [
+      { "titulo": "Testar a leitura em outro horário por três dias", "como": "Manhã, almoço ou fim da tarde. Compare quantas páginas rendem em cada um." },
+      { "titulo": "Ler em blocos de 10 minutos", "como": "Aumente cinco minutos por semana. É como voltar a correr depois de um tempo parado." },
+      { "titulo": "Resumir cada capítulo em uma frase", "como": "Se não sair, releia só o último trecho. Isso evita chegar ao fim sem lembrar de nada." },
+      { "titulo": "Trocar de livro se nada prender", "como": "Pegue um tema de que você gosta de verdade. Concentração vem mais fácil com curiosidade." }
+    ],
+    "exemplo": "À noite, eram três páginas e sono. No almoço, passaram a ser doze. O livro era o mesmo.",
+    "evite": "Reler o mesmo parágrafo cinco vezes. Marque, siga em frente e volte depois. Se as letras embaçam ou a cabeça dói, vale um exame de vista."
+  },
+  {
+    "id": "escolher-livro",
+    "titulo": "Não sei que livro ler agora",
+    "outras": ["indicação de livro", "qual o próximo livro", "escolher a leitura", "largo os livros no meio"],
+    "texto": "Livro certo é o que combina com o seu momento, e não o que está na lista de alguém. Escolher bem evita a pausa longa entre uma leitura e outra.",
+    "hoje": "Leia as cinco primeiras páginas de três livros, em casa ou na amostra digital. Fique com o que der vontade de continuar.",
+    "passos": [
+      { "titulo": "Ler o começo de três livros e escolher um", "como": "Decida pela vontade, e não pela culpa. A amostra grátis das lojas digitais ajuda." },
+      { "titulo": "Dar 50 páginas de chance", "como": "Se até ali não prendeu, largue. O tempo que sobra vai para um livro que você vai terminar." },
+      { "titulo": "Pedir uma indicação específica", "como": "Em vez de \"me indica um livro\", diga dois de que gostou e o motivo. A resposta melhora muito." },
+      { "titulo": "Montar uma fila com os próximos cinco", "como": "Misture tamanhos e gêneros. Deixe um curto para os meses corridos." }
+    ],
+    "exemplo": "\"Gostei de um suspense curto e de uma biografia.\" Com isso, a indicação certa veio em um minuto, e a fila ficou pronta para dois meses.",
+    "evite": "Comprar mais livros do que você lê. A pilha vira cobrança, e a próxima leitura fica mais difícil de escolher."
+  },
+  {
+    "id": "livros-caros",
+    "titulo": "Livros estão caros",
+    "outras": ["ler de graça", "livro barato", "onde achar livros gratuitos", "biblioteca", "não tenho dinheiro para comprar livros"],
+    "texto": "Dá para ler muito sem comprar quase nada. Entre bibliotecas, trocas, sebos e obras em domínio público, a parte mais difícil é saber onde procurar.",
+    "hoje": "Procure o nome da sua cidade com \"biblioteca pública\" e veja o que é preciso para o cadastro.",
+    "passos": [
+      { "titulo": "Fazer o cadastro na biblioteca da cidade", "como": "Costuma ser gratuito. Pergunte também sobre empréstimo digital e sobre bibliotecas de universidades." },
+      { "titulo": "Baixar um clássico em domínio público", "como": "Machado de Assis e muitos outros são gratuitos e legais. Procure no portal Domínio Público ou no Project Gutenberg." },
+      { "titulo": "Combinar uma troca de livros com alguém", "como": "Cada pessoa empresta um por mês. De quebra, você ganha com quem conversar sobre a leitura." },
+      { "titulo": "Visitar um sebo ou uma feira de trocas", "como": "Leve os livros que você não vai reler. Muitos aceitam na troca." },
+      { "titulo": "Esperar promoção com uma lista pronta", "como": "Anote os títulos e o preço que você aceita pagar. Sem lista, a promoção escolhe por você." }
+    ],
+    "exemplo": "Um ano com 14 livros: cinco da biblioteca, quatro emprestados, três clássicos gratuitos e dois comprados.",
+    "evite": "Baixar cópias piratas. Além de ilegais, os arquivos podem trazer vírus, e quem escreveu não recebe nada."
+  }
+]

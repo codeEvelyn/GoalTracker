@@ -1,0 +1,78 @@
+{#
+  O mesmo formulário cria e edita. Na edição, "meta" existe; ao criar, é None.
+  "valores" preenche os campos: vem do modelo, da meta ou do que foi digitado.
+#}
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+
+{% set titulo = "Editar meta" if meta else "Nova meta" %}
+{% set icone_pagina = meta.icone if meta else "mais" %}
+{% set slug_aberto = meta.slug if meta else "" %}
+
+{% block conteudo %}
+{% if not meta %}<p class="acima"><a class="link" href="{{ url_for('nova_meta') }}#modelos">Escolher outro modelo</a></p>{% endif %}
+
+<form class="campos" method="post" action="{{ url_for('salvar_edicao', slug=meta.slug) if meta else url_for('criar_meta') }}" data-previa="{{ url_for('previa') }}">
+  <label class="inteiro">Nome da meta
+    <input name="nome" value="{{ valores.nome }}" maxlength="80" pattern=".*\S.*" required {% if not valores.nome %}autofocus{% endif %}>
+  </label>
+
+  <label>Categoria
+    <select name="categoria">
+      {% for id, categoria in CATEGORIAS.items() %}
+      <option value="{{ id }}" {% if valores.categoria == id or (not valores.categoria and id == "outra") %}selected{% endif %}>{{ categoria.nome }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>O que você vai contar
+    <input name="unidade" value="{{ valores.unidade }}" maxlength="20" pattern=".*\S.*" list="unidades" placeholder="livros, km, R$…" required>
+    <datalist id="unidades">
+      {% for unidade in ["R$", "livros", "páginas", "horas", "km", "treinos", "seguidores", "projetos"] %}<option value="{{ unidade }}">{% endfor %}
+    </datalist>
+  </label>
+
+  <label>De onde você parte
+    <input type="number" name="valor_inicial" value="{{ valores.valor_inicial | para_campo }}" min="0" step="any" required>
+  </label>
+  <label>Aonde quer chegar
+    <input type="number" name="alvo" value="{{ valores.alvo | para_campo if valores.alvo is defined }}" min="0" step="any" required>
+  </label>
+
+  <label>Começa em
+    <input type="date" name="data_inicio" value="{{ valores.data_inicio }}" required>
+  </label>
+  <label>Prazo
+    <input type="date" name="prazo" value="{{ valores.prazo }}" required>
+  </label>
+
+  <p class="previa inteiro" data-previa-texto aria-live="polite"></p>
+
+  <label class="inteiro">Por que essa meta importa? <small>Opcional. Fica no topo da página da meta, para você lembrar.</small>
+    <textarea name="motivo" rows="2" maxlength="500">{{ valores.motivo }}</textarea>
+  </label>
+  <label class="inteiro so-redes">Nicho do perfil <small>Opcional. O assunto do seu conteúdo, usado no radar de vídeos.</small>
+    <input name="nicho" value="{{ valores.nicho }}" maxlength="80" placeholder="receitas rápidas, estudar programação…">
+  </label>
+  <label class="inteiro">Link <small>Opcional. O perfil, a planilha ou a página dessa meta.</small>
+    <input type="url" name="link" value="{{ valores.link }}" maxlength="300" placeholder="https://">
+  </label>
+  {% if not meta %}
+  <label class="inteiro">Primeiros passos <small>Opcional. Um por linha; eles entram no plano de ação.</small>
+    <textarea name="passos" rows="3" maxlength="2000">{{ valores.passos }}</textarea>
+  </label>
+  {% endif %}
+
+  <div class="inteiro lado-a-lado">
+    <button class="botao" type="submit">{{ "Salvar" if meta else "Criar meta" }}</button>
+    <a class="botao secundario" href="{{ url_for('pagina_da_meta', slug=meta.slug) if meta else url_for('visao_geral') }}">Cancelar</a>
+  </div>
+</form>
+
+{% if meta %}
+<h2>Excluir</h2>
+<p class="suave">Apaga a meta com o plano e todo o histórico. Não dá para desfazer.</p>
+<form method="post" action="{{ url_for('excluir_meta', slug=meta.slug) }}" data-confirma="Excluir esta meta, o plano e todo o histórico? Não dá para desfazer.">
+  <button class="botao perigo" type="submit">Excluir meta</button>
+</form>
+{% endif %}
+{% endblock %}

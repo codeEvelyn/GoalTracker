@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Cada symbol é um ícone. currentColor faz o ícone usar a cor do texto,
+       então ele acompanha o tema claro ou escuro sozinho. -->
+  <symbol id="alvo" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+    <circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r="0.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.4 8.2 7.2 10 10.6 6.2"/>
+  </symbol>
+  <symbol id="tema" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+    <circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="calendario" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+    <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.8H13.5 M5.5 2V4.5 M10.5 2V4.5"/>
+  </symbol>
+  <symbol id="relogio" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8L10 9.4"/>
+  </symbol>
+  <symbol id="texto" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1.5 12 4.6 4 7.7 12 M2.6 9.4H6.6 M14 7.2V12"/><circle cx="11.8" cy="9.6" r="2.2"/>
+  </symbol>
+  <symbol id="numero" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+    <path d="M6.4 3 5 13 M11 3 9.6 13 M3.2 6.2H13.2 M2.8 9.8H12.8"/>
+  </symbol>
+  <symbol id="situacao" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+    <circle cx="8" cy="8" r="5.5" stroke-dasharray="2.4 1.92"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="pessoas" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13c0-2.6 2-4 4.5-4s4.5 1.4 4.5 4 M10.5 3.2a2.5 2.5 0 0 1 0 4.6 M12 9.3c1.5.5 2.5 1.8 2.5 3.7"/>
+  </symbol>
+  <symbol id="moeda" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="6"/><path d="M10 6.2C9.7 5.4 9 5 8 5 6.9 5 6 5.5 6 6.5 6 8.6 10 7.4 10 9.5 10 10.5 9.1 11 8 11 7 11 6.3 10.6 6 9.8 M8 3.8V5 M8 11V12.2"/>
+  </symbol>
+  <symbol id="livro" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 4C6.8 3 4.8 2.7 2 2.8V12c2.8-.1 4.8.2 6 1.2 1.2-1 3.2-1.3 6-1.2V2.8C11.2 2.7 9.2 3 8 4Z M8 4V13.2"/>
+  </symbol>
+  <symbol id="marca" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 8.4 6.6 11.4 12.5 5" stroke-width="2"/>
+  </symbol>
+  <symbol id="lixeira" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4.5H13 M6.3 4.5V3H9.7V4.5 M4.3 4.5 4.9 13H11.1L11.7 4.5 M6.7 7V10.5 M9.3 7V10.5"/>
+  </symbol>
+  <symbol id="esquerda" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.8 3.8 5.6 8 9.8 12.2"/>
+  </symbol>
+  <symbol id="direita" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 3.8 10.4 8 6.2 12.2"/>
+  </symbol>
+  <symbol id="faisca" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 2.5C7.6 6 8.5 6.9 12 7.5 8.5 8.1 7.6 9 7 12.5 6.4 9 5.5 8.1 2 7.5 5.5 6.9 6.4 6 7 2.5Z M12.5 10.5V13.5 M11 12H14"/>
+  </symbol>
+  <symbol id="mais" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3.5V12.5 M3.5 8H12.5"/>
+  </symbol>
+  <symbol id="enviar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12.5V3.5 M4.2 7.2 8 3.5 11.8 7.2"/>
+  </symbol>
+  <symbol id="coracao" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 13.2C4.6 10.8 2.2 8.7 2.2 6.2 2.2 4.4 3.5 3.2 5.1 3.2 6.3 3.2 7.3 3.8 8 4.9 8.7 3.8 9.7 3.2 10.9 3.2 12.5 3.2 13.8 4.4 13.8 6.2 13.8 8.7 11.4 10.8 8 13.2Z"/>
+  </symbol>
+  <symbol id="maleta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="5" width="12" height="8.5" rx="1.5"/><path d="M5.8 5V3.6C5.8 3 6.2 2.6 6.8 2.6H9.2C9.8 2.6 10.2 3 10.2 3.6V5 M2 8.8H14"/>
+  </symbol>
+  <symbol id="lapis" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.7 2.6 13.4 5.3 5.6 13.1 2.4 13.6 2.9 10.4Z M9 4.3 11.7 7"/>
+  </symbol>
+  <symbol id="tabela" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M2.5 6.4H13.5 M2.5 9.7H13.5 M6.5 3V13"/>
+  </symbol>
+  <symbol id="galeria" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="2.5" width="4.6" height="4.6" rx="1"/><rect x="8.9" y="2.5" width="4.6" height="4.6" rx="1"/><rect x="2.5" y="8.9" width="4.6" height="4.6" rx="1"/><rect x="8.9" y="8.9" width="4.6" height="4.6" rx="1"/>
+  </symbol>
+  <symbol id="quadro" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="3" width="3" height="10" rx="1"/><rect x="6.5" y="3" width="3" height="6.5" rx="1"/><rect x="10.5" y="3" width="3" height="8.5" rx="1"/>
+  </symbol>
+  <symbol id="link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.8 9.2A2.6 2.6 0 0 0 10.5 9.2L12.7 7A2.6 2.6 0 0 0 9 3.3L8.2 4.1 M9.2 6.8A2.6 2.6 0 0 0 5.5 6.8L3.3 9A2.6 2.6 0 0 0 7 12.7L7.8 11.9"/>
+  </symbol>
+  <symbol id="radar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 8 12.2 3.8 M13.8 8A5.8 5.8 0 1 1 10.9 3 M10.9 8A2.9 2.9 0 1 1 8 5.1"/>
+  </symbol>
+</svg>

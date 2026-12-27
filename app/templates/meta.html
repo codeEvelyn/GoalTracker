@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+{% from "_partes.html" import barra_de_progresso, caixa_da_ajudante, grafico_de_avanco, grafico_de_evolucao with context %}
+
+{% set meta = resumo.meta %}
+{% set titulo = meta.nome %}
+{% set icone_pagina = meta.icone %}
+{% set slug_aberto = meta.slug %}
+
+{% block topo_direita %}
+<a class="botao-icone" href="{{ url_for('editar_meta', slug=meta.slug) }}" aria-label="Editar meta" title="Editar meta">{{ icone("lapis") }}</a>
+{% endblock %}
+
+{% block conteudo %}
+{% if meta.motivo %}<blockquote>{{ meta.motivo }}</blockquote>{% endif %}
+
+<p class="frase">
+  {% if resumo.situacao == "concluida" %}
+    Meta concluída: você chegou a {{ resumo.atual | quantidade(meta.unidade) }}.
+  {% elif resumo.situacao == "nao-comecou" %}
+    Começa em {{ meta.data_inicio | data }}. O ritmo será de <strong>{{ resumo.ritmo_em_texto }}</strong>.
+  {% elif resumo.ritmo_necessario is none %}
+    O prazo acabou em {{ meta.prazo | data }}, e o que ficou para trás foi {{ resumo.falta | quantidade(meta.unidade) }}.
+  {% else %}
+    Para chegar lá: <strong>{{ resumo.ritmo_em_texto }}</strong>, até {{ meta.prazo | data }}.
+    {% if resumo.projecao %}
+      {% set dias = (resumo.projecao - meta.prazo).days %}
+      No seu ritmo de hoje, você chega em {{ resumo.projecao | data }}{% if dias > 0 %}, {{ dias }} {{ "dia" if dias == 1 else "dias" }} depois do prazo{% endif %}.
+    {% endif %}
+  {% endif %}
+</p>
+
+<dl class="propriedades {{ resumo.situacao }}">
+  <dt>{{ icone("situacao") }} Situação</dt>
+  <dd><span class="etiqueta com-ponto">{{ resumo.situacao.rotulo }}</span></dd>
+  <dt>{{ icone("numero") }} Progresso</dt>
+  <dd>{{ barra_de_progresso(resumo) }}</dd>
+  <dt>{{ icone("numero") }} Esperado hoje</dt>
+  <dd>{{ resumo.esperado | porcentagem }}</dd>
+  <dt>{{ icone("alvo") }} Valor</dt>
+  <dd>{{ resumo.atual | numero(meta.unidade) }} <span class="suave">de {{ meta.alvo | quantidade(meta.unidade) }}</span></dd>
+  <dt>{{ icone("calendario") }} Período</dt>
+  <dd>{{ meta.data_inicio | data }} → {{ meta.prazo | data }}</dd>
+  {% if meta.nicho %}
+  <dt>{{ icone("texto") }} Nicho</dt>
+  <dd><span class="etiqueta">{{ meta.nicho }}</span></dd>
+  {% endif %}
+  {% if meta.link %}
+  <dt>{{ icone("link") }} Link</dt>
+  <dd class="corta"><a class="link" href="{{ meta.link }}" target="_blank" rel="noopener noreferrer">{{ meta.link }}</a></dd>
+  {% endif %}
+</dl>
+
+<h2>Registrar</h2>
+{# Seguidores são lidos como total na rede social; o resto é mais fácil somar. #}
+{% set modo = digitado.modo or ("total" if meta.unidade in ("seguidores", "inscritos") else "somar") %}
+<form class="formulario" method="post" action="{{ url_for('registrar_valor', slug=meta.slug) }}">
+  <label>Como
+    <select name="modo">
+      <option value="somar" {% if modo == "somar" %}selected{% endif %}>Somar ao último</option>
+      <option value="total" {% if modo == "total" %}selected{% endif %}>Novo total</option>
+    </select>
+  </label>
+  <label>Valor ({{ meta.unidade }})
+    <input type="number" name="valor" value="{{ digitado.valor | para_campo if digitado }}" min="0" step="any" required>
+  </label>
+  <label>Data
+    <input type="date" name="dia" value="{{ digitado.dia or hoje }}" max="{{ hoje.isoformat() }}" required>
+  </label>
+  <button class="botao" type="submit">Registrar</button>
+</form>
+
+{% if evolucao %}
+<h2>Evolução</h2>
+{{ grafico_de_evolucao(evolucao, meta) }}
+{% endif %}
+
+{# Faltando 1 ou menos, não há ritmo para simular. #}
+{% set simular = resumo.ritmo_necessario and (resumo.falta > 1 or meta.unidade == "R$") %}
+{% if avanco or simular %}
+<div class="duas-colunas">
+  {% if avanco %}
+  <section>
+    <h2>Avanço por mês</h2>
+    {{ grafico_de_avanco(avanco, meta.unidade) }}
+  </section>
+  {% endif %}
+
+  {% if simular %}
+  {% set r = resumo.ritmo_necessario %}
+  {% set passo = 0.25 if r < 5 else (1 if r < 50 else (5 if r < 500 else 50)) %}
+  <section>
+    <h2>E se…</h2>
+    <div class="simulador" data-falta="{{ resumo.falta }}" data-prazo="{{ meta.prazo }}" data-inicio="{{ [hoje, meta.data_inicio] | max }}">
+      <label>
+        <span>Se eu avançar <output data-valor></output> por semana</span>
+        <input type="range" min="{{ passo }}" max="{{ [(r * 3 / passo) | round(0, 'ceil'), 4] | max * passo }}" step="{{ passo }}" value="{{ ((r / passo) | round(0, 'ceil')) * passo }}" data-unidade="{{ meta.unidade }}" data-singular="{{ meta.unidade | singular }}">
+      </label>
+      <p class="simulador-resposta" aria-live="polite">Chego em <strong data-chegada></strong><br><span class="suave" data-folga></span></p>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="duas-colunas">
+  <section>
+    <h2 id="plano">Plano de ação</h2>
+    <ul class="plano">
+      {% for acao in acoes %}
+      <li {% if acao.feita %}class="feita"{% endif %}>
+        <form method="post" action="{{ url_for('alternar_acao', slug=meta.slug, acao_id=acao.id) }}">
+          <button class="caixa" type="submit" role="checkbox" aria-checked="{{ 'true' if acao.feita else 'false' }}" aria-label="{{ acao.titulo }}">{{ icone("marca") }}</button>
+        </form>
+        <span class="plano-titulo">{{ acao.titulo }}
+          {% if acao.prazo %}<br><span class="{{ 'vencida' if acao.prazo < hoje and not acao.feita else 'suave' }}">{{ acao.prazo | data }}</span>{% endif %}
+        </span>
+        <form method="post" action="{{ url_for('excluir_acao', slug=meta.slug, acao_id=acao.id) }}" data-confirma="Excluir esta ação do plano?">
+          <button class="botao-icone" type="submit" aria-label="Excluir: {{ acao.titulo }}" title="Excluir">{{ icone("lixeira") }}</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="suave">Nenhuma ação ainda. Qual é o primeiro passo?</li>
+      {% endfor %}
+    </ul>
+    <form class="formulario" method="post" action="{{ url_for('criar_acao', slug=meta.slug) }}">
+      <label class="cresce">Nova ação
+        <input type="text" name="titulo" maxlength="200" required>
+      </label>
+      <label>Prazo (opcional)
+        <input type="date" name="prazo">
+      </label>
+      <button class="botao secundario" type="submit">Adicionar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="ideias">Ideias para testar</h2>
+    <ul class="ideias">
+      {% for ideia in ideias %}
+      <li>
+        <div><strong>{{ ideia.titulo }}</strong><br><span class="suave">{{ ideia.porque }}</span></div>
+        <form method="post" action="{{ url_for('criar_acao', slug=meta.slug) }}">
+          <input type="hidden" name="titulo" value="{{ ideia.titulo }}">
+          <input type="hidden" name="rodada" value="{{ rodada }}">
+          <button class="botao-icone" type="submit" aria-label="Pôr no plano: {{ ideia.titulo }}" title="Pôr no plano">{{ icone("mais") }}</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="suave">Você já usou todas as ideias prontas. Peça outras para a ajudante.</li>
+      {% endfor %}
+    </ul>
+    {% if ideias %}<p><a class="link" href="{{ url_for('pagina_da_meta', slug=meta.slug) }}?rodada={{ rodada + 1 }}#ideias">Ver outras ideias</a></p>{% endif %}
+    {% if meta.categoria == "redes" %}
+    <a class="foco" href="{{ url_for('radar', slug=meta.slug) }}">
+      {{ icone("radar") }}
+      <span><strong>Radar do nicho</strong><span class="suave">Os vídeos mais vistos sobre o seu assunto</span></span>
+    </a>
+    {% endif %}
+  </section>
+</div>
+
+<h2>Pedir ajuda com esta meta</h2>
+{{ caixa_da_ajudante([
+  "Me dê ideias diferentes para a meta “" ~ meta.nome ~ "”",
+  "O que está me atrasando em “" ~ meta.nome ~ "”?",
+], origem=meta.slug, dica="O que está difícil nesta meta?") }}
+
+<details id="historico">
+  <summary>Histórico ({{ registros | length }})</summary>
+  {% if registros %}
+  <div class="tabela-rolagem" role="region" aria-label="Histórico" tabindex="0">
+    <table class="estreita">
+      <thead>
+        <tr>
+          <th scope="col">Data</th>
+          <th scope="col">Total</th>
+          <th scope="col">Mudança</th>
+          <th scope="col"><span class="so-leitor">Excluir</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for registro in registros %}
+        {# A lista vai do mais novo para o mais antigo: o anterior é o próximo item. #}
+        {% set anterior = meta.valor_inicial if loop.last else registros[loop.index].valor %}
+        {% set mudanca = registro.valor - anterior %}
+        <tr>
+          <th scope="row">{{ registro.data | data }}</th>
+          <td>{{ registro.valor | numero(meta.unidade) }}</td>
+          <td class="suave">{{ "+" if mudanca > 0 }}{{ mudanca | numero(meta.unidade) }}</td>
+          <td class="direita">
+            <form method="post" action="{{ url_for('excluir_registro', slug=meta.slug, registro_id=registro.id) }}" data-confirma="Excluir o registro de {{ registro.data | data }}?">
+              <button class="botao-icone" type="submit" aria-label="Excluir registro de {{ registro.data | data }}" title="Excluir">{{ icone("lixeira") }}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="suave">Nenhum registro ainda. O valor inicial é {{ meta.valor_inicial | quantidade(meta.unidade) }}.</p>
+  {% endif %}
+</details>
+{% endblock %}

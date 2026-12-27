@@ -1,0 +1,4 @@
+{# Uso: icone("alvo"). Os desenhos ficam todos em static/icones.svg. #}
+{% macro icone(nome) -%}
+<svg class="icone" aria-hidden="true"><use href="{{ url_for('static', path='icones.svg') }}#{{ nome }}"></use></svg>
+{%- endmacro %}

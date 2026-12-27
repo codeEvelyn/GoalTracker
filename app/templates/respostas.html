@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+{% from "_partes.html" import caixa_da_ajudante with context %}
+
+{% set titulo = "Ajudante" %}
+{% set icone_pagina = "faisca" %}
+
+{% macro lista_de_parecidos(respostas) %}
+<ul class="parecidos">
+  {% for resposta in respostas %}
+  <li>
+    <a href="{{ url_for('pagina_da_ajudante') }}?pergunta={{ resposta.titulo | urlencode }}{% if origem %}&amp;origem={{ origem }}{% endif %}">
+      {{ resposta.titulo }}
+      <small>{{ CATEGORIAS[resposta.categoria].nome if resposta.categoria in CATEGORIAS else "Qualquer meta" }}</small>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% block conteudo %}
+{{ caixa_da_ajudante(pergunta=pergunta, origem=origem) }}
+
+{% if not pergunta %}
+<p class="nota">Nada do que você escreve sai do seu computador.</p>
+
+{% elif principal %}
+<section class="guia">
+  <h2>{{ principal.titulo }}</h2>
+  <p>{{ principal.texto }}</p>
+  <p class="hoje-em-10"><strong>Se hoje só der 10 minutos:</strong> {{ principal.hoje }}</p>
+
+  {% if escolhida %}
+  <div class="analise">
+    <form method="get">
+      <h3>No seu caso:</h3>
+      <input type="hidden" name="pergunta" value="{{ pergunta }}">
+      <select name="meta" data-atualiza=".guia" autocomplete="off" aria-label="Meta analisada">
+        {% for resumo in resumos %}
+        <option value="{{ resumo.meta.slug }}" {% if resumo.meta.id == escolhida.meta.id %}selected{% endif %}>{{ resumo.meta.nome }}</option>
+        {% endfor %}
+      </select>
+      <noscript><button class="botao secundario" type="submit">Mudar</button></noscript>
+      <a class="link suave" href="{{ url_for('pagina_da_meta', slug=escolhida.meta.slug) }}">Abrir meta</a>
+    </form>
+    <ul>{% for texto in observacoes %}<li>{{ texto }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <div class="titulo-com-botao">
+    <h3>Passo a passo</h3>
+    {% if escolhida and principal.passos | rejectattr("titulo", "in", no_plano) | list %}
+    <form method="post" action="{{ url_for('por_tudo_no_plano') }}">
+      <input type="hidden" name="resposta" value="{{ principal.id }}">
+      <input type="hidden" name="meta" value="{{ escolhida.meta.slug }}">
+      <input type="hidden" name="pergunta" value="{{ pergunta }}">
+      <button class="botao secundario" type="submit">Pôr tudo no plano</button>
+    </form>
+    {% endif %}
+  </div>
+  <ol class="passos">
+    {% for passo in principal.passos %}
+    <li>
+      <div><strong>{{ passo.titulo }}</strong><br><span class="suave">{{ passo.como }}</span></div>
+      {% if escolhida and passo.titulo in no_plano %}
+      <span class="etiqueta">No plano</span>
+      {% elif escolhida %}
+      <form method="post" action="{{ url_for('criar_acao', slug=escolhida.meta.slug) }}">
+        <input type="hidden" name="titulo" value="{{ passo.titulo }}">
+        <input type="hidden" name="pergunta" value="{{ pergunta }}">
+        <button class="botao-icone" type="submit" aria-label="Pôr no plano: {{ passo.titulo }}" title="Pôr no plano">{{ icone("mais") }}</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+
+  <div class="duas-colunas">
+    <div><h3>Por exemplo</h3><p>{{ principal.exemplo }}</p></div>
+    <div><h3>O que evitar</h3><p>{{ principal.evite }}</p></div>
+  </div>
+
+  {% if outras %}
+  <h3>Também pode ser</h3>
+  {{ lista_de_parecidos(outras) }}
+  {% endif %}
+</section>
+
+{% elif outras %}
+<section class="guia">
+  <h2>Você quis dizer…</h2>
+  <p class="suave">Não tenho um guia exatamente sobre isso. Estes são os mais próximos.</p>
+  {{ lista_de_parecidos(outras) }}
+</section>
+
+{% else %}
+<section class="guia">
+  <h2>Ainda não tenho um guia sobre isso</h2>
+  <p class="suave">Tente com outras palavras, como “sem tempo”, “guardar dinheiro” ou “ideias de conteúdo”.</p>
+</section>
+{% endif %}
+{% endblock %}

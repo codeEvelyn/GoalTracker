@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+
+{% set titulo = "Radar do nicho" %}
+{% set icone_pagina = "radar" %}
+{% set slug_aberto = meta.slug %}
+
+{% block conteudo %}
+<p class="frase">Os vídeos mais vistos do YouTube sobre o assunto de <a class="link" href="{{ url_for('pagina_da_meta', slug=meta.slug) }}">{{ meta.nome }}</a>. Use para achar ângulos, não para copiar.</p>
+
+<form class="formulario" method="get" data-espera="Buscando…">
+  <label class="cresce">Assunto
+    <input name="nicho" value="{{ nicho }}" maxlength="80" pattern=".*\S.*" required>
+  </label>
+  <label>Publicados
+    <select name="dias">
+      {% for valor, nome in [("30", "no último mês"), ("90", "nos últimos 3 meses"), ("365", "no último ano")] %}
+      <option value="{{ valor }}" {% if dias == valor %}selected{% endif %}>{{ nome }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="botao" type="submit" {% if not ligado %}disabled{% endif %}>Buscar</button>
+</form>
+
+{% if not ligado %}
+<h2>Como ligar o radar</h2>
+<ol class="instrucoes">
+  <li>No <a class="link" href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, crie um projeto e ative a YouTube Data API v3.</li>
+  <li>Crie uma chave de API e limite o uso dela a essa API.</li>
+  <li>No arquivo <code>.env</code> do projeto, escreva <code>YOUTUBE_API_KEY=</code> seguido da chave e reinicie o app.</li>
+</ol>
+{% elif videos %}
+<ul class="galeria videos">
+  {% for video in videos %}
+  <li class="cartao">
+    <img src="{{ video.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+    <div class="cartao-texto">
+      <h3><a href="{{ video.link }}" target="_blank" rel="noopener noreferrer">{{ video.titulo }}</a></h3>
+      <p class="suave">{{ video.canal }}<br>
+        {% if video.visualizacoes is not none %}{{ video.visualizacoes | numero }} visualizações, {% endif %}{{ video.publicado | data }}</p>
+      {% if com_ia %}
+      <a class="link acima-do-cartao" href="{{ url_for('pagina_da_ajudante') }}?pergunta={{ ('Vi que o vídeo “' ~ video.titulo ~ '” faz sucesso no meu nicho. Que versões minhas desse tema ajudariam a meta “' ~ meta.nome ~ '”?') | urlencode }}">Levar para a ajudante</a>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% elif videos is not none %}
+<p class="suave">Nenhum vídeo encontrado. Tente um assunto mais amplo ou um período maior.</p>
+{% endif %}
+
+<p class="nota">Os resultados vêm do YouTube e não são guardados pelo painel. Ao usar o radar, valem os <a class="link" href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço do YouTube</a> e a <a class="link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
+{% endblock %}

@@ -1,0 +1,145 @@
+{
+  "metas": [
+    {
+      "slug": "instagram",
+      "nome": "Seguidores no Instagram",
+      "categoria": "redes",
+      "unidade": "seguidores",
+      "valor_inicial": 1000,
+      "alvo": 5000,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Mostrar minha jornada de estudos e conhecer gente da área.",
+      "nicho": "estudar programação do zero",
+      "acoes": [
+        {"titulo": "Definir três temas fixos de conteúdo", "prazo": "2027-01-31", "feita": true},
+        {"titulo": "Publicar 3 vezes por semana", "prazo": "2027-12-31"},
+        {"titulo": "Rever os posts que mais trouxeram seguidores", "prazo": "2027-07-15"}
+      ],
+      "registros": {"2027-02-01": 1250, "2027-03-01": 1580, "2027-04-01": 1990, "2027-05-01": 2360, "2027-06-01": 2740, "2027-07-01": 3100}
+    },
+    {
+      "slug": "tiktok",
+      "nome": "Seguidores no TikTok",
+      "categoria": "redes",
+      "unidade": "seguidores",
+      "valor_inicial": 500,
+      "alvo": 5000,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Treinar explicar coisas difíceis em um minuto.",
+      "nicho": "dicas de programação",
+      "acoes": [
+        {"titulo": "Gravar vídeos em lote uma vez por semana", "prazo": null},
+        {"titulo": "Testar três formatos de vídeo curto", "prazo": "2027-07-31"}
+      ],
+      "registros": {"2027-02-01": 760, "2027-03-01": 1300, "2027-04-01": 1850, "2027-05-01": 2500, "2027-06-01": 2980, "2027-07-01": 3400}
+    },
+    {
+      "slug": "youtube",
+      "nome": "Inscritos no YouTube",
+      "categoria": "redes",
+      "unidade": "inscritos",
+      "valor_inicial": 0,
+      "alvo": 1000,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Ter um lugar para os tutoriais mais longos.",
+      "nicho": "projetos com python",
+      "acoes": [
+        {"titulo": "Criar o canal e a identidade visual", "prazo": "2027-02-15", "feita": true},
+        {"titulo": "Publicar um vídeo longo por mês", "prazo": "2027-12-31"}
+      ],
+      "registros": {"2027-03-01": 40, "2027-04-01": 95, "2027-05-01": 170, "2027-06-01": 240, "2027-07-01": 320}
+    },
+    {
+      "slug": "dinheiro",
+      "nome": "Dinheiro guardado",
+      "categoria": "dinheiro",
+      "unidade": "R$",
+      "valor_inicial": 0,
+      "alvo": 6000,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Ter tranquilidade para dizer não ao que não faz sentido.",
+      "acoes": [
+        {"titulo": "Listar os gastos fixos do mês", "prazo": "2027-01-15", "feita": true},
+        {"titulo": "Separar o valor no dia em que receber", "prazo": null},
+        {"titulo": "Rever assinaturas que não uso", "prazo": "2027-07-31"}
+      ],
+      "registros": {"2027-01-31": 500, "2027-02-28": 1050, "2027-03-31": 1700, "2027-04-30": 2300, "2027-05-31": 2950, "2027-06-30": 3600}
+    },
+    {
+      "slug": "livros",
+      "nome": "Livros lidos",
+      "categoria": "leitura",
+      "unidade": "livros",
+      "valor_inicial": 0,
+      "alvo": 24,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Trocar um pouco de tela por histórias.",
+      "acoes": [
+        {"titulo": "Montar a fila dos próximos 5 livros", "prazo": "2027-01-10", "feita": true},
+        {"titulo": "Ler 20 minutos antes de dormir", "prazo": null},
+        {"titulo": "Escolher dois livros curtos para recuperar o ritmo", "prazo": "2027-07-10"}
+      ],
+      "registros": {"2027-01-20": 1, "2027-02-08": 2, "2027-02-27": 3, "2027-03-21": 4, "2027-04-10": 6, "2027-05-05": 7, "2027-05-28": 9, "2027-06-20": 10}
+    },
+    {
+      "slug": "estudo",
+      "nome": "Horas de estudo",
+      "categoria": "estudo",
+      "unidade": "horas",
+      "valor_inicial": 0,
+      "alvo": 300,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Conseguir minha primeira vaga como AI engineer.",
+      "acoes": [
+        {"titulo": "Reservar horários fixos na semana", "prazo": "2027-01-10", "feita": true},
+        {"titulo": "Concluir um projeto com FastAPI", "prazo": "2027-06-30", "feita": true},
+        {"titulo": "Construir um agente de IA simples", "prazo": "2027-09-30"}
+      ],
+      "registros": {"2027-01-31": 22, "2027-02-28": 46, "2027-03-31": 73.5, "2027-04-30": 98, "2027-05-31": 125, "2027-06-30": 150}
+    },
+    {
+      "slug": "corrida",
+      "nome": "Quilômetros corridos",
+      "categoria": "saude",
+      "unidade": "km",
+      "valor_inicial": 0,
+      "alvo": 300,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-12-31",
+      "motivo": "Terminar minha primeira prova de 10 km sorrindo.",
+      "acoes": [
+        {"titulo": "Escolher uma prova de 5 km", "prazo": "2027-03-31", "feita": true},
+        {"titulo": "Correr com alguém uma vez por mês", "prazo": "2027-07-31"}
+      ],
+      "registros": {"2027-01-31": 14, "2027-02-28": 35.5, "2027-03-31": 62, "2027-04-30": 81, "2027-05-31": 118, "2027-06-29": 146.5}
+    },
+    {
+      "slug": "portfolio",
+      "nome": "Projetos no portfólio",
+      "categoria": "carreira",
+      "unidade": "projetos",
+      "valor_inicial": 0,
+      "alvo": 3,
+      "data_inicio": "2027-01-01",
+      "prazo": "2027-06-30",
+      "motivo": "Mostrar o que sei fazer, e não só contar.",
+      "acoes": [
+        {"titulo": "Escrever o README antes do código", "prazo": "2027-02-10", "feita": true},
+        {"titulo": "Pedir para alguém da área revisar um projeto", "prazo": "2027-05-20", "feita": true}
+      ],
+      "registros": {"2027-02-28": 1, "2027-04-25": 2, "2027-06-18": 3}
+    }
+  ],
+  "habitos": [
+    {"nome": "Devocional", "vezes_por_semana": 7, "checks": ["2027-06-21", "2027-06-22", "2027-06-23", "2027-06-24", "2027-06-26", "2027-06-27", "2027-06-28", "2027-06-29", "2027-06-30", "2027-07-01"]},
+    {"nome": "Academia", "vezes_por_semana": 3, "checks": ["2027-06-21", "2027-06-23", "2027-06-25", "2027-06-28", "2027-06-30"]},
+    {"nome": "Pilates", "vezes_por_semana": 2, "checks": ["2027-06-22", "2027-06-29", "2027-07-01"]},
+    {"nome": "Cuidado com o cabelo", "vezes_por_semana": 1, "checks": ["2027-06-26"]}
+  ]
+}

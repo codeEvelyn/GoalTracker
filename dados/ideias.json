@@ -1,0 +1,48 @@
+{
+  "redes": [
+    { "titulo": "Transformar o meu melhor post em outros três formatos", "porque": "O tema já provou que funciona; falta só mostrá-lo de outro jeito." },
+    { "titulo": "Responder um comentário com um vídeo", "porque": "A pauta vem pronta e quem perguntou costuma compartilhar." },
+    { "titulo": "Convidar uma pessoa do mesmo tamanho para um conteúdo em dupla", "porque": "As duas audiências se conhecem, sem depender de alguém famoso." },
+    { "titulo": "Criar uma série numerada de 10 episódios", "porque": "Quem gosta do episódio 3 tem um motivo para seguir e ver o 4." },
+    { "titulo": "Mostrar os bastidores desta meta, com os números reais", "porque": "Acompanhar uma jornada é um bom motivo para seguir alguém." },
+    { "titulo": "Reescrever só a primeira frase dos 5 últimos posts e republicar um", "porque": "Muitas vezes o conteúdo é bom e o começo não segura." }
+  ],
+  "dinheiro": [
+    { "titulo": "Fazer uma semana sem gastos extras e guardar a diferença", "porque": "Mostra quanto do gasto é hábito, e não necessidade." },
+    { "titulo": "Vender três coisas paradas em casa", "porque": "É dinheiro novo, sem cortar nada do mês." },
+    { "titulo": "Esperar 48 horas antes de qualquer compra não planejada", "porque": "Boa parte da vontade passa sozinha." },
+    { "titulo": "Guardar o valor de cada assinatura que eu cancelar", "porque": "Sem isso, o dinheiro economizado some em outro gasto." },
+    { "titulo": "Combinar um programa gratuito por semana com amigos", "porque": "Corta o gasto sem cortar a companhia." }
+  ],
+  "leitura": [
+    { "titulo": "Ler dois livros ao mesmo tempo: um leve e um denso", "porque": "Nos dias cansados, o leve mantém o hábito." },
+    { "titulo": "Desistir de um livro que não prende até a página 50", "porque": "Livro empacado costuma parar a fila inteira." },
+    { "titulo": "Trocar os primeiros 10 minutos de celular do dia por leitura", "porque": "Usa um horário que já existe." },
+    { "titulo": "Ouvir um audiolivro no caminho ou arrumando a casa", "porque": "Encaixa leitura em tempo que hoje não conta." },
+    { "titulo": "Marcar uma conversa sobre o livro antes de terminar", "porque": "Um compromisso com alguém dá um prazo de verdade." }
+  ],
+  "estudo": [
+    { "titulo": "Explicar por escrito o que estudei, como se fosse para quem está começando", "porque": "O que eu não consigo explicar é o que falta estudar." },
+    { "titulo": "Refazer um projeto antigo sem olhar o código", "porque": "Lembrar com esforço fixa mais do que rever." },
+    { "titulo": "Estudar com alguém em silêncio, cada pessoa na sua tela", "porque": "Ter companhia ajuda a começar e a não parar." },
+    { "titulo": "Terminar cada sessão anotando o próximo passo", "porque": "A sessão seguinte começa sem a parte mais difícil." },
+    { "titulo": "Publicar um resumo curto por semana", "porque": "Vira revisão, portfólio e conteúdo ao mesmo tempo." }
+  ],
+  "saude": [
+    { "titulo": "Definir uma versão mínima para dias ruins, como 10 minutos", "porque": "Manter o hábito importa mais do que o treino perfeito." },
+    { "titulo": "Combinar o horário com outra pessoa", "porque": "É mais difícil faltar quando alguém está esperando." },
+    { "titulo": "Deixar uma playlist ou podcast só para esse momento", "porque": "Dá um motivo gostoso para começar." },
+    { "titulo": "Marcar na agenda como um compromisso", "porque": "O que não tem horário costuma perder para o resto." }
+  ],
+  "carreira": [
+    { "titulo": "Resolver um problema pequeno de alguém que conheço", "porque": "Projeto com usuário real rende história para entrevista." },
+    { "titulo": "Pedir para alguém da área revisar um projeto meu", "porque": "Gera aprendizado e um contato novo." },
+    { "titulo": "Escrever sobre um erro que cometi e como resolvi", "porque": "Mostra como eu penso, e não só o resultado." },
+    { "titulo": "Ler 10 vagas e anotar o que mais se repete", "porque": "Diz o que estudar primeiro." }
+  ],
+  "outra": [
+    { "titulo": "Dividir a meta em quatro partes, uma por trimestre", "porque": "Um alvo perto anima mais do que um longe." },
+    { "titulo": "Juntar esta meta a um hábito que já existe", "porque": "O hábito antigo vira o lembrete do novo." },
+    { "titulo": "Contar a meta para alguém e combinar um dia de atualização", "porque": "Ter para quem contar ajuda a continuar." }
+  ]
+}

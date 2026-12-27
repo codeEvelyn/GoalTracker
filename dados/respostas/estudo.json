@@ -1,0 +1,82 @@
+[
+  {
+    "id": "estudar-trabalhando",
+    "titulo": "Como estudar trabalhando o dia todo?",
+    "outras": ["conciliar estudo e trabalho", "chego em casa com cansaço", "estudar à noite", "pouco tempo para estudar"],
+    "texto": "Depois de um dia de trabalho, a cabeça rende menos, e insistir no conteúdo mais difícil à noite frustra. O segredo é casar o tipo de estudo com a energia de cada horário.",
+    "hoje": "Escolha a tarefa de estudo de amanhã e deixe o material aberto e pronto antes de dormir.",
+    "passos": [
+      { "titulo": "Testar 25 minutos de estudo antes do trabalho", "como": "Use para a parte mais difícil. Se a manhã não for possível, tente o começo do almoço." },
+      { "titulo": "Separar tarefas leves para a noite", "como": "Rever anotações, assistir a uma aula curta, organizar o material. Conta como estudo." },
+      { "titulo": "Combinar os horários com quem mora com você", "como": "Diga os dias e por quanto tempo. Pedir antes funciona melhor do que reclamar depois." },
+      { "titulo": "Usar o caminho para ouvir", "como": "Podcast da área ou a gravação dos seus próprios resumos." },
+      { "titulo": "Guardar um bloco maior no fim de semana", "como": "Duas horas para projetos e exercícios longos. O resto do fim de semana é descanso." }
+    ],
+    "exemplo": "Três manhãs de 25 minutos, duas noites leves e o sábado das 9h às 11h: quase quatro horas por semana sem virar a madrugada.",
+    "evite": "Estudar até tarde e dormir pouco. O sono ajuda a memória, então a hora a mais pode custar o que você aprendeu."
+  },
+  {
+    "id": "esqueco",
+    "titulo": "Estudo e esqueço tudo",
+    "outras": ["não fixo a matéria", "memorizar", "como aprender de verdade", "não lembro do que estudei", "revisar o conteúdo"],
+    "texto": "Reler dá sensação de que você sabe, mas o que fixa é tentar lembrar sem olhar. Esquecer um pouco e recuperar fortalece a memória.",
+    "hoje": "Feche tudo e escreva o que lembra do último estudo. Depois, confira. O que faltou é o que você precisa rever.",
+    "passos": [
+      { "titulo": "Escrever de memória o que estudei hoje", "como": "Cinco linhas, sem consultar. Faça antes de fechar o material." },
+      { "titulo": "Rever em 1 dia, 1 semana e 1 mês", "como": "Revisões curtas e espaçadas valem mais do que uma longa. Ponha as datas na agenda." },
+      { "titulo": "Transformar anotações em perguntas", "como": "Em vez de copiar a definição, escreva a pergunta que ela responde. Na revisão, responda sem olhar." },
+      { "titulo": "Explicar para alguém ou em voz alta", "como": "Onde a explicação trava é o ponto que ainda não ficou claro." },
+      { "titulo": "Usar o que aprendi em algo real", "como": "Um exercício, um projeto, uma conversa. Conteúdo usado vira lembrança." }
+    ],
+    "exemplo": "Dez cartões com perguntas, revistos em cinco minutos no café. Depois de um mês, oito respostas vinham na hora.",
+    "evite": "Grifar o texto inteiro ou copiar a aula. Ocupa tempo e quase não exige que você pense."
+  },
+  {
+    "id": "o-que-estudar",
+    "titulo": "Não sei o que estudar primeiro",
+    "outras": ["muita coisa para aprender", "qual curso fazer", "trilha de estudos", "começar a programar", "faço curso e não saio do lugar"],
+    "texto": "A lista do que dá para aprender é infinita, então a ordem precisa vir de um objetivo. Um projeto pequeno escolhe por você: estude só o que ele pedir.",
+    "hoje": "Escreva em uma frase algo que você gostaria de ter pronto daqui a duas semanas. Esse é o seu currículo por enquanto.",
+    "passos": [
+      { "titulo": "Escolher um projeto que cabe em duas semanas", "como": "Pequeno o bastante para terminar. Uma lista de compras que funciona ensina mais do que uma rede social pela metade." },
+      { "titulo": "Listar o que falta aprender para ele", "como": "Marque o que você já sabe e ordene o resto. As três primeiras linhas são a sua trilha." },
+      { "titulo": "Ler cinco vagas ou editais da área", "como": "Anote o que mais se repete. É a melhor pista do que vem depois." },
+      { "titulo": "Ficar com um curso por vez", "como": "Termine ou desista de propósito antes de abrir outro." },
+      { "titulo": "Publicar o resultado, mesmo simples", "como": "Mostrar rende retorno e vira a primeira peça do portfólio." }
+    ],
+    "exemplo": "O projeto era um controle de gastos. Ele pediu listas, arquivos e um pouco de banco de dados. Três assuntos, em vez de um curso de 80 horas.",
+    "evite": "Trocar de linguagem ou de área a cada vídeo novo. O começo de tudo é parecido, e você fica preso nele."
+  },
+  {
+    "id": "ingles",
+    "titulo": "Como aprender inglês?",
+    "outras": ["estudar um idioma", "falar outra língua", "perder o medo de falar inglês", "entender séries sem legenda"],
+    "texto": "Entender e falar são habilidades diferentes: muita gente estuda anos e trava porque só treinou a primeira. Um pouco dos dois, com frequência, funciona melhor do que uma aula longa por semana.",
+    "hoje": "Grave um áudio de um minuto em inglês contando o seu dia. Guarde: daqui a três meses, ele vai surpreender você.",
+    "passos": [
+      { "titulo": "Ouvir 10 minutos em inglês por dia", "como": "Escolha um assunto de que você já gosta. Entender metade já é suficiente para começar." },
+      { "titulo": "Gravar um áudio de um minuto por semana", "como": "Mesmo tema, uma semana depois, e compare. Você ouve o próprio progresso." },
+      { "titulo": "Aprender frases, e não palavras soltas", "como": "\"I'm looking forward to it\" já vem pronta para usar. Anote cinco por semana." },
+      { "titulo": "Conversar duas vezes por semana", "como": "Com professor, em grupo de conversação ou com um colega. Errar em voz alta é o treino." },
+      { "titulo": "Usar inglês em algo que eu já faço", "como": "Celular, receita, jogo ou documentação técnica." }
+    ],
+    "exemplo": "Um podcast curto no ônibus, cinco frases anotadas e uma conversa na quinta: menos de três horas por semana, e a primeira reunião em inglês veio em seis meses.",
+    "evite": "Esperar o inglês ficar bom para começar a falar. E não traduza cada palavra: siga a ideia."
+  },
+  {
+    "id": "habilidade-nova",
+    "titulo": "Quero aprender algo novo",
+    "outras": ["aprender violão", "aprender a desenhar", "tocar um instrumento", "começar um hobby", "aprender a cozinhar", "não levo jeito"],
+    "texto": "No começo de qualquer habilidade, a gente percebe os erros antes de conseguir corrigi-los. Dá a impressão de não levar jeito, mas é só a fase inicial.",
+    "hoje": "Escolha uma música, um desenho ou um prato bem simples e tente por dez minutos, sem se preparar.",
+    "passos": [
+      { "titulo": "Escolher um primeiro resultado pequeno", "como": "Uma música de três acordes, um cachecol, um retrato simples. Algo que você queira mostrar." },
+      { "titulo": "Descobrir as três bases da habilidade", "como": "Quase tudo tem poucos fundamentos que aparecem sempre. Um vídeo para iniciantes já os mostra." },
+      { "titulo": "Praticar 15 minutos, quatro vezes por semana", "como": "Sessões curtas e frequentes rendem mais do que três horas no domingo." },
+      { "titulo": "Gravar ou fotografar a cada duas semanas", "como": "A melhora é lenta demais para notar no dia a dia, e clara na comparação." },
+      { "titulo": "Pedir um retorno específico", "como": "Pergunte \"o que eu corrigiria primeiro?\" para alguém que já faz." }
+    ],
+    "exemplo": "Violão: três acordes na primeira semana, a troca entre eles na segunda e uma música inteira, devagar, na quinta.",
+    "evite": "Comprar o equipamento caro antes de saber se gosta. Comece com emprestado ou usado."
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "treinar",
+    "titulo": "Tenho preguiça de treinar",
+    "outras": ["não consigo ir para a academia", "falto no treino", "começar a me exercitar", "vontade de faltar", "exercício em casa"],
+    "texto": "A parte mais difícil do treino é sair de casa. Quando o começo fica fácil, o resto costuma acontecer. E nos dias ruins, um treino curto ainda mantém o hábito.",
+    "hoje": "Vista a roupa de treino e faça cinco minutos de qualquer movimento: alongar, subir escada, dançar. Depois, decida se continua.",
+    "passos": [
+      { "titulo": "Separar a roupa de treino na noite anterior", "como": "Deixe à vista, com garrafa e fone. De manhã, há uma decisão a menos." },
+      { "titulo": "Combinar um treino com alguém", "como": "É mais difícil faltar quando alguém está esperando. Vale até por mensagem." },
+      { "titulo": "Definir o treino mínimo", "como": "Dez minutos em casa contam. Escreva quais exercícios, para não ter de pensar na hora." },
+      { "titulo": "Escolher um horário que já é meu", "como": "O melhor horário é o que você consegue repetir, e não o ideal." },
+      { "titulo": "Achar uma atividade de que eu goste", "como": "Dança, natação, pilates, caminhada com amigos. A que você faz é melhor do que a perfeita." }
+    ],
+    "exemplo": "Academia às segundas e quartas, na volta do trabalho, sem passar em casa. Nas semanas difíceis, 15 minutos na sala.",
+    "evite": "Voltar com carga alta para compensar as faltas. Se você tem alguma condição de saúde ou sente dor, converse com um profissional antes."
+  },
+  {
+    "id": "correr",
+    "titulo": "Quero começar a correr",
+    "outras": ["correr sem parar", "fico sem ar na corrida", "corrida para iniciantes", "treinar para uma prova de rua"],
+    "texto": "Quem está começando costuma correr rápido demais e parar por falta de ar. Alternar caminhada e corrida leve permite ficar mais tempo em movimento e melhora o fôlego aos poucos.",
+    "hoje": "Saia para caminhar 15 minutos. No meio, corra bem devagar por um minuto, três vezes.",
+    "passos": [
+      { "titulo": "Fazer 20 minutos alternando caminhada e corrida", "como": "Dois minutos andando e um correndo. O ritmo certo é aquele em que ainda dá para conversar." },
+      { "titulo": "Correr três vezes por semana, com descanso", "como": "Deixe um dia entre as corridas. O corpo se adapta no descanso." },
+      { "titulo": "Aumentar um pouco por semana", "como": "Mude só uma coisa: o tempo total ou os minutos correndo." },
+      { "titulo": "Usar um tênis confortável", "como": "Não precisa ser caro, mas não pode machucar. Bolha e dor afastam mais do que a preguiça." },
+      { "titulo": "Escolher uma prova curta para daqui a alguns meses", "como": "Uma data marcada dá sentido ao treino. Cinco quilômetros é uma ótima primeira distância." }
+    ],
+    "exemplo": "Oito semanas alternando caminhada e corrida. Na primeira, eram seis minutos correndo no total; na oitava, vinte seguidos.",
+    "evite": "Correr todos os dias logo no começo. Pare e procure atendimento se sentir dor no peito, tontura ou falta de ar fora do comum."
+  },
+  {
+    "id": "sono",
+    "titulo": "Como dormir melhor?",
+    "outras": ["durmo tarde", "insônia", "acordo com cansaço", "fico no celular até de madrugada", "regular o sono"],
+    "texto": "O corpo gosta de regularidade: acordar cada dia em um horário bagunça a hora de sentir sono. Por isso, costuma funcionar melhor arrumar primeiro a manhã, e não a noite.",
+    "hoje": "Escolha a hora de acordar de amanhã e deixe o celular carregando longe da cama.",
+    "passos": [
+      { "titulo": "Acordar no mesmo horário por 7 dias", "como": "Inclusive no fim de semana, com no máximo uma hora de diferença. O sono da noite se ajusta aos poucos." },
+      { "titulo": "Carregar o celular fora do quarto", "como": "Tira a luz, as notificações e a rolagem infinita de uma vez só." },
+      { "titulo": "Criar um aviso de fim do dia", "como": "Meia hora antes de deitar: luz baixa, banho, livro. Sempre na mesma ordem." },
+      { "titulo": "Rever o café e os cochilos", "como": "Teste ficar sem café depois do almoço por uma semana. Cochilo longo no fim da tarde também atrapalha." },
+      { "titulo": "Anotar as preocupações antes de deitar", "como": "Escreva o que está na cabeça e o primeiro passo de amanhã. O papel guarda por você." }
+    ],
+    "exemplo": "Despertador às 6h30 todos os dias e o carregador na sala. Na segunda semana, o sono passou a chegar às 23h sem esforço.",
+    "evite": "Ficar horas na cama tentando dormir. Levante, faça algo calmo e volte. Se a dificuldade durar semanas, procure um profissional de saúde."
+  },
+  {
+    "id": "peso",
+    "titulo": "Quero emagrecer",
+    "outras": ["perder peso", "dieta", "comer melhor", "alimentação saudável"],
+    "texto": "O número na balança muda por muitos motivos que você não controla, como líquido e hormônios. Metas de hábito dependem de você todos os dias e cuidam da saúde mesmo quando o número demora.",
+    "hoje": "Troque a meta: em vez de quilos, escolha um hábito para repetir nesta semana, como cozinhar em casa três vezes.",
+    "passos": [
+      { "titulo": "Escolher uma meta de hábito em vez de peso", "como": "Treinos por semana, refeições em casa ou noites bem dormidas. Todas cabem neste painel." },
+      { "titulo": "Marcar uma consulta com um profissional", "como": "Nutricionista ou médico podem montar algo para o seu corpo e a sua rotina. A rede pública também atende." },
+      { "titulo": "Acrescentar antes de cortar", "como": "Uma fruta, um copo de água, um vegetal no almoço. Somar é mais fácil de manter do que proibir." },
+      { "titulo": "Achar um movimento de que eu goste", "como": "Caminhada, dança, pilates. O que você repete vale mais do que o que gasta mais." },
+      { "titulo": "Medir de outros jeitos", "como": "Disposição, sono, fôlego na escada. Costumam melhorar antes da balança." }
+    ],
+    "exemplo": "A meta \"perder 5 kg\" virou \"150 treinos no ano\". O número passou a depender de sair de casa, e não da balança.",
+    "evite": "Dietas radicais, remédios sem receita e jejuns por conta própria. Se a comida ou o corpo causam sofrimento, procure ajuda profissional: isso é cuidado, e não fraqueza."
+  },
+  {
+    "id": "agua",
+    "titulo": "Como beber mais água?",
+    "outras": ["esqueço de beber água", "hidratação", "garrafa de água", "litros por dia"],
+    "texto": "Quase todo mundo esquece de beber água porque ela não está por perto na hora certa. É um problema de lembrete, e não de vontade.",
+    "hoje": "Encha uma garrafa agora e deixe onde você passa mais tempo.",
+    "passos": [
+      { "titulo": "Deixar uma garrafa sempre à vista", "como": "Na mesa de trabalho e na cabeceira. O que está à mão é bebido." },
+      { "titulo": "Ligar a água a momentos do dia", "como": "Ao acordar, antes de cada refeição e ao chegar em casa. São cinco copos sem precisar de alarme." },
+      { "titulo": "Contar em garrafas", "como": "Descubra quantos mililitros a sua tem e defina quantas por dia. É mais fácil do que contar copos." },
+      { "titulo": "Dar um gosto, se precisar", "como": "Rodelas de limão, hortelã ou água com gás, sem açúcar." }
+    ],
+    "exemplo": "Uma garrafa de 700 ml de manhã e outra à tarde, mais um copo em cada refeição. Virou hábito no check da semana.",
+    "evite": "Copiar a quantidade de outra pessoa. A necessidade varia com o corpo, o calor e a atividade; se você tem problema nos rins ou no coração, siga a orientação médica."
+  }
+]

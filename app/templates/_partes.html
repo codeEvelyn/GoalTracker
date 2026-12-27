@@ -1,0 +1,163 @@
+{# Pedaços usados em mais de uma página. #}
+{% from "_icone.html" import icone with context %}
+
+
+{#
+  Caixa de pergunta. Com respostas prontas, é uma busca comum (GET), e app.js
+  mostra os assuntos parecidos enquanto a pessoa digita. Com a IA, o envio é um
+  POST, e as perguntas sugeridas só preenchem o campo.
+#}
+{% macro caixa_da_ajudante(sugeridas=[], pergunta="", origem="", dica="Conte o que está acontecendo") -%}
+<form class="caixa-ajudante"
+  {% if com_ia %}method="post" action="{{ url_for('enviar_pergunta') }}" data-espera="Pensando…"
+  {% else %}method="get" action="{{ url_for('pagina_da_ajudante') }}" data-sugestoes="{{ url_for('sugestoes') }}"{% endif %}>
+  {% if origem and not com_ia %}<input type="hidden" name="origem" value="{{ origem }}">{% endif %}
+  <div class="caixa-ajudante-linha">
+    {{ icone("faisca") }}
+    <textarea name="pergunta" rows="1" maxlength="2000" required placeholder="{{ dica }}" aria-label="Pergunta para a ajudante">{{ pergunta }}</textarea>
+    <button class="botao-enviar" type="submit" aria-label="Enviar pergunta" title="Enviar">{{ icone("enviar") }}</button>
+  </div>
+  {% if com_ia %}
+  <div class="prontas">
+    {% for texto in sugeridas %}<button type="button" class="pronta" data-pergunta="{{ texto }}">{{ texto }}</button>{% endfor %}
+  </div>
+  <p class="nota" data-status>Ao enviar, a pergunta e os números das suas metas vão para a API da Anthropic.</p>
+  {% endif %}
+</form>
+{%- endmacro %}
+
+
+{#
+  Caixa de criar escrevendo. app.js mostra embaixo o que o app entendeu até agora.
+  Usa a aparência e o Enter da caixa da ajudante.
+#}
+{% macro caixa_de_criar(texto="") -%}
+<form class="caixa-ajudante" method="post" action="{{ url_for('criar_da_frase') }}" data-entende="{{ url_for('previa_da_frase') }}">
+  <div class="caixa-ajudante-linha">
+    {{ icone("lapis") }}
+    <textarea name="texto" rows="1" maxlength="1000" required autofocus placeholder="Ler 24 livros, juntar 6 mil até outubro e treinar 3x por semana" aria-label="O que você quer fazer">{{ texto }}</textarea>
+    <button class="botao-enviar" type="submit" aria-label="Criar" title="Criar">{{ icone("enviar") }}</button>
+  </div>
+  <ul class="entendido" data-entendido aria-live="polite"></ul>
+</form>
+{%- endmacro %}
+
+
+{# O que acabou de ser criado por uma frase, com jeito de editar ou desfazer. #}
+{% macro aviso_de_criacao(criados, faltou, mantidos, desfeito) -%}
+<section class="criado" id="criado" role="status">
+  {% if criados %}
+  <form method="post" action="{{ url_for('desfazer_da_frase') }}">
+    {% for item in criados %}<input type="hidden" name="criado" value="{{ item.etiqueta }}">{% endfor %}
+    <div class="criado-topo">
+      <strong>{{ "Desfeito. Isto continua criado:" if desfeito else "Pronto, está criado" }}</strong>
+      <button class="botao secundario" type="submit">{{ "Desfazer tudo" if criados | length > 1 else "Desfazer" }}</button>
+    </div>
+    <ul class="entendido">
+      {% for item in criados %}
+      <li>
+        {{ icone(item.icone) }}
+        <span class="entendido-texto">
+          <strong>{{ item.nome }}</strong>{% if item.sugerido %} <span class="etiqueta">Sugestão</span>{% endif %}
+          <span class="suave">{{ item.detalhe }}</span>
+        </span>
+        <a class="link" href="{{ url_for('editar_meta', slug=item.slug) if item.slug else url_for('semana') ~ '#editar-habitos' }}" aria-label="Editar: {{ item.nome }}">Editar</a>
+        {% if criados | length > 1 %}
+        <button class="botao-icone" type="submit" name="so" value="{{ item.etiqueta }}" aria-label="Desfazer: {{ item.nome }}" title="Desfazer">{{ icone("lixeira") }}</button>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </form>
+  {% elif desfeito %}
+  <strong>Desfeito</strong>
+  {% endif %}
+  {% for nome in mantidos %}
+  <p>“{{ nome }}” continua aqui, porque você já marcou progresso. Para apagar mesmo assim, use Excluir.</p>
+  {% endfor %}
+  {% if faltou %}
+  <p>Não entendi {% for texto in faltou %}“{{ texto }}”{{ ", " if not loop.last }}{% endfor %}. Tente <a class="link" href="{{ url_for('nova_meta') }}">escrever de outro jeito</a> ou <a class="link" href="{{ url_for('nova_meta') }}#modelos">escolher um modelo</a>.</p>
+  {% endif %}
+</section>
+{%- endmacro %}
+
+
+{% macro barra_de_progresso(resumo) -%}
+<div class="progresso">
+  {{ resumo.progresso | porcentagem }}
+  <div class="barra" aria-hidden="true"><div style="width: {{ resumo.largura_da_barra }}%"></div></div>
+</div>
+{%- endmacro %}
+
+
+{# Linha pequena, sem eixos, para os cartões da galeria. #}
+{% macro minigrafico(evolucao) -%}
+<svg class="minigrafico" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  {% if evolucao %}
+  <polyline class="linha-plano" points="{{ evolucao.plano }}"/>
+  <polyline class="linha-real" points="{{ evolucao.linha }}"/>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
+
+{#
+  O SVG estica para caber na tela, e por isso só tem as linhas. Textos e bolinhas
+  são HTML posicionado em %, para não esticarem junto. A dica de cada ponto
+  aparece só com CSS, ao passar o mouse ou navegar com Tab.
+#}
+{% macro grafico_de_evolucao(evolucao, meta) -%}
+<figure class="grafico">
+  <figcaption class="legenda">
+    <span><i class="amostra"></i> Você</span>
+    <span><i class="amostra tracejada"></i> Plano até {{ meta.alvo | numero(meta.unidade) }}</span>
+  </figcaption>
+  <div class="grafico-corpo">
+    <div class="eixo-y" aria-hidden="true">
+      {% for marca in evolucao.marcas_y %}<span style="top: {{ marca.posicao }}%">{{ marca.valor | numero }}</span>{% endfor %}
+    </div>
+    <div class="desenho">
+      {% for marca in evolucao.marcas_y %}<i class="grade" style="top: {{ marca.posicao }}%"></i>{% endfor %}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon class="area-real" points="{{ evolucao.area }}"/>
+        <polyline class="linha-plano" points="{{ evolucao.plano }}"/>
+        <polyline class="linha-real" points="{{ evolucao.linha }}"/>
+      </svg>
+      {% set ultimo = evolucao.pontos[-1] %}
+      <i class="bolinha" style="left: {{ ultimo.x }}%; top: {{ ultimo.y }}%"></i>
+      <b class="rotulo-final" style="left: {{ ultimo.x }}%; top: {{ ultimo.y }}%">{{ ultimo.valor | numero(meta.unidade) }}</b>
+      {% for ponto in evolucao.pontos %}
+      <div class="ponto" tabindex="0" role="img" aria-label="{{ ponto.data | data }}: {{ ponto.valor | quantidade(meta.unidade) }}">
+        <span class="ponto-area" style="left: {{ ponto.faixa_inicio }}%; width: {{ ponto.faixa_largura }}%"></span>
+        <i class="fio" style="left: {{ ponto.x }}%"></i>
+        <i class="bolinha" style="left: {{ ponto.x }}%; top: {{ ponto.y }}%"></i>
+        <span class="dica {{ 'dica-esquerda' if ponto.x > 60 }}" style="left: {{ ponto.x }}%">
+          <b>{{ ponto.valor | quantidade(meta.unidade) }}</b>
+          <span>Plano: {{ ponto.planejado | round(1) | numero(meta.unidade) }}</span>
+          <span>{{ ponto.data | data }}</span>
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="eixo-x" aria-hidden="true">
+      {% for marca in evolucao.marcas_x %}<span style="left: {{ marca.posicao }}%">{{ marca.valor }}</span>{% endfor %}
+    </div>
+  </div>
+</figure>
+{%- endmacro %}
+
+
+{% macro grafico_de_avanco(colunas, unidade) -%}
+<figure class="grafico colunas">
+  {% for coluna in colunas %}
+  {% set texto = ("+" if coluna.valor > 0 else "") ~ (coluna.valor | numero(unidade)) %}
+  <div class="coluna" tabindex="0" role="img" aria-label="{{ coluna.nome }}: {{ texto }}">
+    <div class="coluna-espaco">
+      <div class="coluna-barra {{ 'negativa' if coluna.valor < 0 }}" style="bottom: {{ coluna.base }}%; height: {{ coluna.altura }}%"></div>
+      <b class="coluna-valor {{ 'sempre' if coluna.destaque }}" style="bottom: {{ coluna.base + coluna.altura }}%">{{ texto }}</b>
+    </div>
+    <span>{{ coluna.nome }}</span>
+  </div>
+  {% endfor %}
+</figure>
+{%- endmacro %}

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "crescer-redes",
+    "titulo": "Como ganhar mais seguidores?",
+    "outras": ["crescer no instagram", "crescer no tiktok", "aumentar inscritos do canal", "ter mais alcance", "viralizar"],
+    "texto": "Seguidor novo vem de conteúdo que alcança quem ainda não conhece você e de um perfil que deixa claro por que ficar. Quando um dos dois falha, o número para.",
+    "hoje": "Abra as estatísticas do seu perfil e anote os três conteúdos que mais trouxeram seguidores. O que eles têm em comum?",
+    "passos": [
+      { "titulo": "Achar os três posts que mais trouxeram seguidores", "como": "Procure por seguidores ganhos, e não por curtidas. Um post pode agradar quem já segue e não atrair ninguém." },
+      { "titulo": "Fazer três versões do melhor tema", "como": "Mesmo assunto, começos diferentes: uma pergunta, um erro comum, um resultado. Publique em semanas diferentes." },
+      { "titulo": "Reescrever a bio em uma frase clara", "como": "Diga para quem é e o que a pessoa encontra ali. Peça para alguém de fora ler e explicar o que entendeu." },
+      { "titulo": "Criar uma série com continuação", "como": "Episódios numerados dão um motivo para seguir hoje, e não depois." },
+      { "titulo": "Fazer um conteúdo em dupla por mês", "como": "Procure alguém do seu tamanho e com público parecido. As duas audiências se conhecem." }
+    ],
+    "exemplo": "Um perfil sobre estudos viu que \"o que eu faria diferente\" trazia mais gente do que dicas soltas. Virou uma série de dez episódios.",
+    "evite": "Comprar seguidores ou entrar em grupos de troca. O número sobe, mas essas pessoas não assistem, e o alcance costuma piorar."
+  },
+  {
+    "id": "sem-ideias-conteudo",
+    "titulo": "Estou sem ideias de conteúdo",
+    "outras": ["o que postar", "ideias de vídeo", "bloqueio criativo", "sobre o que gravar", "pauta para posts"],
+    "texto": "Falta de ideia costuma ser falta de um lugar para guardá-las. As boas pautas já aparecem no seu dia: em perguntas, erros e conversas.",
+    "hoje": "Abra os comentários dos seus três últimos posts e de um perfil parecido. Copie cinco perguntas que as pessoas fizeram.",
+    "passos": [
+      { "titulo": "Listar 20 perguntas que o meu público faz", "como": "Use comentários, mensagens e as dúvidas que você tinha há seis meses. Vinte perguntas dão mais de um mês de conteúdo." },
+      { "titulo": "Criar um banco de ideias no celular", "como": "Uma nota só, sempre à mão. Anote na hora, em uma frase, sem julgar." },
+      { "titulo": "Separar as ideias em três tipos", "como": "Ensinar algo, contar uma história e dar uma opinião. Alternar os tipos evita a sensação de repetição." },
+      { "titulo": "Reaproveitar um conteúdo antigo", "como": "Pegue um que foi bem há meses e mude o começo ou o formato. Quase ninguém viu tudo o que você já fez." },
+      { "titulo": "Gravar a resposta de uma pergunta", "como": "Escolha a mais simples da lista e responda em até um minuto, como se fosse para um amigo." }
+    ],
+    "exemplo": "A pergunta \"qual curso você fez?\" rendeu quatro conteúdos: a resposta, os cursos que não valeram, como escolher e o que dá para aprender de graça.",
+    "evite": "Esperar uma ideia original. Quase todo tema já foi feito; o que muda é a sua experiência com ele."
+  },
+  {
+    "id": "vergonha",
+    "titulo": "Tenho vergonha de aparecer",
+    "outras": ["medo de gravar", "medo de julgamento", "timidez na câmera", "não gosto da minha voz", "criar conteúdo sem mostrar o rosto"],
+    "texto": "Vergonha de aparecer é muito comum e diminui com repetição, e não com coragem. Os primeiros vídeos quase sempre são vistos por pouca gente, o que é ótimo para treinar.",
+    "hoje": "Grave 30 segundos contando o que você fez hoje. Não publique e não assista ainda. Só grave.",
+    "passos": [
+      { "titulo": "Gravar um vídeo de 30 segundos só para mim", "como": "Repita por alguns dias, sempre falando com uma pessoa imaginária específica. A voz solta mais rápido do que parece." },
+      { "titulo": "Publicar um conteúdo sem mostrar o rosto", "como": "Tela gravada, mãos trabalhando, texto com narração. Isso já conta como começar." },
+      { "titulo": "Definir o que eu não vou mostrar", "como": "Casa, família, trabalho. Ter limites claros deixa mais leve o que você decide mostrar." },
+      { "titulo": "Publicar e só olhar no dia seguinte", "como": "Nas primeiras horas, qualquer número parece um julgamento. Um dia de distância ajuda." }
+    ],
+    "exemplo": "Dez vídeos gravados e guardados, depois três só com a tela e a voz. O primeiro com o rosto saiu no segundo mês, e foi o mais comentado.",
+    "evite": "Se comparar com quem grava há anos. Procure o primeiro vídeo daquele perfil, e não o último."
+  },
+  {
+    "id": "estagnei-redes",
+    "titulo": "Meu perfil parou de crescer",
+    "outras": ["estagnou", "perdi seguidores", "o alcance caiu", "ninguém vê meus posts", "poucas visualizações", "o algoritmo não entrega", "reels sem alcance"],
+    "texto": "Todo perfil passa por períodos parados. Antes de mudar tudo, descubra em que ponto as pessoas estão indo embora: elas não veem, não param ou não seguem?",
+    "hoje": "Compare o alcance dos seus últimos dez posts. Separe os três melhores e os três piores e procure uma diferença.",
+    "passos": [
+      { "titulo": "Descobrir onde as pessoas desistem", "como": "Pouco alcance pede tema ou começo melhor. Muito alcance e poucos seguidores pedem um perfil mais claro." },
+      { "titulo": "Testar só começos novos por duas semanas", "como": "Mantenha tema e formato e troque os três primeiros segundos ou a primeira linha." },
+      { "titulo": "Comparar com as duas semanas anteriores", "como": "Use a média, e não o melhor post. Um acerto isolado engana." },
+      { "titulo": "Voltar ao tema que já funcionou", "como": "Refaça seu melhor conteúdo com o que você sabe hoje." },
+      { "titulo": "Conversar com cinco seguidores", "como": "Pergunte por que seguem e o que gostariam de ver. Cinco respostas mostram mais do que uma semana de gráficos." }
+    ],
+    "exemplo": "O alcance estava bom, mas ninguém seguia. A bio dizia só \"vivendo e aprendendo\". Trocada por uma frase clara, o mesmo conteúdo passou a converter.",
+    "evite": "Mudar nicho, visual e horário ao mesmo tempo. Se melhorar, você não saberá por quê."
+  },
+  {
+    "id": "frequencia-posts",
+    "titulo": "Quantas vezes devo postar?",
+    "outras": ["frequência de posts", "postar todo dia", "melhor horário para publicar", "calendário de conteúdo"],
+    "texto": "A frequência certa é a que você consegue manter por três meses sem sofrer. Regularidade ajuda o público a criar o hábito de ver você, e ajuda você a melhorar.",
+    "hoje": "Olhe sua agenda e responda com sinceridade: quantos conteúdos você consegue fazer em uma semana ruim? Comece por esse número.",
+    "passos": [
+      { "titulo": "Escolher os dias fixos de publicação", "como": "Dois ou três por semana já é um bom começo. Dias fixos tiram a decisão do caminho." },
+      { "titulo": "Gravar três conteúdos de uma vez", "como": "Separar ideia, gravação e edição em dias diferentes rende mais do que fazer tudo no mesmo dia." },
+      { "titulo": "Manter uma semana de folga pronta", "como": "Conteúdos guardados evitam que uma gripe quebre a sequência." },
+      { "titulo": "Testar dois horários por duas semanas", "como": "Veja nas estatísticas quando seu público está ativo. O melhor horário do outro não é necessariamente o seu." }
+    ],
+    "exemplo": "Terça e sexta, gravando no domingo de manhã. Em três meses, foram 24 conteúdos, sem nenhum dia de correria.",
+    "evite": "Prometer um post por dia logo no começo. A qualidade cai, a cobrança sobe, e o perfil para."
+  },
+  {
+    "id": "engajamento",
+    "titulo": "Ninguém comenta nos meus posts",
+    "outras": ["pouco engajamento", "poucas curtidas", "como criar comunidade", "conversar com o público"],
+    "texto": "As pessoas comentam quando é fácil e quando percebem que alguém responde. Um convite genérico não puxa conversa; uma pergunta simples puxa.",
+    "hoje": "Responda aos comentários que ficaram sem resposta, sempre terminando com uma pergunta.",
+    "passos": [
+      { "titulo": "Terminar três posts com uma pergunta fácil", "como": "Que se responda em uma palavra: \"manhã ou noite?\". Pergunta que exige pensar vira silêncio." },
+      { "titulo": "Responder com outra pergunta", "como": "\"Obrigada!\" encerra a conversa. \"E você, já tentou?\" continua." },
+      { "titulo": "Comentar de verdade em cinco perfis parecidos", "como": "Duas frases sobre o conteúdo, sem divulgar o seu. Gente do mesmo assunto acaba visitando." },
+      { "titulo": "Pedir a opinião em uma decisão real", "como": "Duas opções de tema, capa ou nome. Quem escolhe volta para ver o resultado." }
+    ],
+    "exemplo": "\"Vocês leem no papel ou na tela?\" teve mais respostas do que um texto inteiro sobre leitura. As respostas viraram o post seguinte.",
+    "evite": "Pedir comentários em troca de algo ou provocar polêmica só pelo número. Atrai quem não tem nada a ver com você."
+  }
+]

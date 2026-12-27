@@ -1,0 +1,77 @@
+{#
+  Molde de todas as páginas. Cada página define no início:
+    titulo        nome mostrado na aba, no topo e no título
+    icone_pagina  nome de um ícone de static/icones.svg
+    slug_aberto   só nas páginas de uma meta, para destacá-la no menu
+#}
+{% from "_icone.html" import icone with context %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} · Painel 2027</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='estilo.css') }}">
+  <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}" type="image/svg+xml">
+  {# Fica no head, sem defer, para o tema entrar antes de a página aparecer. #}
+  <script src="{{ url_for('static', path='tema.js') }}"></script>
+  <script src="{{ url_for('static', path='app.js') }}" defer></script>
+</head>
+<body>
+  <aside class="lateral">
+    <div class="lateral-topo">
+      <a class="espaco" href="{{ url_for('visao_geral') }}">
+        <span class="espaco-letra" aria-hidden="true">P</span>
+        Painel 2027
+      </a>
+      <button id="botao-tema" class="botao-icone" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+        {{ icone("tema") }}
+      </button>
+    </div>
+
+    <nav aria-label="Principal">
+      <a href="{{ url_for('visao_geral') }}" {% if pagina == "visao_geral" %}aria-current="page"{% endif %}>
+        {{ icone("alvo") }} Visão geral
+      </a>
+      <a href="{{ url_for('semana') }}" {% if pagina == "semana" %}aria-current="page"{% endif %}>
+        {{ icone("check") }} Check da semana
+      </a>
+      <a href="{{ url_for('pagina_da_ajudante') }}" {% if pagina == "ajudante" %}aria-current="page"{% endif %}>
+        {{ icone("faisca") }} Ajudante
+      </a>
+    </nav>
+
+    <nav class="lateral-metas" aria-labelledby="titulo-menu-metas">
+      <p id="titulo-menu-metas" class="lateral-titulo">Metas</p>
+      {% for item in metas_do_menu %}
+      <a href="{{ url_for('pagina_da_meta', slug=item.slug) }}" {% if slug_aberto == item.slug %}aria-current="page"{% endif %}>
+        {{ icone(item.icone) }} <span class="corta">{{ item.nome }}</span>
+      </a>
+      {% endfor %}
+      <a href="{{ url_for('nova_meta') }}" {% if pagina == "nova" %}aria-current="page"{% endif %}>
+        {{ icone("mais") }} Nova meta
+      </a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="topo">
+      {% if slug_aberto or pagina == "nova" %}
+      <a href="{{ url_for('visao_geral') }}">Visão geral</a> <span class="suave">/</span>
+      {% endif %}
+      {{ icone(icone_pagina) }} <span class="corta">{{ titulo }}</span>
+      <span class="topo-direita">
+        {% if MODO_EXEMPLO %}<span class="etiqueta" title="Dados de exemplo">Exemplo</span>{% endif %}
+        {% block topo_direita %}{% endblock %}
+      </span>
+    </div>
+
+    <article class="pagina">
+      <div class="pagina-icone">{{ icone(icone_pagina) }}</div>
+      <h1>{{ titulo }}</h1>
+      {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+      {% block conteudo %}{% endblock %}
+    </article>
+  </main>
+</body>
+</html>

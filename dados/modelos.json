@@ -1,0 +1,28 @@
+[
+  { "nome": "Seguidores no Instagram", "categoria": "redes", "unidade": "seguidores", "alvo": 5000, "passos": ["Definir três temas fixos de conteúdo", "Escolher os dias da semana para publicar"] },
+  { "nome": "Seguidores no TikTok", "categoria": "redes", "unidade": "seguidores", "alvo": 5000, "passos": ["Testar três formatos de vídeo curto", "Gravar vídeos em lote uma vez por semana"] },
+  { "nome": "Inscritos no YouTube", "categoria": "redes", "unidade": "inscritos", "alvo": 1000, "passos": ["Criar o canal e a identidade visual", "Listar 20 perguntas que o público faz"] },
+  { "nome": "Conteúdos publicados", "categoria": "redes", "unidade": "posts", "alvo": 150, "passos": ["Montar um calendário simples", "Criar um banco de ideias"] },
+
+  { "nome": "Dinheiro guardado", "categoria": "dinheiro", "unidade": "R$", "alvo": 6000, "passos": ["Listar os gastos fixos do mês", "Separar o valor no dia em que receber"] },
+  { "nome": "Reserva de emergência", "categoria": "dinheiro", "unidade": "R$", "alvo": 9000, "passos": ["Somar quanto custa um mês de vida", "Escolher onde a reserva vai ficar"] },
+  { "nome": "Dívida quitada", "categoria": "dinheiro", "unidade": "R$", "alvo": 3000, "passos": ["Listar cada dívida com o valor e os juros", "Perguntar as condições para quitar antes"] },
+  { "nome": "Viagem dos sonhos", "categoria": "dinheiro", "unidade": "R$", "alvo": 8000, "passos": ["Pesquisar o custo total da viagem", "Escolher o mês mais barato para ir"] },
+
+  { "nome": "Livros lidos", "categoria": "leitura", "unidade": "livros", "alvo": 24, "passos": ["Montar a fila dos próximos 5 livros", "Escolher um horário fixo de leitura"] },
+  { "nome": "Páginas lidas", "categoria": "leitura", "unidade": "páginas", "alvo": 6000, "passos": ["Deixar o livro atual sempre à vista"] },
+
+  { "nome": "Horas de estudo", "categoria": "estudo", "unidade": "horas", "alvo": 300, "passos": ["Reservar horários fixos na semana", "Escolher um projeto para aplicar o que estudar"] },
+  { "nome": "Aulas de inglês", "categoria": "estudo", "unidade": "aulas", "alvo": 90, "passos": ["Fazer um teste de nível", "Escolher o curso ou quem vai dar aula"] },
+  { "nome": "Cursos concluídos", "categoria": "estudo", "unidade": "cursos", "alvo": 6, "passos": ["Escolher só o primeiro curso", "Criar um projeto pequeno ao fim de cada um"] },
+
+  { "nome": "Treinos feitos", "categoria": "saude", "unidade": "treinos", "alvo": 150, "passos": ["Escolher os dias fixos de treino", "Deixar a roupa separada na noite anterior"] },
+  { "nome": "Quilômetros corridos", "categoria": "saude", "unidade": "km", "alvo": 500, "passos": ["Começar alternando corrida e caminhada", "Escolher uma prova de 5 km"] },
+  { "nome": "Noites bem dormidas", "categoria": "saude", "unidade": "noites", "alvo": 250, "passos": ["Definir a hora de largar o celular"] },
+
+  { "nome": "Projetos no portfólio", "categoria": "carreira", "unidade": "projetos", "alvo": 4, "passos": ["Listar problemas reais que eu poderia resolver", "Escrever o README antes do código"] },
+  { "nome": "Vagas com candidatura enviada", "categoria": "carreira", "unidade": "vagas", "alvo": 60, "passos": ["Atualizar o currículo e o LinkedIn", "Montar uma lista de empresas"] },
+  { "nome": "Conversas com gente da área", "categoria": "carreira", "unidade": "conversas", "alvo": 24, "passos": ["Listar 10 pessoas que admiro", "Escrever uma mensagem curta de apresentação"] },
+
+  { "nome": "Receitas novas", "categoria": "outra", "unidade": "receitas", "alvo": 26, "passos": ["Escolher as 4 primeiras receitas"] }
+]

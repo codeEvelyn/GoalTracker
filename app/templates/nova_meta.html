@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+{% from "_partes.html" import caixa_de_criar with context %}
+
+{% set titulo = "Nova meta" %}
+{% set icone_pagina = "mais" %}
+
+{% block conteudo %}
+<p class="suave">Escreva do seu jeito, uma coisa ou várias. O painel cuida do alvo, do prazo e do ritmo.</p>
+{{ caixa_de_criar(texto) }}
+
+<details id="modelos" {% if erro %}open{% endif %}>
+<summary>Escolher um modelo</summary>
+<ul class="modelos">
+  <li class="cartao"><a href="{{ url_for('nova_meta') }}?modelo=branco">{{ icone("mais") }} <span>Começar do zero<small>Você define tudo</small></span></a></li>
+</ul>
+
+{% for id, categoria in CATEGORIAS.items() %}
+<h2>{{ categoria.nome }}</h2>
+<ul class="modelos">
+  {% for modelo in modelos if modelo.categoria == id %}
+  <li class="cartao">
+    <a href="{{ url_for('nova_meta') }}?modelo={{ modelo.nome | urlencode }}">
+      {{ icone(categoria.icone) }} <span>{{ modelo.nome }}<small>{{ modelo.alvo | quantidade(modelo.unidade) }}</small></span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+</details>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+
+{% set titulo = "Check da semana" %}
+{% set icone_pagina = "check" %}
+
+{% block conteudo %}
+<div class="semana-topo">
+  <a class="botao-icone" href="{{ url_for('semana') }}?dia={{ semana_anterior }}" aria-label="Semana anterior" title="Semana anterior">{{ icone("esquerda") }}</a>
+  <h2 id="titulo-semana">{{ dias[0] | data }} → {{ dias[-1] | data }}</h2>
+  {% if proxima_semana <= hoje %}
+  <a class="botao-icone" href="{{ url_for('semana') }}?dia={{ proxima_semana }}" aria-label="Próxima semana" title="Próxima semana">{{ icone("direita") }}</a>
+  {% endif %}
+</div>
+
+{% if linhas %}
+<div class="tabela-rolagem" role="region" aria-labelledby="titulo-semana" tabindex="0">
+  <table class="semana">
+    <thead>
+      <tr>
+        <th scope="col">Hábito</th>
+        {% for dia in dias %}
+        <th scope="col" {% if dia == hoje %}class="hoje"{% endif %}>{{ nomes_dos_dias[loop.index0] }} {{ dia.day }}</th>
+        {% endfor %}
+        <th scope="col">Na semana</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for linha in linhas %}
+      <tr class="{{ 'no-ritmo' if linha.cumprido }}">
+        <th scope="row">{{ linha.habito.nome }}</th>
+        {% for dia in dias %}
+        {% set feito = linha.feitos[loop.index0] %}
+        <td>
+          <form method="post" action="{{ url_for('alternar_check') }}">
+            <input type="hidden" name="habito_id" value="{{ linha.habito.id }}">
+            <input type="hidden" name="dia" value="{{ dia }}">
+            <button class="caixa" type="submit" role="checkbox" aria-checked="{{ 'true' if feito else 'false' }}" aria-label="{{ linha.habito.nome }}, {{ dia | data }}" {% if dia > hoje %}disabled{% endif %}>{{ icone("marca") }}</button>
+          </form>
+        </td>
+        {% endfor %}
+        <td><span class="etiqueta">{{ linha.total }} de {{ linha.habito.vezes_por_semana }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="suave">Nenhum hábito ainda. Crie o primeiro aqui embaixo.</p>
+{% endif %}
+
+<details id="editar-habitos" {% if not linhas %}open{% endif %}>
+  <summary>Editar hábitos</summary>
+  <ul class="plano">
+    {% for linha in linhas %}
+    <li>
+      <span class="plano-titulo">{{ linha.habito.nome }}</span>
+      <span class="suave">{{ linha.habito.vezes_por_semana }}x por semana</span>
+      <form method="post" action="{{ url_for('excluir_habito', habito_id=linha.habito.id) }}" data-confirma="Excluir este hábito e todas as marcações dele?">
+        <button class="botao-icone" type="submit" aria-label="Excluir: {{ linha.habito.nome }}" title="Excluir">{{ icone("lixeira") }}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  <form class="formulario" method="post" action="{{ url_for('salvar_habito') }}">
+    <label class="cresce">Hábito
+      <input name="nome" maxlength="60" pattern=".*\S.*" required>
+    </label>
+    <label>Vezes por semana
+      <input type="number" name="vezes_por_semana" min="1" max="7" value="3" required>
+    </label>
+    <button class="botao secundario" type="submit">Salvar</button>
+  </form>
+  <p class="nota">Para mudar a frequência, salve de novo com o mesmo nome.</p>
+</details>
+{% endblock %}

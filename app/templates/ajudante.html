@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+{% from "_partes.html" import caixa_da_ajudante with context %}
+
+{% set titulo = "Ajudante" %}
+{% set icone_pagina = "faisca" %}
+
+{% block conteudo %}
+<p class="frase">Ela conhece suas metas, seu histórico e seu plano. Só sugere: quem decide o que entra no plano é você.</p>
+
+<ol class="conversa">
+  {% for mensagem in mensagens %}
+  <li id="mensagem-{{ mensagem.id }}" class="{{ mensagem.autor }}">
+    <span class="so-leitor">{{ "Você" if mensagem.autor == "pessoa" else "Ajudante" }}:</span>
+    {% if mensagem.autor == "ajudante" %}{{ icone("faisca") }}{% endif %}
+    <div>
+      <p class="mensagem">{{ mensagem.texto }}</p>
+      {% for sugestao in sugestoes.get(mensagem.id, []) %}
+      <div class="cartao sugestao">
+        <div>
+          <strong>{{ sugestao.titulo }}</strong>
+          <span class="suave">{{ sugestao.porque }}</span>
+          <span class="suave">{{ icone(sugestao.meta.icone) }} {{ sugestao.meta.nome }}{% if sugestao.prazo %}, até {{ sugestao.prazo | data }}{% endif %}</span>
+        </div>
+        {% if sugestao.situacao == "pendente" %}
+        <form class="lado-a-lado" method="post" action="{{ url_for('responder_sugestao', sugestao_id=sugestao.id) }}">
+          <button class="botao" name="decisao" value="aceita">Pôr no plano</button>
+          <button class="botao secundario" name="decisao" value="dispensada">Dispensar</button>
+        </form>
+        {% else %}
+        <span class="etiqueta">{{ "No plano" if sugestao.situacao == "aceita" else "Dispensada" }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+
+<div id="fim">
+{{ caixa_da_ajudante([
+  "O que eu faço esta semana?",
+  "Que caminho eu ainda não tentei?",
+  "Monte um plano para eu recuperar o atraso",
+], pergunta=pergunta) }}
+</div>
+
+<details {% if erro %}open{% endif %}>
+  <summary>Como ligar a ajudante</summary>
+  <ol class="instrucoes">
+    <li>Entre no <a class="link" href="https://platform.claude.com" target="_blank" rel="noopener noreferrer">Claude Console</a>, crie uma chave de API e adicione créditos. É uma conta separada do claude.ai, e cada pergunta tem um custo.</li>
+    <li>No arquivo <code>.env</code> do projeto, escreva <code>ANTHROPIC_API_KEY=</code> seguido da chave.</li>
+    <li>Reinicie o app.</li>
+  </ol>
+</details>
+
+{% if mensagens %}
+<form method="post" action="{{ url_for('apagar_conversa') }}" data-confirma="Apagar toda a conversa? O que já está no plano continua lá.">
+  <button class="botao secundario" type="submit">Apagar conversa</button>
+</form>
+{% endif %}
+{% endblock %}

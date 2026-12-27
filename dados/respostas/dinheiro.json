@@ -1,0 +1,113 @@
+[
+  {
+    "id": "ganho-pouco",
+    "titulo": "Como guardar dinheiro ganhando pouco?",
+    "outras": ["economizar com salário baixo", "nunca sobra dinheiro no fim do mês", "juntar uma grana", "poupar", "não consigo guardar nada"],
+    "texto": "Com pouca folga, guardar o que sobra não funciona, porque quase nunca sobra. O caminho é separar um valor pequeno logo que o dinheiro entra e procurar um corte que se repita todo mês.",
+    "hoje": "Abra o extrato do último mês e marque três gastos que você não faria de novo. Some os três.",
+    "passos": [
+      { "titulo": "Definir um valor fixo para o dia do pagamento", "como": "Pode ser bem pouco. Programe a transferência para o mesmo dia, para não depender de lembrar." },
+      { "titulo": "Separar o dinheiro da conta do dia a dia", "como": "Dinheiro à vista é dinheiro gasto. Uma conta ou um cofrinho separado já resolve." },
+      { "titulo": "Renegociar uma conta fixa", "como": "Internet, celular ou seguro. Uma ligação pode baixar um valor que você paga doze vezes por ano." },
+      { "titulo": "Guardar a diferença do que cortei", "como": "Cancelou uma assinatura? Transfira o mesmo valor no mesmo dia. Sem isso, o corte some em outro gasto." },
+      { "titulo": "Aumentar um pouco a cada três meses", "como": "Suba o valor quando o atual já não fizer falta." }
+    ],
+    "exemplo": "Começou com R$ 30 por mês. O plano de celular renegociado liberou mais R$ 25, e uma assinatura cancelada, R$ 20. Em um ano, são R$ 900.",
+    "evite": "Cortar tudo o que dá prazer. Um orçamento sem nenhum respiro costuma durar poucas semanas."
+  },
+  {
+    "id": "impulso",
+    "titulo": "Compro por impulso",
+    "outras": ["gasto demais", "não resisto a promoções", "compras online", "gastei com bobagem", "controlar os gastos", "parar de gastar", "pedir delivery no ifood"],
+    "texto": "A compra por impulso resolve um sentimento, e não uma necessidade: tédio, cansaço, ansiedade ou a sensação de que a oferta vai acabar. Colocar tempo entre a vontade e o pagamento já muda bastante coisa.",
+    "hoje": "Apague o cartão salvo na loja ou no aplicativo em que você mais compra sem planejar.",
+    "passos": [
+      { "titulo": "Tirar o cartão salvo das lojas", "como": "Ter de levantar para pegar o cartão dá tempo de pensar." },
+      { "titulo": "Criar uma lista de espera de 48 horas", "como": "Anote o item e o preço. Se em dois dias você ainda quiser e couber no mês, compre sem culpa." },
+      { "titulo": "Anotar o que quase comprei neste mês", "como": "Some no fim do mês. Ver o total que você não gastou motiva mais do que ver o que gastou." },
+      { "titulo": "Descobrir o meu gatilho", "como": "Repare no horário e no humor de cada vontade. Se for sempre à noite, o problema pode ser cansaço." },
+      { "titulo": "Separar um valor livre por mês", "como": "Um limite pequeno para gastar como quiser, sem justificar. Proibição total costuma terminar em exagero." }
+    ],
+    "exemplo": "O delivery aparecia sempre às quintas, dia de sair tarde. Uma refeição congelada para esse dia cortou três pedidos por mês.",
+    "evite": "Seguir perfis e listas de ofertas para \"economizar\". Desconto em algo que você não ia comprar ainda é gasto."
+  },
+  {
+    "id": "renda-variavel",
+    "titulo": "Minha renda muda todo mês",
+    "outras": ["trabalho por conta própria", "freelancer", "renda variável", "não tenho salário fixo", "mês fraco"],
+    "texto": "Quando o valor muda todo mês, um alvo fixo aperta nos meses fracos e desperdiça os bons. A saída é trabalhar com porcentagem e criar um colchão entre o que entra e o que você usa.",
+    "hoje": "Anote quanto entrou em cada um dos últimos seis meses. O menor valor é a base mais segura para planejar.",
+    "passos": [
+      { "titulo": "Calcular quanto custa um mês básico", "como": "Moradia, comida, transporte e contas. Esse é o número que precisa estar garantido primeiro." },
+      { "titulo": "Escolher a porcentagem que vou guardar", "como": "Comece com pouco, como 5% ou 10% de tudo o que entrar, e aplique sempre no mesmo dia." },
+      { "titulo": "Separar o que é meu do que é do trabalho", "como": "Reserve impostos e custos antes de contar o dinheiro como seu." },
+      { "titulo": "Montar uma reserva para os meses fracos", "como": "Nos meses bons, guarde o que passar da média. Ela paga a diferença quando entrar menos." },
+      { "titulo": "Definir um salário para mim", "como": "Transfira para você um valor fixo por mês, e deixe o resto na reserva." }
+    ],
+    "exemplo": "Meses de R$ 1.800 a R$ 4.000, com custo básico de R$ 1.700. O \"salário\" ficou em R$ 2.000, e os meses bons encheram a reserva.",
+    "evite": "Subir o padrão de vida depois de um mês ótimo. Ele pode não se repetir no seguinte."
+  },
+  {
+    "id": "renda-extra",
+    "titulo": "Como conseguir uma renda extra?",
+    "outras": ["ganhar mais dinheiro", "bico", "vender alguma coisa", "trabalho extra", "fazer freela"],
+    "texto": "O dinheiro extra mais rápido costuma vir do que você já tem ou já sabe. Quanto menor o investimento para começar, menor o risco de a renda extra virar um gasto.",
+    "hoje": "Olhe em volta e fotografe três coisas que você não usa há um ano. Publique uma delas hoje.",
+    "passos": [
+      { "titulo": "Listar cinco coisas para vender", "como": "Roupas, livros, eletrônicos, móveis. Pesquise o preço de usados iguais antes de anunciar." },
+      { "titulo": "Escrever o que eu sei fazer que alguém pagaria", "como": "Aulas, bolos, revisão de texto, consertos, cuidar de pets. Pense no que já pedem para você de graça." },
+      { "titulo": "Oferecer um serviço para três conhecidos", "como": "Combine o que está incluído e o prazo por escrito. Peça uma avaliação no final." },
+      { "titulo": "Calcular quanto rende por hora", "como": "Desconte material, taxas e transporte. Algumas ideias dão trabalho e quase nenhum dinheiro." },
+      { "titulo": "Mandar o extra direto para a meta", "como": "Transfira assim que receber, antes de misturar com o resto." }
+    ],
+    "exemplo": "Quatro peças de roupa e um monitor parado renderam R$ 480. Duas aulas particulares por semana passaram a somar R$ 400 por mês.",
+    "evite": "Propostas que pedem pagamento para começar ou prometem ganho garantido. São sinais comuns de golpe."
+  },
+  {
+    "id": "imprevisto",
+    "titulo": "Tive um imprevisto e usei o que guardei",
+    "outras": ["mexi na reserva", "gastei a poupança", "emergência", "recomeçar a guardar do zero"],
+    "texto": "Usar a reserva em uma emergência é exatamente o motivo de ela existir. O número caiu, mas você evitou uma dívida. Agora é recomeçar com um plano leve.",
+    "hoje": "Registre o novo total na meta, usando \"Novo total\". O painel recalcula o ritmo na hora.",
+    "passos": [
+      { "titulo": "Registrar o novo total guardado", "como": "Um número verdadeiro, mesmo menor, permite planejar. Esconder a queda só adia a decisão." },
+      { "titulo": "Ver se o imprevisto pode se repetir", "como": "Conserto de carro, remédio, veterinário. Se for provável, crie uma parte da reserva só para isso." },
+      { "titulo": "Recomeçar com metade do valor de antes", "como": "Por um ou dois meses, até o orçamento respirar. O importante é não perder o costume." },
+      { "titulo": "Ajustar o prazo da meta, se preciso", "como": "Use o simulador \"E se…\" para achar uma data possível em vez de um valor sofrido." }
+    ],
+    "exemplo": "O dentista levou R$ 1.200 dos R$ 3.000 guardados. O valor mensal caiu pela metade por dois meses, e a meta foi de dezembro para março.",
+    "evite": "Parcelar gastos novos para \"não mexer na reserva\", se os juros forem maiores do que ela rende."
+  },
+  {
+    "id": "dividas",
+    "titulo": "Tenho dívidas. Guardo ou pago?",
+    "outras": ["pagar dívida ou juntar dinheiro", "cartão de crédito atrasado", "nome sujo", "sair do vermelho", "juros altos"],
+    "texto": "Dívida com juros altos cresce mais rápido do que uma reserva comum, então costuma vir primeiro. Mas saber exatamente o que você deve já tira boa parte do peso.",
+    "hoje": "Escreva todas as dívidas em um papel: para quem, quanto e qual é o juro. Só isso, sem resolver nada ainda.",
+    "passos": [
+      { "titulo": "Listar as dívidas com valor e juros", "como": "Inclua parcelas e empréstimos com conhecidos. O contrato ou o aplicativo do banco mostra a taxa." },
+      { "titulo": "Colocar em primeiro a de juros mais altos", "como": "Cartão de crédito e cheque especial costumam estar no topo. Nas outras, mantenha o pagamento em dia." },
+      { "titulo": "Pedir uma proposta de quitação", "como": "Pergunte o valor à vista e o parcelado. Peça por escrito e compare antes de aceitar." },
+      { "titulo": "Parar de criar dívida nova", "como": "Guarde o cartão enquanto durar o plano. Pagar uma e abrir outra mantém tudo no lugar." },
+      { "titulo": "Guardar um valor pequeno para emergências", "como": "Mesmo pagando dívidas, um pouco guardado evita voltar ao cartão no primeiro imprevisto." }
+    ],
+    "exemplo": "Três dívidas, e a do cartão com os juros mais altos. Com ela negociada e quitada primeiro, a parcela que sobrou passou a pagar as outras duas.",
+    "evite": "Aceitar o primeiro acordo por ansiedade ou pagar quem promete limpar o nome. O Procon da sua cidade orienta de graça."
+  },
+  {
+    "id": "viagem",
+    "titulo": "Como juntar para uma viagem?",
+    "outras": ["quero viajar", "viajar para fora do país", "quanto custa a viagem", "planejar as férias"],
+    "texto": "Uma viagem vira meta quando tem custo total e data. Sem isso, qualquer valor parece pouco e qualquer mês parece cedo.",
+    "hoje": "Pesquise o preço da passagem e de três noites de hospedagem para o destino. Já dá uma ideia do tamanho da meta.",
+    "passos": [
+      { "titulo": "Somar o custo total da viagem", "como": "Passagem, hospedagem, comida, passeios, transporte, documentos e uma folga para imprevistos." },
+      { "titulo": "Comparar o preço em dois meses diferentes", "como": "Fora de férias e feriados, costuma sair bem mais barato. Mudar a data pode valer mais do que guardar por meses." },
+      { "titulo": "Dividir pelo número de meses que faltam", "como": "Se não couber, você tem três botões: data, destino e duração. Mexa em um por vez." },
+      { "titulo": "Conferir os documentos com antecedência", "como": "Passaporte, visto e vacinas podem levar meses e também custam." },
+      { "titulo": "Comprar por partes", "como": "Fechar a passagem primeiro torna a viagem real e espalha o gasto. Leia as regras de cancelamento antes." }
+    ],
+    "exemplo": "O total era R$ 8.000 em janeiro e R$ 5.600 em maio, no mesmo destino. A data mudou, e a meta ficou pronta quatro meses antes.",
+    "evite": "Contar com o cartão para os gastos do dia. A viagem acaba, e a fatura continua."
+  }
+]

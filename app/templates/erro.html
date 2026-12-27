@@ -1,0 +1,22 @@
+{#
+  Fica fora do base.html de propósito: o menu precisa do banco, e a página de erro
+  tem de funcionar mesmo quando o problema for ele.
+#}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · Painel 2027</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='estilo.css') }}">
+  <link rel="icon" href="{{ url_for('static', path='favicon.svg') }}" type="image/svg+xml">
+  <script src="{{ url_for('static', path='tema.js') }}"></script>
+</head>
+<body class="sem-menu">
+  <main class="pagina">
+    <h1>Não consegui abrir esta página</h1>
+    <p class="frase">{{ mensagem or "O endereço não existe ou mudou de lugar." }}</p>
+    <a class="botao" href="{{ url_for('visao_geral') }}">Ir para a visão geral</a>
+  </main>
+</body>
+</html>

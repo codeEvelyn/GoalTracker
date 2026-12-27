@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+{% from "_partes.html" import aviso_de_criacao, barra_de_progresso, caixa_da_ajudante, caixa_de_criar, minigrafico with context %}
+
+{% set titulo = "Visão geral" %}
+{% set icone_pagina = "alvo" %}
+
+{% block conteudo %}
+{% if criados or faltou or mantidos or desfeito %}{{ aviso_de_criacao(criados, faltou, mantidos, desfeito) }}{% endif %}
+
+{% if resumos %}
+{{ caixa_da_ajudante([
+  "O que eu faço esta semana?",
+  "Que caminho eu ainda não tentei?",
+  "Qual meta precisa de mais atenção?",
+]) }}
+
+<dl class="numeros">
+  <div><dt>Metas em dia</dt><dd>{{ em_dia }} <span>de {{ resumos | length }}</span></dd></div>
+  <div><dt>Hábitos na semana</dt><dd>{{ habitos_feitos }} <span>de {{ habitos_previstos }}</span></dd></div>
+  <div><dt>Ações vencidas</dt><dd>{{ atrasadas }}</dd></div>
+  <div><dt>2027 já passou</dt><dd>{{ parte_do_ano | porcentagem }}</dd></div>
+</dl>
+
+{% if foco %}
+<a class="foco {{ foco.situacao }}" href="{{ url_for('pagina_da_meta', slug=foco.meta.slug) }}">
+  {{ icone(foco.meta.icone) }}
+  <span>
+    <strong>Foco agora: {{ foco.meta.nome }}</strong>
+    <span class="suave">
+      {{ foco.progresso | porcentagem }} feito, {{ foco.esperado | porcentagem }} esperado.
+      Para chegar lá: {{ foco.ritmo_em_texto }}.
+      {% if proximo_passo[foco.meta.id] %}<br>Próximo passo: {{ proximo_passo[foco.meta.id].titulo }}{% endif %}
+    </span>
+  </span>
+  <span class="etiqueta com-ponto">{{ foco.situacao.rotulo }}</span>
+</a>
+{% endif %}
+
+<div class="titulo-com-abas" id="metas">
+  <h2 id="titulo-metas">Metas</h2>
+  <div class="abas" role="group" aria-label="Forma de ver as metas">
+    {% for id, nome in [("tabela", "Tabela"), ("galeria", "Galeria"), ("quadro", "Quadro")] %}
+    <a href="{{ url_for('visao_geral') }}?ver={{ id }}#metas" {% if ver == id %}aria-current="true"{% endif %}>{{ icone(id) }} {{ nome }}</a>
+    {% endfor %}
+  </div>
+  <a class="botao" href="{{ url_for('nova_meta') }}">Nova</a>
+</div>
+
+{% if ver == "tabela" %}
+<div class="tabela-rolagem" role="region" aria-labelledby="titulo-metas" tabindex="0">
+  <table class="com-links">
+    <thead>
+      <tr>
+        <th scope="col">{{ icone("texto") }} Nome</th>
+        <th scope="col">{{ icone("situacao") }} Situação</th>
+        <th scope="col">{{ icone("numero") }} Progresso</th>
+        <th scope="col">{{ icone("numero") }} Valor</th>
+        <th scope="col">{{ icone("relogio") }} Para chegar lá</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for resumo in resumos %}
+      {% set meta = resumo.meta %}
+      <tr class="{{ resumo.situacao }}">
+        <th scope="row">{{ icone(meta.icone) }} <a href="{{ url_for('pagina_da_meta', slug=meta.slug) }}">{{ meta.nome }}</a></th>
+        <td><span class="etiqueta com-ponto">{{ resumo.situacao.rotulo }}</span></td>
+        <td>{{ barra_de_progresso(resumo) }}</td>
+        <td>{{ resumo.atual | numero(meta.unidade) }} <span class="suave">de {{ meta.alvo | numero(meta.unidade) }}</span></td>
+        <td>{{ resumo.ritmo_em_texto }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% elif ver == "galeria" %}
+<ul class="galeria">
+  {% for resumo in resumos %}
+  {% set meta = resumo.meta %}
+  <li class="cartao {{ resumo.situacao }}">
+    {{ minigrafico(evolucoes[meta.id]) }}
+    <div class="cartao-texto">
+      <h3>{{ icone(meta.icone) }} <a href="{{ url_for('pagina_da_meta', slug=meta.slug) }}">{{ meta.nome }}</a></h3>
+      {{ barra_de_progresso(resumo) }}
+      <p><span class="etiqueta com-ponto">{{ resumo.situacao.rotulo }}</span></p>
+      <p class="suave">{{ proximo_passo[meta.id].titulo if proximo_passo[meta.id] else "Sem próximo passo no plano" }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+{% else %}
+<div class="quadro">
+  {% for situacao, lista in colunas.items() %}
+  <section class="{{ situacao }}" aria-label="{{ situacao.rotulo }}">
+    <h3><span class="etiqueta com-ponto">{{ situacao.rotulo }}</span> <span class="suave">{{ lista | length }}</span></h3>
+    {% for resumo in lista %}
+    <div class="cartao">
+      <div class="cartao-texto">
+        <h4>{{ icone(resumo.meta.icone) }} <a href="{{ url_for('pagina_da_meta', slug=resumo.meta.slug) }}">{{ resumo.meta.nome }}</a></h4>
+        {{ barra_de_progresso(resumo) }}
+        <p class="suave">{{ resumo.ritmo_em_texto }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% else %}
+<h2 class="acima">O que você quer para 2027?</h2>
+<p class="suave">Escreva do seu jeito, uma coisa ou várias. O painel cuida do alvo, do prazo e do ritmo.</p>
+{{ caixa_de_criar() }}
+<p><a class="link suave" href="{{ url_for('nova_meta') }}#modelos">Prefiro escolher um modelo</a></p>
+{% endif %}
+
+{# Quem só criou hábitos ainda não tem metas, mas já tem o que marcar hoje. #}
+{% if resumos or linhas %}
+<div class="duas-colunas">
+  {% if resumos %}
+  <section>
+    <h2>Próximos passos</h2>
+    <ul class="plano">
+      {% for passo in passos %}
+      <li>
+        <form method="post" action="{{ url_for('alternar_acao', slug=passo.meta.slug, acao_id=passo.acao.id) }}">
+          <input type="hidden" name="ver" value="{{ ver }}">
+          <button class="caixa" type="submit" role="checkbox" aria-checked="false" aria-label="{{ passo.acao.titulo }}">{{ icone("marca") }}</button>
+        </form>
+        <span class="plano-titulo">{{ passo.acao.titulo }}<br><a class="suave" href="{{ url_for('pagina_da_meta', slug=passo.meta.slug) }}">{{ passo.meta.nome }}</a></span>
+        {% if passo.acao.prazo %}<span class="{{ 'vencida' if passo.acao.prazo < hoje else 'suave' }}">{{ passo.acao.prazo | data }}</span>{% endif %}
+      </li>
+      {% else %}
+      <li class="suave">Nada pendente. Que tal pedir uma ideia para a ajudante?</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Hoje, {{ hoje | data }}</h2>
+    <ul class="plano">
+      {% for linha in linhas %}
+      <li class="{{ 'no-ritmo' if linha.cumprido }}">
+        <form method="post" action="{{ url_for('alternar_check') }}">
+          <input type="hidden" name="habito_id" value="{{ linha.habito.id }}">
+          <input type="hidden" name="dia" value="{{ hoje }}">
+          <input type="hidden" name="ver" value="{{ ver }}">
+          <button class="caixa" type="submit" role="checkbox" aria-checked="{{ 'true' if linha.feitos[indice_de_hoje] else 'false' }}" aria-label="{{ linha.habito.nome }}">{{ icone("marca") }}</button>
+        </form>
+        <span class="plano-titulo">{{ linha.habito.nome }}</span>
+        <span class="etiqueta">{{ linha.total }} de {{ linha.habito.vezes_por_semana }}</span>
+      </li>
+      {% else %}
+      <li class="suave">Nenhum hábito ainda. <a href="{{ url_for('semana') }}">Criar o primeiro</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

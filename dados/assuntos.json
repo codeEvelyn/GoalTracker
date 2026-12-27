@@ -1,0 +1,44 @@
+{
+  "modelos": {
+    "Seguidores no Instagram": { "coisas": ["instagram", "insta", "ig", "seguidor", "segs"], "verbos": [] },
+    "Seguidores no TikTok": { "coisas": ["tiktok", "tik", "tok", "seguidor"], "verbos": [] },
+    "Inscritos no YouTube": { "coisas": ["youtube", "yt", "inscrito", "canal"], "verbos": [] },
+    "Conteúdos publicados": { "coisas": ["post", "posts", "video", "reels", "conteudo", "stories", "carrossel", "carrosseis"], "verbos": ["postar", "publicar", "gravar"] },
+
+    "Dinheiro guardado": { "coisas": ["dinheiro", "grana", "poupanca", "renda", "caixinha"], "verbos": ["guard", "junta", "econom", "poupar", "investir", "comprar", "gastar"] },
+    "Reserva de emergência": { "coisas": ["reserva", "emergencia"], "verbos": ["guard", "junta"] },
+    "Dívida quitada": { "coisas": ["divida", "cartao", "emprestimo", "financiamento", "devendo", "vermelho"], "verbos": ["quitar", "pagar"] },
+    "Viagem dos sonhos": { "coisas": ["viagem", "viagens", "viajar"], "verbos": ["guard", "junta"] },
+
+    "Livros lidos": { "coisas": ["livro", "livors", "leitura"], "verbos": ["ler", "le", "lendo"] },
+    "Páginas lidas": { "coisas": ["pagina", "pag", "pags"], "verbos": ["ler", "le", "lendo"] },
+
+    "Horas de estudo": { "coisas": ["hora", "hrs", "estudo"], "verbos": ["estud", "aprender"] },
+    "Aulas de inglês": { "coisas": ["ingles", "aula"], "verbos": ["estud", "aprender"] },
+    "Cursos concluídos": { "coisas": ["curso", "certificado", "certificacao"], "verbos": ["terminar", "concluir"] },
+
+    "Treinos feitos": { "coisas": ["treino", "academia", "musculacao", "exercicio", "crossfit", "peso"], "verbos": ["treinar", "treina", "malhar", "emagrec"] },
+    "Quilômetros corridos": { "coisas": ["km", "kms", "quilometro", "corrida"], "verbos": ["correr", "corre"] },
+    "Noites bem dormidas": { "coisas": ["noites", "sono", "dormir"], "verbos": [] },
+
+    "Projetos no portfólio": { "coisas": ["projeto", "portfolio"], "verbos": [] },
+    "Vagas com candidatura enviada": { "coisas": ["vaga", "curriculo", "candidatura", "cv", "cvs"], "verbos": ["aplicar", "candidatar"] },
+    "Conversas com gente da área": { "coisas": ["conversa", "networking"], "verbos": [] },
+
+    "Receitas novas": { "coisas": ["receita"], "verbos": ["cozinhar"] }
+  },
+
+  "categorias": {
+    "redes": ["linkedin", "twitter", "threads", "blog", "podcast"],
+    "leitura": ["biblia", "artigo", "conto", "poema", "biblioteca"],
+    "saude": ["km", "quilo", "kg", "peso", "massa", "caminha", "pedal", "bike", "nadar", "natacao", "trilha", "maratona", "yoga", "ioga", "pilates", "danca", "dieta", "medico", "terapia", "flexao", "flexoes"],
+    "estudo": ["prova", "enem", "concurso", "faculdade", "tcc", "idioma", "espanhol", "frances", "libras", "python", "programa", "violao", "piano", "questoes", "exercicios", "simulado", "redacao", "redacoes"],
+    "carreira": ["emprego", "trabalho", "entrevista", "cliente", "freela", "estagio", "promocao", "empresa", "salario", "github", "commit", "loja", "venda"]
+  },
+
+  "habitos": {
+    "agua": 7, "medita": 7, "acordar": 7, "comer": 7, "alimentacao": 7, "orar": 7, "rezar": 7,
+    "devocional": 7, "biblia": 7, "skincare": 7, "vitamina": 7, "remedio": 7, "diario": 7, "cama": 7, "dieta": 7,
+    "caminha": 3, "along": 3, "yoga": 3, "ioga": 3, "pilates": 2, "danca": 2, "cabelo": 1, "terapia": 1
+  }
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "esta-semana",
+    "titulo": "O que eu faço esta semana?",
+    "outras": ["qual meta precisa de mais atenção", "por onde eu foco agora", "prioridade da semana", "próximo passo", "o que fazer hoje"],
+    "texto": "Uma semana boa tem uma meta principal, e não oito. Escolha a que está mais longe do esperado, porque é nela que uma semana faz mais diferença, e deixe as outras no ritmo normal.",
+    "hoje": "Abra a meta principal e escreva qual é o menor passo que a faz andar. Marque na agenda o dia e a hora dele.",
+    "passos": [
+      { "titulo": "Escolher a meta principal da semana", "como": "Olhe a que está mais atrasada. Em caso de empate, prefira a que tem o prazo mais perto." },
+      { "titulo": "Fazer o próximo passo dela até terça", "como": "O começo da semana tem menos imprevistos acumulados. Se ficar para sexta, qualquer problema vira desculpa." },
+      { "titulo": "Definir o mínimo das outras metas", "como": "Escreva o suficiente para elas não pararem, como 10 páginas ou um treino. Isso tira a culpa de não avançar em tudo." },
+      { "titulo": "Rever a semana no domingo por 10 minutos", "como": "Registre os valores, veja o que andou e escolha a principal da semana seguinte." }
+    ],
+    "exemplo": "Leitura está atrasada, e estudo e treino estão em dia. Principal: terminar um livro curto até quinta. Mínimo: dois treinos e três horas de estudo.",
+    "evite": "Trocar a meta principal no meio da semana. Se algo mudar de verdade, anote e decida no domingo."
+  },
+  {
+    "id": "comecar",
+    "titulo": "Não sei por onde começar",
+    "outras": ["como dar o primeiro passo", "estou sem direção", "como iniciar uma meta", "tudo parece confuso"],
+    "texto": "Travar no começo quase sempre é sinal de que a meta ainda está grande ou vaga demais para virar uma ação. Você não precisa enxergar o caminho inteiro: um primeiro passo feito já mostra qual é o segundo.",
+    "hoje": "Escreva a meta em uma frase e, embaixo, três coisas que você poderia fazer hoje em 15 minutos. Faça a mais fácil.",
+    "passos": [
+      { "titulo": "Escrever como vou saber que cheguei lá", "como": "Troque \"ler mais\" por \"ler 12 livros até dezembro\". Sem um fim claro, todo começo parece errado." },
+      { "titulo": "Listar o que já tenho a favor", "como": "Tempo livre em algum dia, material parado em casa, alguém que já fez. Começar do que existe é mais rápido." },
+      { "titulo": "Fazer um passo de 15 minutos hoje", "como": "Escolha algo que dê para terminar hoje mesmo. Terminar dá mais vontade de continuar do que planejar." },
+      { "titulo": "Marcar o segundo passo antes de parar", "como": "Decida enquanto ainda está com o assunto na cabeça. Assim, amanhã você só executa." }
+    ],
+    "exemplo": "Meta: aprender a programar. Primeiro passo: abrir um curso gratuito e fazer só a primeira aula. Segundo passo, já marcado: refazer o exercício amanhã, às 20h.",
+    "evite": "Passar dias escolhendo o melhor método, aplicativo ou caderno. Pesquisar parece avanço, mas não muda o número da meta."
+  },
+  {
+    "id": "atraso",
+    "titulo": "Estou com atraso. Como recupero?",
+    "outras": ["fiquei para trás na meta", "o que está me atrasando", "como voltar ao ritmo", "não vou conseguir chegar no prazo", "recuperar o tempo perdido"],
+    "texto": "Atraso pede um ajuste, e não um castigo. Tentar compensar tudo em uma semana cansa e costuma aumentar a distância. O que funciona é descobrir o que travou e somar um pouco por semana.",
+    "hoje": "Abra o simulador \"E se…\" na página da meta e descubra quanto a mais por semana já resolve. Costuma ser menos do que parece.",
+    "passos": [
+      { "titulo": "Anotar o que mais atrapalhou no último mês", "como": "Foi falta de tempo, um passo grande demais, cansaço ou perda de interesse? Cada causa pede uma solução diferente." },
+      { "titulo": "Fazer uma semana só com o ritmo necessário", "como": "Sem tentar compensar nada. Primeiro o atraso para de crescer; depois ele diminui." },
+      { "titulo": "Criar um dia de recuperação por semana", "como": "Um período curto e fixo, só para o que ficou para trás. Concentrar evita que o atraso contamine todos os dias." },
+      { "titulo": "Decidir em 30 dias se o alvo muda", "como": "Se um mês no ritmo certo não bastar, ajuste o prazo ou o alvo. É melhor do que abandonar em silêncio." }
+    ],
+    "exemplo": "Faltavam 14 livros em 26 semanas, e o normal era ler um por mês. Trocar dois livros longos por curtos e ler 15 minutos no almoço já cobriu a diferença.",
+    "evite": "Dobrar a carga de uma vez. Também evite esconder o número: registrar o valor real, mesmo ruim, é o que permite corrigir."
+  },
+  {
+    "id": "sem-tempo",
+    "titulo": "Não tenho tempo para as minhas metas",
+    "outras": ["rotina corrida", "trabalho o dia todo", "como encaixar na agenda", "falta tempo", "dia muito cheio"],
+    "texto": "Quase ninguém encontra tempo sobrando: ele precisa ser trocado por outra coisa. A boa notícia é que uma meta anda com blocos pequenos, desde que tenham hora marcada.",
+    "hoje": "Olhe o tempo de tela do seu celular na última semana. Escolha 15 minutos dali e dê um novo destino a eles.",
+    "passos": [
+      { "titulo": "Anotar por três dias para onde o tempo vai", "como": "Sem julgar, em blocos de meia hora. É comum achar um horário que ninguém estava usando de verdade." },
+      { "titulo": "Marcar 15 minutos fixos na agenda", "como": "Mesmo dia, mesma hora, com alarme. O que depende de sobrar tempo quase nunca acontece." },
+      { "titulo": "Colar a meta em algo que já existe", "como": "Ouvir uma aula no transporte, ler na sala de espera, planejar enquanto o café passa." },
+      { "titulo": "Escolher uma coisa para parar de fazer", "como": "Para entrar algo novo, algo precisa sair. Pode ser uma série, um grupo ou uma tarefa que dá para dividir com alguém." }
+    ],
+    "exemplo": "Quem trabalha das 8h às 18h e tem uma hora de ônibus pode usar 25 minutos da ida para estudar. São mais de duas horas por semana sem mexer no resto do dia.",
+    "evite": "Esperar uma semana calma para começar. E não corte o sono para ganhar tempo: o cansaço cobra de volta no dia seguinte."
+  },
+  {
+    "id": "motivacao",
+    "titulo": "Perdi a motivação",
+    "outras": ["estou sem vontade", "desanimei", "quero desistir", "cansei da meta", "falta de ânimo"],
+    "texto": "Motivação sobe e desce, e isso é normal: ninguém tem vontade todos os dias. Quem chega lá costuma ter menos força de vontade do que parece e mais facilidade para começar.",
+    "hoje": "Releia o motivo que está no topo da página da meta. Se ele não disser mais nada para você, reescreva com o que importa hoje.",
+    "passos": [
+      { "titulo": "Reler e atualizar o motivo da meta", "como": "Troque o motivo bonito pelo verdadeiro. \"Quero ter dinheiro para dizer não\" move mais do que \"ser uma pessoa organizada\"." },
+      { "titulo": "Definir uma versão mínima para dias difíceis", "como": "Uma página, cinco minutos, um real. Serve para manter o costume vivo quando a vontade some." },
+      { "titulo": "Deixar o progresso à vista", "como": "Olhe o gráfico de evolução uma vez por semana. Ver o quanto já andou pesa mais do que pensar no que falta." },
+      { "titulo": "Contar a meta para uma pessoa", "como": "Combine de dar notícia em um dia fixo. Um compromisso leve com alguém segura as semanas ruins." }
+    ],
+    "exemplo": "Depois de três semanas sem estudar, a versão mínima virou abrir o material e ler um parágrafo. Na maioria dos dias, o parágrafo puxava meia hora.",
+    "evite": "Esperar a vontade voltar para agir. Com frequência é o contrário: a vontade aparece depois dos primeiros minutos."
+  },
+  {
+    "id": "muitas-metas",
+    "titulo": "Tenho metas demais ao mesmo tempo",
+    "outras": ["não dou conta de tudo", "estou com sobrecarga", "muita coisa para fazer", "como priorizar", "qual meta largar"],
+    "texto": "Quando tudo é prioridade, o dia é decidido pelo que grita mais alto. Escolher poucas metas não é desistir das outras: é dar a elas uma hora certa.",
+    "hoje": "Liste suas metas e circule só duas. Pergunte: se eu avançasse apenas nestas até o fim do mês, eu ficaria feliz?",
+    "passos": [
+      { "titulo": "Escolher as duas metas do mês", "como": "Uma pode ser a mais atrasada; a outra, a que facilita as demais. Dormir melhor, por exemplo, ajuda em todas." },
+      { "titulo": "Definir o mínimo para manter as outras", "como": "Manutenção é o menor esforço que evita andar para trás. Escreva em número, para não virar cobrança." },
+      { "titulo": "Dar um mês para cada meta que ficou de fora", "como": "Ponha no plano quando ela volta a ser principal. Saber que tem data tira a ansiedade." },
+      { "titulo": "Excluir ou adiar uma meta sem culpa", "como": "Se você não sentiria falta dela, ela está ocupando espaço de outra." }
+    ],
+    "exemplo": "Oito metas viraram: em julho, dinheiro e estudo; em manutenção, um treino por semana e dez páginas por dia. As redes sociais voltam em agosto.",
+    "evite": "Avançar um pouquinho em tudo todos os dias. O esforço é grande, e o progresso fica invisível."
+  },
+  {
+    "id": "meta-grande",
+    "titulo": "Minha meta parece impossível",
+    "outras": ["alvo alto demais", "meta muito grande", "acho que exagerei", "como dividir a meta", "devo diminuir o alvo"],
+    "texto": "Um alvo grande assusta porque a cabeça compara o hoje com o fim. Dividido em pedaços, ele deixa de ser um salto e vira uma sequência de coisas possíveis.",
+    "hoje": "Divida o alvo por quatro. Olhe só para o primeiro pedaço e responda: ele cabe nos próximos três meses?",
+    "passos": [
+      { "titulo": "Dividir o alvo em quatro partes", "como": "Uma por trimestre ou uma por mês, como ficar melhor. Comemore cada parte como se fosse a meta inteira." },
+      { "titulo": "Decidir se o primeiro pedaço cabe na rotina", "como": "Compare com o seu ritmo atual, no gráfico da meta. Se pedir o triplo do que você faz hoje, algo precisa mudar." },
+      { "titulo": "Testar o ritmo por duas semanas", "como": "Antes de julgar a meta impossível, meça. Duas semanas dizem mais do que qualquer palpite." },
+      { "titulo": "Ajustar o alvo ou o prazo com base no teste", "como": "Mexa em um dos dois, e não nos dois. Anote o motivo, para saber que foi uma decisão." }
+    ],
+    "exemplo": "Guardar R$ 6.000 parecia impossível. Dividido, virou R$ 500 por mês, e o teste mostrou que R$ 350 cabiam. O prazo mudou, e a meta foi cumprida.",
+    "evite": "Manter um alvo irreal só para não admitir a mudança. Ele desanima até as metas que estão indo bem."
+  },
+  {
+    "id": "constancia",
+    "titulo": "Como manter a constância?",
+    "outras": ["criar um hábito", "ter disciplina", "começo e paro toda hora", "manter a rotina", "não consigo seguir todos os dias"],
+    "texto": "Constância depende menos de disciplina e mais de deixar o começo fácil. Quando o hábito tem hora, lugar e um tamanho pequeno, você não precisa decidir de novo todos os dias.",
+    "hoje": "Complete a frase: \"Depois de ___, eu vou ___ por cinco minutos\". Faça uma vez ainda hoje.",
+    "passos": [
+      { "titulo": "Escolher um hábito antigo para puxar o novo", "como": "Café, banho, escovar os dentes. O antigo vira o lembrete, e você não depende da memória." },
+      { "titulo": "Diminuir o hábito até ficar fácil demais", "como": "Comece com o que você faria até em um dia péssimo. Aumentar depois é simples; voltar do zero, não." },
+      { "titulo": "Marcar no check da semana", "como": "Ver a sequência crescer dá vontade de não quebrá-la." },
+      { "titulo": "Combinar a regra de não falhar duas vezes", "como": "Um dia perdido é acaso. No segundo, faça a versão mínima, nem que seja por dois minutos." }
+    ],
+    "exemplo": "\"Depois de passar o café, eu leio uma página.\" Em um mês, a página virou quinze minutos sem esforço.",
+    "evite": "Começar todos os dias da semana e na intensidade máxima. É o jeito mais rápido de parar no décimo dia."
+  },
+  {
+    "id": "parei",
+    "titulo": "Parei por um tempo. Como volto?",
+    "outras": ["abandonei a meta", "recomeçar depois de uma pausa", "faz semanas que não faço nada", "retomar"],
+    "texto": "Parar faz parte. O que derruba a meta não é a pausa, e sim a ideia de que, depois dela, não vale mais a pena. O que você já registrou continua contando.",
+    "hoje": "Registre o valor de hoje, seja qual for. É o jeito mais simples de dizer \"voltei\".",
+    "passos": [
+      { "titulo": "Registrar o valor de hoje para recomeçar", "como": "Atualize a meta sem procurar culpados. O ritmo necessário se recalcula sozinho." },
+      { "titulo": "Entender o que causou a parada", "como": "Uma viagem se resolve sozinha. Uma rotina que não comporta a meta precisa mudar antes de você voltar." },
+      { "titulo": "Fazer uma semana de volta com metade do ritmo", "como": "O objetivo dela é só reaparecer. Voltar no ritmo antigo é o motivo mais comum de parar de novo." },
+      { "titulo": "Deixar um plano para a próxima pausa", "como": "Escreva o que você fará quando parar outra vez, porque vai acontecer. Algo como \"volto com 10 minutos no primeiro dia livre\"." }
+    ],
+    "exemplo": "Depois de um mês sem treinar, a primeira semana teve dois treinos de 20 minutos. Na terceira, o ritmo normal já tinha voltado.",
+    "evite": "Tentar repor o que perdeu. O tempo parado não volta, e a cobrança atrapalha o que ainda dá para fazer."
+  },
+  {
+    "id": "procrastinar",
+    "titulo": "Fico adiando o que preciso fazer",
+    "outras": ["procrastinação", "enrolo muito", "deixo para depois", "me distraio com o celular", "não consigo começar a tarefa"],
+    "texto": "Adiar raramente é preguiça. Na maioria das vezes, a tarefa está vaga, grande ou desagradável, e o celular oferece um alívio imediato. Dá para mexer nas duas pontas: facilitar a tarefa e dificultar a distração.",
+    "hoje": "Ponha o celular em outro cômodo, marque cinco minutos e comece pela parte mais boba da tarefa.",
+    "passos": [
+      { "titulo": "Reescrever a tarefa adiada como uma ação clara", "como": "Ela precisa caber em um filme: \"estudar\" não cabe; \"abrir a aula 3 e anotar uma dúvida\" cabe." },
+      { "titulo": "Fazer cinco minutos com o celular em outro cômodo", "como": "Longe da vista funciona melhor do que virado para baixo. Depois dos cinco minutos, você pode parar." },
+      { "titulo": "Descobrir o que incomoda na tarefa", "como": "É medo de ficar ruim? Falta alguma informação? Dar nome ao incômodo costuma mostrar o próximo passo." },
+      { "titulo": "Terminar deixando o começo de amanhã pronto", "como": "Arquivo aberto, livro na mesa, frase pela metade. Continuar é mais fácil do que começar." }
+    ],
+    "exemplo": "\"Arrumar o currículo\" ficou três semanas na lista. Virou \"abrir o arquivo e apagar o que é antigo\". Levou oito minutos, e o resto saiu no mesmo dia.",
+    "evite": "Se xingar por ter adiado. A culpa deixa a tarefa ainda mais desagradável, e o ciclo recomeça."
+  },
+  {
+    "id": "outro-caminho",
+    "titulo": "Que caminho eu ainda não tentei?",
+    "outras": ["ideias diferentes", "quero algo criativo", "já tentei de tudo", "me dê ideias novas", "pensar fora da caixa"],
+    "texto": "Quando um caminho não anda, a tendência é insistir nele com mais força. Trocar a pergunta costuma render mais do que trocar o esforço.",
+    "hoje": "Responda por escrito, sem pensar muito: o que eu faria se tivesse só metade do tempo para cumprir esta meta?",
+    "passos": [
+      { "titulo": "Perguntar para alguém que já cumpriu essa meta", "como": "Peça a parte que ninguém conta: o que não funcionou e o que a pessoa faria diferente." },
+      { "titulo": "Escrever o que eu faria com metade do tempo", "como": "A restrição obriga a cortar o que não importa. Quase sempre sobra o essencial." },
+      { "titulo": "Pensar ao contrário", "como": "Liste o que garantiria o fracasso da meta. Depois, veja quantos itens da lista você já faz." },
+      { "titulo": "Testar uma ideia estranha por sete dias", "como": "Escolha uma que dê para desfazer. Anote o número antes e depois, para decidir com dados." }
+    ],
+    "exemplo": "Para ler mais, a pergunta ao contrário mostrou o problema: o celular dormia na cabeceira. Trocar o lugar do livro e do celular rendeu mais do que qualquer lista.",
+    "evite": "Testar cinco ideias juntas. Se der certo, você não saberá qual repetir."
+  },
+  {
+    "id": "revisar",
+    "titulo": "Como acompanhar meu progresso?",
+    "outras": ["revisão da semana", "fazer um balanço", "com que frequência olhar as metas", "como medir a evolução"],
+    "texto": "Acompanhar serve para corrigir a rota cedo, e não para se cobrar. Uma revisão curta e frequente evita a surpresa de dezembro.",
+    "hoje": "Abra a visão geral e registre o valor atual de cada meta. Os gráficos fazem o resto.",
+    "passos": [
+      { "titulo": "Marcar 10 minutos fixos para a revisão da semana", "como": "Sempre no mesmo dia. Domingo à noite e segunda cedo funcionam para muita gente." },
+      { "titulo": "Registrar os valores antes de julgar", "como": "Primeiro o número, depois a opinião. A memória costuma ser mais dura do que os dados." },
+      { "titulo": "Responder a três perguntas", "como": "O que andou? O que travou? Qual é o próximo passo? Uma frase para cada já basta." },
+      { "titulo": "Fazer uma revisão maior por mês", "como": "Veja o gráfico de avanço por mês e decida se alguma meta muda de alvo, de prazo ou sai da lista." }
+    ],
+    "exemplo": "\"Andou: estudo. Travou: leitura, porque cheguei tarde três dias. Próximo passo: ler no almoço.\" Levou quatro minutos.",
+    "evite": "Conferir o número todos os dias. Seguidores e dinheiro oscilam, e a oscilação cansa mais do que ajuda."
+  },
+  {
+    "id": "concluida",
+    "titulo": "Cumpri a meta. E agora?",
+    "outras": ["terminei antes do prazo", "bati a meta", "cheguei no alvo", "aumentar o alvo"],
+    "texto": "Parabéns! Antes de correr para a próxima, vale entender o que deu certo. É a informação mais valiosa que uma meta cumprida deixa.",
+    "hoje": "Escreva três coisas que funcionaram e uma que você não repetiria. Agora, enquanto está fresco.",
+    "passos": [
+      { "titulo": "Comemorar de um jeito concreto", "como": "Marque algo que você goste e conte para quem acompanhou. Fechar o ciclo dá fôlego para o próximo." },
+      { "titulo": "Anotar três coisas que funcionaram", "como": "Horário, companhia, tamanho dos passos. Isso serve para qualquer outra meta." },
+      { "titulo": "Decidir entre aumentar, manter ou encerrar", "como": "Aumente se ainda dá prazer, mantenha como hábito se faz bem e encerre se já cumpriu o papel." },
+      { "titulo": "Usar o tempo livre na meta mais atrasada", "como": "Transfira o mesmo horário da semana para ela. O espaço na rotina já está aberto." }
+    ],
+    "exemplo": "Três projetos prontos em junho. O que funcionou foi trabalhar aos sábados de manhã. O horário passou para o inglês, que estava atrasado.",
+    "evite": "Aumentar o alvo no mesmo dia, só pela empolgação. Espere uma semana e veja se a vontade continua."
+  },
+  {
+    "id": "cansaco",
+    "titulo": "Estou sem energia para nada",
+    "outras": ["exaustão", "cansaço o tempo todo", "não aguento mais", "preciso descansar", "esgotamento"],
+    "texto": "Cansaço é informação. Às vezes, falta descanso; às vezes, sobra compromisso. Nenhuma técnica de produtividade resolve um corpo sem energia, então a primeira meta agora é recuperar.",
+    "hoje": "Escolha uma coisa de hoje que pode esperar e risque da lista. Use esse tempo para descansar de verdade, longe da tela.",
+    "passos": [
+      { "titulo": "Escolher o que vai esperar duas semanas", "como": "Olhe suas metas e pause de propósito. Pausa decidida pesa menos do que tarefa ignorada." },
+      { "titulo": "Marcar um dia sem metas", "como": "Um dia por semana sem registrar nem cumprir nada. Trate como compromisso." },
+      { "titulo": "Anotar sono, comida e pausas por uma semana", "como": "Procure um padrão. É comum o cansaço ter um horário ou um motivo que se repete." },
+      { "titulo": "Procurar ajuda se não melhorar", "como": "Se durar semanas, vier com tristeza constante ou atrapalhar o dia a dia, marque um profissional de saúde." }
+    ],
+    "exemplo": "Duas semanas só com o devocional e uma caminhada, e todo o resto em pausa. Na terceira, a leitura voltou. O treino, só na quarta.",
+    "evite": "Compensar com mais café e menos sono. E evite se comparar com quem está em outra fase da vida."
+  },
+  {
+    "id": "organizar-rotina",
+    "titulo": "Como organizar minha rotina?",
+    "outras": ["organizar a semana", "montar uma agenda", "planejar o dia", "rotina bagunçada", "horários da semana"],
+    "texto": "Uma rotina boa não preenche cada minuto. Ela protege poucas coisas importantes e deixa espaço para o que sempre aparece.",
+    "hoje": "Escreva os três compromissos que já são fixos na sua semana. Em volta deles, marque um único bloco para a sua meta principal.",
+    "passos": [
+      { "titulo": "Mapear os compromissos que já são fixos", "como": "Trabalho, aula, transporte, sono. O que sobra é o tempo real que você tem para dividir." },
+      { "titulo": "Reservar primeiro o que importa mais", "como": "Ponha a meta principal na agenda antes das tarefas pequenas. O contrário nunca cabe." },
+      { "titulo": "Juntar tarefas parecidas em um bloco só", "como": "Mensagens, casa e contas em um horário único. Trocar de assunto toda hora cansa." },
+      { "titulo": "Deixar um espaço vazio por dia", "como": "Meia hora sem nada marcado absorve atrasos e imprevistos sem derrubar o resto." }
+    ],
+    "exemplo": "Segunda, quarta e sexta, das 7h às 7h30: estudo. Terça e quinta à noite: treino. Sábado de manhã: casa e compras. O resto fica livre.",
+    "evite": "Copiar a rotina de outra pessoa. O horário que funciona para ela pode ser o seu pior."
+  },
+  {
+    "id": "celular",
+    "titulo": "Passo tempo demais no celular",
+    "outras": ["vício em celular", "usar menos as redes sociais", "tempo de tela", "largar o telefone", "rolagem infinita"],
+    "texto": "Os aplicativos são feitos para prender a atenção, então vencer só na força de vontade é difícil. Fica mais fácil mudando o caminho até eles.",
+    "hoje": "Tire da tela inicial o aplicativo que mais rouba o seu tempo e desligue as notificações dele.",
+    "passos": [
+      { "titulo": "Ver quanto tempo cada aplicativo consome", "como": "O próprio celular mostra, nas configurações. Escolha só um para diminuir." },
+      { "titulo": "Tirar o aplicativo da tela inicial", "como": "Cada passo a mais até ele dá a chance de você perceber o que está fazendo." },
+      { "titulo": "Definir um lugar para o celular à noite", "como": "Fora do quarto é o ideal. Um despertador simples resolve a desculpa do alarme." },
+      { "titulo": "Escolher o que entra no lugar", "como": "Deixe um livro ou caderno onde o celular ficava. Hábito vazio volta; hábito trocado fica." }
+    ],
+    "exemplo": "Quarenta minutos de rede social antes de dormir viraram vinte páginas de livro. O carregador foi para a sala, e o livro, para a cabeceira.",
+    "evite": "Apagar tudo de uma vez, no impulso. Reinstalar no dia seguinte dá sensação de derrota. Diminua um por vez."
+  }
+]
