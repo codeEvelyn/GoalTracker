@@ -46,6 +46,8 @@ Na ordem sugerida.
 
 | Ideia | Espaço | Meta que ajuda | O que o app registra sozinho | Menor versão que já é útil |
 |---|---|---|---|---|
+| Vision board | Central | Todas | Nada: as fotos são escolha da pessoa | Uma página para enviar fotos com legenda e ligar cada uma a uma meta, com uma faixa delas na visão geral |
+| Buscar fotos na web para o vision board | Central | Todas | O crédito de cada foto | Escrever "praia" e escolher entre fotos livres do Openverse, que é gratuito e não pede chave |
 | Registrar escrevendo | Central | Todas | O valor dito na frase | "li 2 livros" ou "guardei 300" soma na meta certa, com prévia e desfazer |
 | Cópia de segurança | Central | Todas | Nada | Um botão que baixa tudo em um arquivo e outro que traz de volta |
 | Timer de estudo | Focar | Horas de estudo | O tempo, por tema | Iniciar, parar e somar as horas à meta |
