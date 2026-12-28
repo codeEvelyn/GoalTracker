@@ -9,7 +9,7 @@ Os valores entram sempre por "?" ou ":nome", nunca colados no texto do SQL.
 import sqlite3
 from datetime import date
 
-from app.modelos import Acao, Habito, Mensagem, Meta, Registro, Sugestao
+from app.modelos import Acao, Foto, Habito, Mensagem, Meta, Registro, Sugestao
 
 
 def _data(texto: str | None) -> date | None:
@@ -146,13 +146,27 @@ def listar_acoes(conexao: sqlite3.Connection, meta_id: int) -> list[Acao]:
 
 
 def criar_acao(
-    conexao: sqlite3.Connection, meta_id: int, titulo: str, prazo: date | None = None
+    conexao: sqlite3.Connection,
+    meta_id: int,
+    titulo: str,
+    prazo: date | None = None,
+    reabrir: bool = False,
 ) -> None:
-    """Uma ação com o mesmo título na mesma meta é ignorada."""
+    """Se a meta já tem uma ação com esse título, ela não se repete.
+
+    Com "reabrir", ela volta a ficar pendente e recebe o prazo novo, se houver um: é o
+    que se espera ao escrever de novo algo que já foi feito.
+    """
     with conexao:
         conexao.execute(
-            "INSERT OR IGNORE INTO acoes (meta_id, titulo, prazo) VALUES (?, ?, ?)",
-            (meta_id, titulo, _texto(prazo)),
+            """
+            INSERT INTO acoes (meta_id, titulo, prazo) VALUES (:meta_id, :titulo, :prazo)
+            ON CONFLICT (meta_id, titulo) DO UPDATE SET
+                feita = 0,
+                prazo = COALESCE(excluded.prazo, prazo)
+            WHERE :reabrir
+            """,
+            {"meta_id": meta_id, "titulo": titulo, "prazo": _texto(prazo), "reabrir": reabrir},
         )
 
 
@@ -217,6 +231,43 @@ def alternar_check(conexao: sqlite3.Connection, habito_id: int, data: date) -> N
         apagados = conexao.execute("DELETE FROM checks WHERE habito_id = ? AND data = ?", par)
         if apagados.rowcount == 0:
             conexao.execute("INSERT INTO checks (habito_id, data) VALUES (?, ?)", par)
+
+
+# ---------- Vision board ----------
+
+
+def listar_fotos(conexao: sqlite3.Connection) -> list[Foto]:
+    """Da mais nova para a mais antiga."""
+    return [Foto(**dict(linha)) for linha in conexao.execute("SELECT * FROM fotos ORDER BY id DESC")]
+
+
+def criar_foto(
+    conexao: sqlite3.Connection,
+    arquivo: str,
+    medidas: tuple[int, int] | None = None,
+    credito: str = "",
+    link: str = "",
+) -> None:
+    largura, altura = medidas or (None, None)
+    with conexao:
+        conexao.execute(
+            "INSERT INTO fotos (arquivo, largura, altura, credito, link) VALUES (?, ?, ?, ?, ?)",
+            (arquivo, largura, altura, credito, link),
+        )
+
+
+def atualizar_foto(
+    conexao: sqlite3.Connection, foto_id: int, legenda: str, meta_id: int | None
+) -> None:
+    with conexao:
+        conexao.execute(
+            "UPDATE fotos SET legenda = ?, meta_id = ? WHERE id = ?", (legenda, meta_id, foto_id)
+        )
+
+
+def excluir_foto(conexao: sqlite3.Connection, foto_id: int) -> None:
+    with conexao:
+        conexao.execute("DELETE FROM fotos WHERE id = ?", (foto_id,))
 
 
 # ---------- Conversa com a ajudante ----------

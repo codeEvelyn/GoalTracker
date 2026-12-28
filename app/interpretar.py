@@ -56,11 +56,15 @@ class HabitoEntendido:
 class NaoEntendido:
     texto: str
     dica: str
+    ideias: tuple[str, ...] = ()  # frases prontas para completar o pedido
+    nome: str = ""  # como a meta se chamaria, se a pessoa preferir o formulário
 
 
 Item = MetaEntendida | HabitoEntendido | NaoEntendido
 
 DICA_COMUM = "Diga o que dá para contar, como “ler 12 livros”, ou escolha um modelo."
+DICA_SO_O_ASSUNTO = "O que você quer fazer? Escolha uma ideia ou escreva a sua."
+DICA_COMO_ACOMPANHAR = "Como você quer acompanhar? Escolha um jeito ou escreva o seu."
 DICA_SO_CRESCE = "O painel conta o que cresce. Tente pelo avesso, como “guardar 300 por mês”."
 DICA_PESO = "Escreva quanto você quer mudar, como “perder 5 kg”."
 DICA_NUMERO_ENORME = "Esse número é grande demais para o painel."
@@ -119,6 +123,14 @@ def achar_categoria(texto: str) -> str:
     return "outra"
 
 
+def achar_ideias(texto: str) -> tuple[str, ...]:
+    """Frases prontas para quem escreveu só o assunto, como "carreira"."""
+    for tema in ler_assuntos()["temas"]:
+        if _tem(texto, tema["pistas"]):
+            return tuple(tema["ideias"])
+    return ()
+
+
 # ---------- Separar os pedidos ----------
 
 SEPARADOR = r" *(?:[;\n!?]|\.(?= |\n|$)|,| [+&] | [eE] ) *"
@@ -155,6 +167,16 @@ def _tirar_introducao(texto: str) -> str:
     return tirar(INTRODUCAO, texto)[1].strip()
 
 
+def _ler_assunto_solto(texto: str) -> tuple | None:
+    """O assunto de um texto que é só um tema, como "carreira" ou "redes sociais"."""
+    palavras = [p for p in _palavras(texto) if p not in PALAVRAS_VAZIAS]
+    if not 1 <= len(palavras) <= 2 or re.search(r"\d", texto) or _parece_verbo(palavras[0]):
+        return None
+    modelo = achar_modelo(texto)[0]
+    assunto = (achar_ideias(texto), modelo["nome"] if modelo else "")
+    return assunto if any(assunto) else None
+
+
 def _comeca_outro(pedaco: str, anterior: str, forte: bool) -> bool:
     """Diz se o pedaço é um pedido novo ou a continuação do anterior."""
     simples = simplificar(pedaco)
@@ -172,6 +194,10 @@ def _comeca_outro(pedaco: str, anterior: str, forte: bool) -> bool:
         return True
     primeira = simples.split()[0]
     if primeira[0].isdigit() or primeira in ("r$", "nao") or _parece_verbo(primeira):
+        return True
+    # "Carreira, família e saúde". Já em "jantar com a família e amigos", é um pedido só.
+    solto, de_antes = _ler_assunto_solto(pedaco), _ler_assunto_solto(anterior)
+    if solto and de_antes and solto != de_antes:
         return True
     # "Livros, academia e inglês": cada assunto diferente é um pedido.
     modelo, pontos = achar_modelo(pedaco)
@@ -544,7 +570,7 @@ def entender(pedido: str, inicio: date, prazo_geral: date) -> Item:
     partes = desmontar(pedido, inicio, prazo_geral)
     item = _decidir(partes)
     if item is None:
-        return NaoEntendido(pedido, DICA_COMUM)
+        return _pedir_mais(partes, pedido)
     if isinstance(item, NaoEntendido):
         return replace(item, texto=pedido)
     if isinstance(item, MetaEntendida):
@@ -553,6 +579,31 @@ def entender(pedido: str, inicio: date, prazo_geral: date) -> Item:
         except ValueError as erro:  # "ler 0 livros"
             return NaoEntendido(pedido, str(erro))
     return item
+
+
+def _pedir_mais(partes: Partes, pedido: str) -> NaoEntendido:
+    """Falta dizer o quê ou quanto. Em vez de um erro, oferece jeitos de completar."""
+    escrito = _tirar_introducao(pedido).strip(" .,!?")[:80]
+    if not re.search(r"[a-z]{2}", simplificar(escrito)) or re.search(r"\d", escrito):
+        return NaoEntendido(pedido, DICA_COMUM)
+    nome = escrito[0].upper() + escrito[1:]
+    do_tema = achar_ideias(pedido)
+    if do_tema:
+        return NaoEntendido(pedido, DICA_SO_O_ASSUNTO, do_tema, nome)
+
+    # Um assunto que o app não conhece, como "moto" ou "escrever": serve para qualquer palavra.
+    if _parece_verbo(_palavras(nome)[0]):
+        jeitos = [f"{nome} todo dia", f"{nome} 3x por semana"]
+    else:
+        jeitos = [f"Juntar 5 mil para {escrito}", f"{nome} 1x por semana"]
+    # Só oferece o que o próprio app entenderia, como um pedido só.
+    entendidos = tuple(
+        jeito
+        for jeito in jeitos
+        if len(separar_pedidos(jeito)) == 1
+        and isinstance(_decidir(desmontar(jeito, partes.inicio, partes.prazo)), MetaEntendida | HabitoEntendido)
+    )
+    return NaoEntendido(pedido, DICA_COMO_ACOMPANHAR, entendidos, nome)
 
 
 def _decidir(partes: Partes) -> Item | None:

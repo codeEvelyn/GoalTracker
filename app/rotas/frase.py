@@ -1,5 +1,6 @@
 """Criar metas e hábitos escrevendo uma frase, sem formulário."""
 
+from sqlite3 import Connection
 from typing import Annotated
 from urllib.parse import urlencode
 
@@ -24,10 +25,35 @@ def previa_da_frase(
     return [criacao.descrever_item(item, hoje, nomes) for item in itens]
 
 
+def pedir_de_novo(request: Request, conexao: Connection, texto: str, duvidas: list[NaoEntendido]):
+    """A página de criar, com o texto na caixa e jeitos de completar o que faltou."""
+    incompletos = [duvida for duvida in duvidas if duvida.nome]
+    erro = None  # quem escreveu só o assunto não errou
+    if not incompletos:
+        erro = f"Não entendi. {duvidas[0].dica}" if duvidas else "Escreva o que você quer fazer."
+    return mostrar(
+        request,
+        conexao,
+        "nova_meta.html",
+        erro=erro,
+        pagina="nova",
+        modelos=servicos.ler_modelos(),
+        texto=texto,
+        incompletos=incompletos,
+    )
+
+
 @rotas.get("")
-def voltar_de_um_erro():
-    """Depois de um erro, o endereço é o do formulário. Abri-lo de novo leva à página dele."""
-    return voltar_para("/metas/nova")
+def completar_a_frase(
+    request: Request,
+    conexao: Conexao,
+    hoje: Hoje,
+    texto: Annotated[str, Query(max_length=TAMANHO_DA_FRASE)] = "",
+):
+    """Mostra como completar um texto, sem criar nada. Sem texto, é só alguém reabrindo a página."""
+    itens = interpretar(texto, servicos.escolher_inicio(hoje))
+    duvidas = [item for item in itens if isinstance(item, NaoEntendido)]
+    return pedir_de_novo(request, conexao, texto, duvidas) if duvidas else voltar_para("/metas/nova")
 
 
 @rotas.post("")
@@ -41,11 +67,7 @@ def criar_da_frase(
     itens = interpretar(texto, servicos.escolher_inicio(hoje))
     duvidas = [item for item in itens if isinstance(item, NaoEntendido)]
     if len(duvidas) == len(itens):  # nada para criar
-        erro = f"Não entendi. {duvidas[0].dica}" if duvidas else "Escreva o que você quer fazer."
-        modelos = servicos.ler_modelos()
-        return mostrar(
-            request, conexao, "nova_meta.html", erro=erro, pagina="nova", modelos=modelos, texto=texto
-        )
+        return pedir_de_novo(request, conexao, texto, duvidas)
 
     criado = criacao.criar(conexao, itens)
     faltou = [duvida.texto[:100] for duvida in duvidas]

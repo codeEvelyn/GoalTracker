@@ -8,6 +8,20 @@
 {% block conteudo %}
 {% if criados or faltou or mantidos or desfeito %}{{ aviso_de_criacao(criados, faltou, mantidos, desfeito) }}{% endif %}
 
+{# Só aparece para quem já montou o vision board. #}
+{% if fotos %}
+<ul class="fileira faixa-de-fotos" aria-label="Vision board">
+  {% for foto in fotos %}
+  {% set meta = metas_do_menu | selectattr("id", "equalto", foto.meta_id) | first %}
+  <li style="--proporcao: {{ foto.proporcao }}">
+    <a href="{{ url_for('pagina_da_meta', slug=meta.slug) if meta else url_for('vision_board') ~ '#foto-' ~ foto.id }}">
+      <img src="{{ url_for('abrir_foto', nome=foto.arquivo) }}" alt="{{ foto.legenda or (meta.nome if meta else 'Foto sem legenda') }}">
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
 {% if resumos %}
 {{ caixa_da_ajudante([
   "O que eu faço esta semana?",

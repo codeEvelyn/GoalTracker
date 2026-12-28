@@ -11,6 +11,8 @@ from app.web import Conexao, Hoje, Visualizacao, mostrar
 
 rotas = APIRouter()
 
+FOTOS_NA_FAIXA = 5  # as mais novas; as outras ficam na página do vision board
+
 
 @rotas.get("/", response_class=HTMLResponse)
 def visao_geral(
@@ -49,6 +51,7 @@ def visao_geral(
         faltou=faltou,
         mantidos=mantido,
         desfeito=desfeito,
+        fotos=repositorio.listar_fotos(conexao)[:FOTOS_NA_FAIXA],
         resumos=resumos,
         evolucoes=evolucoes,
         colunas=servicos.agrupar_por_situacao(resumos),

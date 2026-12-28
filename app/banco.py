@@ -91,8 +91,26 @@ CREATE TABLE sugestoes (
 );
 """
 
+# Fotos do vision board. Se a meta for excluída, a foto fica, só que sem meta.
+VERSAO_3 = """
+CREATE TABLE fotos (
+    id      INTEGER PRIMARY KEY,
+    arquivo TEXT NOT NULL UNIQUE,
+    legenda TEXT NOT NULL DEFAULT '',
+    meta_id INTEGER REFERENCES metas (id) ON DELETE SET NULL
+);
+"""
+
+# De onde veio a foto achada na web e o tamanho dela, para o mural não cortar nada.
+VERSAO_4 = """
+ALTER TABLE fotos ADD COLUMN credito TEXT NOT NULL DEFAULT '';
+ALTER TABLE fotos ADD COLUMN link TEXT NOT NULL DEFAULT '';
+ALTER TABLE fotos ADD COLUMN largura INTEGER;
+ALTER TABLE fotos ADD COLUMN altura INTEGER;
+"""
+
 # Nunca mude uma versão que já foi usada: crie a próxima e ponha no fim da lista.
-VERSOES = [VERSAO_1, VERSAO_2]
+VERSOES = [VERSAO_1, VERSAO_2, VERSAO_3, VERSAO_4]
 
 
 def conectar(caminho: Path | str = CAMINHO_BANCO) -> sqlite3.Connection:

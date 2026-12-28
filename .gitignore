@@ -4,6 +4,7 @@
 *.db-journal
 *.db-wal
 *.db-shm
+dados/fotos*/
 
 # Python
 .venv/

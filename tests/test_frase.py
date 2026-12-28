@@ -35,7 +35,7 @@ def test_previa_marca_a_sugestao_e_a_duvida(cliente):
     sugestao, duvida = cliente.get("/frase/previa", params={"texto": "estudar, ser feliz"}).json()
 
     assert sugestao["sugerido"] is True
-    assert duvida == {"entendi": False, "texto": "ser feliz", "dica": duvida["dica"]}
+    assert duvida == {"entendi": False, "texto": "ser feliz", "dica": duvida["dica"], "ideias": duvida["ideias"], "nome": "Ser feliz"}
 
 
 def test_previa_avisa_se_ja_existe_uma_meta_igual(cliente):
@@ -69,10 +69,21 @@ def test_cria_o_que_entendeu_e_conta_o_que_faltou(cliente, conexao):
     resposta = criar(cliente, "estudar 100 horas, ser <b>feliz</b>")
 
     assert "Horas de estudo" in nomes(conexao)[0]
-    assert "Não entendi “ser &lt;b&gt;feliz&lt;/b&gt;”" in resposta.text
+    assert "Falta completar" in resposta.text
+    assert "“ser &lt;b&gt;feliz&lt;/b&gt;”</a>" in resposta.text
 
 
-@pytest.mark.parametrize("texto", ["", "ser feliz", "oi"])
+def test_completar_o_que_faltou_mostra_as_opcoes_sem_criar(cliente, conexao):
+    antes = nomes(conexao)
+
+    pagina = cliente.get("/frase", params={"texto": "moto <b>azul</b>"}).text
+
+    assert ">moto &lt;b&gt;azul&lt;/b&gt;</textarea>" in pagina
+    assert "Definir com detalhes" in pagina
+    assert nomes(conexao) == antes
+
+
+@pytest.mark.parametrize("texto", ["", "123", "melhorar 20%"])
 def test_sem_entender_nada_oferece_os_modelos_e_guarda_o_texto(cliente, conexao, texto):
     resposta = criar(cliente, texto)
 
@@ -80,6 +91,32 @@ def test_sem_entender_nada_oferece_os_modelos_e_guarda_o_texto(cliente, conexao,
     assert '<details id="modelos" open>' in resposta.text
     assert f">{texto}</textarea>" in resposta.text
     assert nomes(conexao) == (["Livros lidos"], ["Pilates"])
+
+
+def test_definir_com_detalhes_abre_o_formulario_com_o_nome(cliente):
+    pagina = cliente.get("/metas/nova", params={"nome": 'Moto "azul"'}).text
+
+    assert 'name="nome" value="Moto &#34;azul&#34;"' in pagina
+    assert 'name="unidade" value="vezes"' in pagina
+
+
+def test_so_o_assunto_oferece_ideias_sem_criar_nada(cliente, conexao):
+    antes = repositorio.listar_metas(conexao)
+
+    resposta = cliente.post("/frase", data={"texto": "carreira"})
+
+    assert resposta.status_code == 200
+    assert "Não entendi" not in resposta.text
+    assert 'data-ideia="Enviar 60 candidaturas"' in resposta.text
+    assert ">carreira</textarea>" in resposta.text  # o texto continua na caixa
+    assert repositorio.listar_metas(conexao) == antes
+
+
+def test_ideias_tambem_aparecem_na_previa(cliente):
+    [livros, carreira] = cliente.get("/frase/previa", params={"texto": "leitura e carreira"}).json()
+
+    assert livros["entendi"]
+    assert "Enviar 60 candidaturas" in carreira["ideias"]
 
 
 def test_abrir_de_novo_o_endereco_do_erro(cliente):

@@ -34,7 +34,7 @@ def test_evolucao_posiciona_os_pontos(livros):
     assert (inicio.x, inicio.y, inicio.valor) == (0, 100, 0)  # canto de baixo, à esquerda
     assert (meio.x, meio.y) == (50, 50)  # metade do ano; 15 é metade da escala, que vai a 30
     assert meio.planejado == 12
-    assert evolucao.y_alvo == 20
+    assert evolucao.plano == "0,100.0 100,20.0"
 
 
 def test_faixas_do_mouse_cobrem_o_grafico_sem_buracos(livros):

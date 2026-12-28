@@ -7,7 +7,7 @@
 
 {% block conteudo %}
 <p class="suave">Escreva do seu jeito, uma coisa ou várias. O painel cuida do alvo, do prazo e do ritmo.</p>
-{{ caixa_de_criar(texto) }}
+{{ caixa_de_criar(texto, incompletos) }}
 
 <details id="modelos" {% if erro %}open{% endif %}>
 <summary>Escolher um modelo</summary>

@@ -176,7 +176,7 @@ def test_nao_sugere_quantos_quilos_perder():
         ("juntar 2000000 milhões", "grande demais"),
         ("ler " + "9" * 400 + " livros", "grande demais"),
         ("juntar " + "999." * 200 + "999 reais", "grande demais"),
-        ("ser feliz", "escolha um modelo"),
+        ("ser feliz", "Escolha uma ideia"),
     ],
 )
 def test_quando_nao_entende_diz_o_que_faltou(frase, trecho):
@@ -211,3 +211,62 @@ def test_assuntos_combinam_com_os_modelos():
     assert set(ler_assuntos()["modelos"]) == {modelo["nome"] for modelo in ler_modelos()}
     assert set(ler_assuntos()["categorias"]) <= set(CATEGORIAS)
     assert all(1 <= vezes <= 7 for vezes in ler_assuntos()["habitos"].values())
+
+
+# ---------- Só o assunto ----------
+
+
+@pytest.mark.parametrize(
+    "texto", ["carreira", "Carreira!", "carrera", "melhorar minha carreira", "saúde", "redes sociais", "família"]
+)
+def test_so_o_assunto_vira_ideias_e_nao_um_erro(texto):
+    [item] = interpretar(texto, INICIO)
+
+    assert isinstance(item, NaoEntendido)
+    assert len(item.ideias) >= 2
+
+
+def test_o_app_entende_todas_as_ideias_que_oferece():
+    for tema in ler_assuntos()["temas"]:
+        for ideia in tema["ideias"]:
+            [item] = interpretar(ideia, INICIO)
+            assert not isinstance(item, NaoEntendido) and not item.sugerido, ideia
+
+
+@pytest.mark.parametrize(
+    ("texto", "quantos"),
+    [
+        ("carreira, família e saúde", 3),
+        ("leitura, carreira e redes sociais", 3),
+        ("família e amigos", 1),  # é o mesmo assunto
+        ("jantar com a família e amigos toda semana", 1),
+        ("ler livros de carreira e finanças", 1),
+    ],
+)
+def test_lista_de_assuntos_soltos_vira_um_pedido_para_cada(texto, quantos):
+    assert len(interpretar(texto, INICIO)) == quantos
+
+
+@pytest.mark.parametrize(
+    "texto",
+    ["moto", "IA", "escrever", "ganhar mais", "ser feliz", "mestrado", "abc", "quero ter mais tempo", "paz e foco"],
+)
+def test_nenhuma_palavra_fica_sem_saida(texto):
+    for item in interpretar(texto, INICIO):
+        assert item.nome
+        assert len(item.ideias) == 0 or all(
+            not isinstance(interpretar(ideia, INICIO)[0], NaoEntendido) for ideia in item.ideias
+        )
+
+
+def test_jeitos_de_acompanhar_uma_palavra_que_o_app_nao_conhece():
+    assert interpretar("quero uma moto", INICIO)[0].ideias == ("Juntar 5 mil para uma moto", "Uma moto 1x por semana")
+    assert interpretar("escrever", INICIO)[0].ideias == ("Escrever todo dia", "Escrever 3x por semana")
+
+
+@pytest.mark.parametrize("texto", ["123", "quero", "🙂", "melhorar 20%"])
+def test_sem_nenhum_assunto_continua_avisando(texto):
+    [item] = interpretar(texto, INICIO)
+
+    assert isinstance(item, NaoEntendido)
+    assert item.nome == ""

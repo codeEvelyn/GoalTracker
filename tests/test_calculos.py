@@ -142,3 +142,7 @@ def test_ritmo_necessario(atual, hoje, por_semana):
 )
 def test_projecao(atual, hoje, chegada):
     assert calcular_projecao(0, atual, 24, INICIO, hoje) == chegada
+
+
+def test_projecao_de_um_avanco_minusculo_nao_quebra():
+    assert calcular_projecao(0, 1e-320, 24, date(2027, 1, 1), date(2027, 7, 2)) is None

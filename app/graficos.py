@@ -38,8 +38,6 @@ class Evolucao:
     linha: str  # pontos no formato do <polyline> do SVG
     area: str
     plano: str  # linha reta do início ao alvo
-    y_alvo: float
-    x_hoje: float
     marcas_y: list[Marca]
     marcas_x: list[Marca]
 
@@ -130,8 +128,6 @@ def montar_evolucao(meta: Meta, registros: list[Registro], hoje: date) -> Evoluc
         linha=linha,
         area=f"{pontos[0].x},100 {linha} {pontos[-1].x},100",
         plano=f"0,{y(meta.valor_inicial)} 100,{y(meta.alvo)}",
-        y_alvo=y(meta.alvo),
-        x_hoje=min(max(x(hoje), 0), 100),
         marcas_y=[Marca(y(valor), valor) for valor in marcas],
         marcas_x=[Marca(x(dia), MESES[dia.month - 1]) for dia in meses[::intervalo]],
     )

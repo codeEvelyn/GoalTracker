@@ -42,7 +42,7 @@ def descrever_meta(meta: Meta | MetaEntendida, hoje: date) -> str:
 def descrever_item(item: Item, hoje: date, nomes_das_metas: set[str]) -> dict:
     """Uma linha da prévia. A tela só desenha: os textos nascem todos aqui."""
     if isinstance(item, NaoEntendido):
-        return {"entendi": False, "texto": item.texto, "dica": item.dica}
+        return {"entendi": False, **vars(item)}
 
     linha = {"entendi": True}
     linha |= {campo: getattr(item, campo) for campo in ("nome", "sugerido", "observacao")}

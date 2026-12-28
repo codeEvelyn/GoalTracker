@@ -122,8 +122,7 @@ def calcular_projecao(
     if dias_passados <= 0 or atual <= inicial:
         return None
 
-    por_dia = (atual - inicial) / dias_passados
-    dias_que_faltam = math.ceil(round((alvo - atual) / por_dia, 6))
+    dias_que_faltam = (alvo - atual) / (atual - inicial) * dias_passados
     if dias_que_faltam > 3650:  # mais de 10 anos
         return None
-    return hoje + timedelta(days=dias_que_faltam)
+    return hoje + timedelta(days=math.ceil(round(dias_que_faltam, 6)))

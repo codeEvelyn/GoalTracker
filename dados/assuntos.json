@@ -40,5 +40,36 @@
     "agua": 7, "medita": 7, "acordar": 7, "comer": 7, "alimentacao": 7, "orar": 7, "rezar": 7,
     "devocional": 7, "biblia": 7, "skincare": 7, "vitamina": 7, "remedio": 7, "diario": 7, "cama": 7, "dieta": 7,
     "caminha": 3, "along": 3, "yoga": 3, "ioga": 3, "pilates": 2, "danca": 2, "cabelo": 1, "terapia": 1
-  }
+  },
+
+  "temas": [
+    { "pistas": ["programa", "engineer", "dev", "desenvolvedor", "tecnologia", "software", "python"],
+      "ideias": ["Estudar 300 horas de programação", "Fazer 4 projetos para o portfólio", "Terminar 3 cursos"] },
+    { "pistas": ["carreira", "profiss", "emprego", "trabalh", "estagio", "promocao", "empresa", "salario", "cliente", "freela"],
+      "ideias": ["Enviar 60 candidaturas", "Fazer 4 projetos para o portfólio", "Ter 24 conversas com gente da área"] },
+    { "pistas": ["redes", "linkedin", "twitter", "blog", "podcast", "influenc", "criador", "conteudo", "engajamento"],
+      "ideias": ["Chegar a 5 mil seguidores no Instagram", "Publicar 150 posts", "Chegar a mil inscritos no YouTube"] },
+    { "pistas": ["mental", "ansiedade", "estresse", "calma", "paz", "feliz", "felicidade", "autoconhecimento", "equilibrio"],
+      "ideias": ["Meditar todo dia", "Fazer terapia 1x por semana", "Dormir bem 250 noites"] },
+    { "pistas": ["disciplina", "foco", "focar", "produtiv", "rotina", "constancia", "evoluir", "evolucao"],
+      "ideias": ["Planejar a semana 1x por semana", "Acordar cedo todo dia", "Escrever no diário todo dia"] },
+    { "pistas": ["negocio", "empreend", "empresaria", "vendas"],
+      "ideias": ["Conseguir 10 clientes", "Fazer 50 vendas", "Juntar 5 mil para o negócio"] },
+    { "pistas": ["saude", "saudavel", "corpo", "fitness", "energia", "disposicao"],
+      "ideias": ["Treinar 3x por semana", "Correr 300 km", "Beber água todo dia", "Dormir bem 250 noites"] },
+    { "pistas": ["faculdade", "escola", "vestibular", "concurso", "enem", "prova", "idioma", "aprender", "conhecimento", "espanhol", "frances"],
+      "ideias": ["Estudar 300 horas", "Terminar 3 cursos", "Fazer 90 aulas de inglês"] },
+    { "pistas": ["financ", "grana", "riqueza", "rica", "rico", "independencia", "aposentadoria"],
+      "ideias": ["Guardar 500 por mês", "Juntar 6 mil até outubro", "Quitar 3 mil de dívidas"] },
+    { "pistas": ["famil", "amig", "amizade", "filho", "filha", "mae", "pai", "namor", "relacionamento", "amor", "casament", "marido", "esposa"],
+      "ideias": ["Jantar com a família 1x por semana", "Encontrar os amigos 1x por semana", "Juntar 8 mil para uma viagem em família"] },
+    { "pistas": ["espiritual", "igreja", "deus", "fe", "religi", "oracao"],
+      "ideias": ["Fazer devocional todo dia", "Orar todo dia", "Ir à igreja 1x por semana"] },
+    { "pistas": ["casa", "apartamento", "ape", "mudanca", "morar", "decora", "reforma", "organiza"],
+      "ideias": ["Juntar 20 mil para a casa", "Arrumar a casa 1x por semana"] },
+    { "pistas": ["beleza", "autocuidado", "autoestima", "pele", "cabelo"],
+      "ideias": ["Fazer skincare todo dia", "Cuidar do cabelo 1x por semana", "Fazer terapia 1x por semana"] },
+    { "pistas": ["lazer", "hobby", "diversao", "arte", "musica", "criativ", "filme", "cultura"],
+      "ideias": ["Testar 26 receitas novas", "Ver 24 filmes", "Fazer 12 passeios"] }
+  ]
 }

@@ -23,6 +23,7 @@ MODO_EXEMPLO = MODO == "exemplo"
 
 PASTA_DADOS = RAIZ / "dados"
 CAMINHO_BANCO = PASTA_DADOS / ("exemplo.db" if MODO_EXEMPLO else "painel.db")
+PASTA_FOTOS = PASTA_DADOS / ("fotos-exemplo" if MODO_EXEMPLO else "fotos")
 
 # A ajudante funciona de dois jeitos:
 #     pronta  (padrão) escolhe entre respostas prontas, sem sair do computador
@@ -36,8 +37,13 @@ AJUDANTE_COM_IA = AJUDANTE == "ia"
 # A chave da ajudante (ANTHROPIC_API_KEY) é lida direto pela biblioteca dela.
 MODELO_DA_AJUDANTE = os.getenv("PAINEL_MODELO", "claude-opus-5-6")  # só no modo "ia"
 CHAVE_DO_YOUTUBE = os.getenv("YOUTUBE_API_KEY", "")
+CHAVE_DO_PIXABAY = os.getenv("PIXABAY_API_KEY", "")
 
 
 def obter_hoje() -> date:
     """O "hoje" das metas. No modo exemplo, é sempre o mesmo dia."""
     return date(2027, 7, 2) if MODO_EXEMPLO else date.today()
+
+
+def obter_pasta_de_fotos() -> Path:
+    return PASTA_FOTOS

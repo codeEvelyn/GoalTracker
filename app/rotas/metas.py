@@ -4,13 +4,13 @@ from datetime import date
 from typing import Annotated, Literal
 from urllib.parse import urlencode
 
-from fastapi import APIRouter, Form, Request
+from fastapi import APIRouter, Form, Query, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse
 
 from app import calculos, formatos, graficos, repositorio, servicos
 from app.formularios import DefinicaoDaMeta
 from app.modelos import Meta
-from app.web import Conexao, Hoje, MetaDaPagina, Visualizacao, mostrar, voltar_para
+from app.web import Conexao, Hoje, Id, MetaDaPagina, Visualizacao, mostrar, voltar_para
 
 rotas = APIRouter(prefix="/metas")
 
@@ -20,10 +20,16 @@ rotas = APIRouter(prefix="/metas")
 
 
 @rotas.get("/nova", response_class=HTMLResponse)
-def nova_meta(request: Request, conexao: Conexao, hoje: Hoje, modelo: str = ""):
-    """Sem modelo, mostra a caixa de escrever. Com um, o formulário já preenchido."""
+def nova_meta(
+    request: Request,
+    conexao: Conexao,
+    hoje: Hoje,
+    modelo: str = "",
+    nome: Annotated[str, Query(max_length=80)] = "",
+):
+    """Sem modelo nem nome, mostra a caixa de escrever. Com um deles, o formulário já preenchido."""
     modelos = servicos.ler_modelos()
-    if not modelo:
+    if not modelo and not nome.strip():
         return mostrar(request, conexao, "nova_meta.html", pagina="nova", modelos=modelos)
 
     escolhido = next((m for m in modelos if m["nome"] == modelo), {})
@@ -32,6 +38,8 @@ def nova_meta(request: Request, conexao: Conexao, hoje: Hoje, modelo: str = ""):
         "valor_inicial": 0,
         "data_inicio": inicio,
         "prazo": date(inicio.year, 12, 31),
+        # Só com o nome, começa como algo a fazer uma vez, que a pessoa muda se quiser.
+        **({"nome": nome.strip(), "unidade": "vezes", "alvo": 1} if nome.strip() else {}),
         **escolhido,
         "passos": "\n".join(escolhido.get("passos", [])),
     }
@@ -178,7 +186,7 @@ def registrar_valor(
 
 
 @rotas.post("/{slug}/registros/{registro_id}/excluir")
-def excluir_registro(conexao: Conexao, meta: MetaDaPagina, registro_id: int):
+def excluir_registro(conexao: Conexao, meta: MetaDaPagina, registro_id: Id):
     repositorio.excluir_registro(conexao, meta.id, registro_id)
     return voltar_para(f"/metas/{meta.slug}")
 
@@ -202,7 +210,7 @@ def criar_acao(
     if not titulo:
         return mostrar_meta(request, conexao, meta, hoje, erro="Escreva o que precisa ser feito.")
 
-    repositorio.criar_acao(conexao, meta.id, titulo, prazo)
+    repositorio.criar_acao(conexao, meta.id, titulo, prazo, reabrir=True)
     if pergunta:
         return voltar_para("/ajudante?" + urlencode({"pergunta": pergunta, "meta": meta.slug}))
     return voltar_para(f"/metas/{meta.slug}" + (f"?rodada={rodada}" if rodada else ""))
@@ -212,7 +220,7 @@ def criar_acao(
 def alternar_acao(
     conexao: Conexao,
     meta: MetaDaPagina,
-    acao_id: int,
+    acao_id: Id,
     ver: Annotated[Visualizacao | None, Form()] = None,
 ):
     """Com "ver", o clique veio da visão geral, e é para lá que ele volta."""
@@ -221,6 +229,6 @@ def alternar_acao(
 
 
 @rotas.post("/{slug}/acoes/{acao_id}/excluir")
-def excluir_acao(conexao: Conexao, meta: MetaDaPagina, acao_id: int):
+def excluir_acao(conexao: Conexao, meta: MetaDaPagina, acao_id: Id):
     repositorio.excluir_acao(conexao, meta.id, acao_id)
     return voltar_para(f"/metas/{meta.slug}")

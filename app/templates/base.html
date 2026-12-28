@@ -36,6 +36,9 @@
       <a href="{{ url_for('semana') }}" {% if pagina == "semana" %}aria-current="page"{% endif %}>
         {{ icone("check") }} Check da semana
       </a>
+      <a href="{{ url_for('vision_board') }}" {% if pagina == "vision_board" %}aria-current="page"{% endif %}>
+        {{ icone("foto") }} Vision board
+      </a>
       <a href="{{ url_for('pagina_da_ajudante') }}" {% if pagina == "ajudante" %}aria-current="page"{% endif %}>
         {{ icone("faisca") }} Ajudante
       </a>

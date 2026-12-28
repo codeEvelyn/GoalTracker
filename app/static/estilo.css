@@ -365,6 +365,7 @@ summary { padding: 4px 0; font-size: 16px; font-weight: 600; cursor: pointer; }
 .entendido-texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .entendido-texto > .suave { display: block; }
 .entendido strong { font-weight: 600; }
+.entendido .incompleto { display: block; }
 /* No meio de uma palavra, nada faz sentido ainda. A dúvida só aparece quando a pessoa para. */
 .duvida { animation: aparecer 0s 1s both; }
 @keyframes aparecer { from { visibility: hidden; } }
@@ -374,6 +375,88 @@ summary { padding: 4px 0; font-size: 16px; font-weight: 600; cursor: pointer; }
 .criado .entendido li { padding: 8px 0; border-top: 1px solid var(--linha); }
 .criado .botao-icone { margin: -4px 0; }
 .criado p { margin: 8px 0 0; }
+
+/* ---------- Vision board ---------- */
+/* Fileiras de fotos com a mesma altura, sem cortar nenhuma. A largura inicial e o
+   quanto cada foto cresce seguem a proporção dela; por isso, todas de uma fileira
+   crescem juntas e terminam com a mesma altura. */
+.fileira { --altura: 240px; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fileira li { position: relative; flex: calc(var(--proporcao) * 100) 1 calc(var(--proporcao) * var(--altura)); min-width: 0; }
+/* Ocupa o que sobra na última fileira, para as fotos dela não esticarem. */
+.fileira::after { content: ""; flex-grow: 9999; }
+.fileira img { display: block; width: 100%; aspect-ratio: var(--proporcao); border-radius: 8px; object-fit: cover; background: var(--fundo-lateral); }
+
+.pagina:has(.mural) { max-width: 1160px; }
+.mural { margin: 28px 0 16px; }
+/* A foto e o texto ocupam a mesma célula, um sobre o outro. */
+.mural li { display: grid; grid-template-columns: minmax(0, 1fr); scroll-margin-top: 16px; }
+.mural img, .mural-texto { grid-area: 1 / 1; }
+
+.montar { display: flex; gap: 10px; }
+.montar > :first-child { flex: 1; align-items: center; }
+.montar .caixa-ajudante-linha > .icone { margin: 0; }
+.montar input[type="search"] { min-height: 30px; padding: 0; border: 0; outline: 0; background: none; font-size: 15px; }
+.montar .escolher-fotos { position: relative; height: 100%; border-radius: 12px; }
+.escolher-fotos:has(:focus-visible) { outline: 2px solid #2383e2; outline-offset: 1px; }
+.escolher-fotos input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+.arrastando .escolher-fotos { background: var(--passar-mouse); }
+
+.achadas h2 { margin: 0; }
+.achadas .fileira { --altura: 130px; gap: 8px; max-height: 420px; overflow-y: auto; }
+.achadas button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.achadas button:hover img { filter: brightness(0.93); }
+.achadas button:disabled { cursor: default; }
+.achadas button:disabled img { opacity: 0.55; }
+.selo { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--fundo); }
+.selo .icone { color: var(--texto); }
+.achadas button:not(:disabled) .icone:last-child, .achadas button:disabled .icone:first-child { display: none; }
+
+/* O texto fica sobre a foto. O fundo escuro garante a leitura em qualquer imagem. */
+.mural-texto {
+  align-self: end;
+  display: grid;
+  gap: 2px;
+  padding: 44px 14px 12px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.6) 44px, rgb(0 0 0 / 0.75));
+  color: #ffffff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.mural-texto strong { display: -webkit-box; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mural-texto a { text-decoration: none; }
+/* Clicar em qualquer ponto da foto abre a meta. */
+.mural-texto a::after { content: ""; position: absolute; inset: 0; }
+.mural-texto .barra { min-width: 0; background: rgb(255 255 255 / 0.35); }
+.mural-texto .barra > div { background: #ffffff; }
+
+.mural details { position: absolute; top: 8px; right: 8px; margin: 0; }
+.mural summary { padding: 0; background: var(--fundo); list-style: none; }
+.mural summary::-webkit-details-marker { display: none; }
+.mural summary:hover { background: var(--fundo-lateral); }
+.painel {
+  position: absolute;
+  z-index: 2;
+  top: 36px;
+  right: 0;
+  width: 240px;
+  padding: 12px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: light-dark(#ffffff, #252525);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+.painel form:first-child { display: grid; gap: 8px; }
+.painel label { display: grid; gap: 4px; color: var(--texto-suave); font-size: 12px; }
+.painel-botoes { display: flex; justify-content: space-between; }
+/* Com mouse, o lápis só aparece ao passar por cima, para o mural mostrar só as fotos. */
+@media (hover: hover) {
+  .mural li:not(:hover, :focus-within) details:not([open]) summary { opacity: 0; }
+}
+
+.faixa-de-fotos { --altura: 150px; flex-wrap: nowrap; margin-bottom: 24px; }
+.faixa-de-fotos a:hover img { filter: brightness(0.93); }
+.faixa-de-fotos a { display: block; border-radius: 8px; }
 
 /* ---------- Respostas prontas ---------- */
 .caixa-ajudante { position: relative; }
@@ -487,7 +570,6 @@ summary { padding: 4px 0; font-size: 16px; font-weight: 600; cursor: pointer; }
 
 .simulador { padding: 16px; border-radius: 8px; background: var(--fundo-lateral); }
 .simulador label { display: grid; gap: 12px; }
-.simulador output { font-weight: 600; }
 .simulador-resposta { margin: 14px 0 0; font-size: 16px; }
 
 .ideias { margin: 0; padding: 0; list-style: none; }
@@ -563,4 +645,12 @@ tbody th { font-weight: 500; }
   .propriedades { grid-template-columns: 130px 1fr; }
   .duas-colunas, .campos { grid-template-columns: minmax(0, 1fr); }
   .numeros { grid-template-columns: 1fr 1fr; }
+  .fileira { --altura: 150px; gap: 8px; }
+  .achadas .fileira { --altura: 100px; }
+  /* Foto estreita não comporta o painel: ele abre no pé da tela. */
+  .painel { position: fixed; inset: auto 12px 12px; width: auto; }
+  .montar { flex-wrap: wrap; }
+  .montar > :first-child { flex-basis: 100%; }
+  .montar .escolher-fotos { height: 34px; }
+  .faixa-de-fotos li:nth-child(n + 4) { display: none; }
 }

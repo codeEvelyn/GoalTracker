@@ -1,7 +1,7 @@
 """Junta os dados do repositório com os cálculos.
 
-As páginas usam estas funções hoje. O agente de IA vai poder usar as mesmas,
-então os números da tela e os da revisão da semana serão sempre iguais.
+As páginas e a ajudante usam as mesmas funções, então os números são sempre iguais
+em todo lugar.
 """
 
 import json
@@ -89,12 +89,19 @@ def conferir_tamanho(numero: float) -> None:
         raise ValueError("Esse número é grande demais para o painel.")
 
 
+def conferir_ano(dia: date) -> None:
+    """Pega erros de digitação, como 0207, antes que os gráficos percorram séculos."""
+    if not 2000 <= dia.year <= 2100:
+        raise ValueError(f"Confira o ano da data: {dia.year:04}.")
+
+
 def calcular_novo_total(
     meta: Meta, registros: list[Registro], valor: float, dia: date, somar: bool, hoje: date
 ) -> float:
     """Total a gravar no dia. Lança ValueError, com a mensagem da tela, se não puder."""
     if dia > hoje:
         raise ValueError("A data não pode ser no futuro.")
+    conferir_ano(dia)
     conferir_tamanho(valor)
     if not somar:
         return valor
@@ -174,6 +181,11 @@ def validar_definicao(alvo: float, valor_inicial: float, inicio: date, prazo: da
             'quanto já avançou: em vez de "dever menos", use "valor já pago".'
         )
     conferir_tamanho(alvo)
+    # A tela mostra duas casas: com menos que isso, o gráfico não teria altura.
+    if round(alvo - valor_inicial, 6) < 0.01:
+        raise ValueError("O alvo está perto demais do valor inicial.")
+    conferir_ano(inicio)
+    conferir_ano(prazo)
     if prazo <= inicio:
         raise ValueError("O prazo deve ser depois da data de início.")
     # Sem isso, um link "javascript:..." viraria código rodando ao clicar.

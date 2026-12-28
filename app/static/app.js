@@ -5,11 +5,11 @@ const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "o
 
 // ---------- Confirmar antes de excluir ----------
 // Uso: <form data-confirma="Pergunta?">
-for (const formulario of document.querySelectorAll("form[data-confirma]")) {
-  formulario.addEventListener("submit", (evento) => {
-    if (!confirm(formulario.dataset.confirma)) evento.preventDefault();
-  });
-}
+// Escuta a página toda, para valer também em formulários que entrarem nela depois.
+document.addEventListener("submit", (evento) => {
+  const pergunta = evento.target.dataset.confirma;
+  if (pergunta && !confirm(pergunta)) evento.preventDefault();
+});
 
 // ---------- Avisar que está esperando uma resposta ----------
 // Uso: <form data-espera="Pensando…">. Também evita enviar duas vezes.
@@ -184,7 +184,26 @@ for (const caixa of document.querySelectorAll("form[data-entende]")) {
     return svg;
   };
 
+  // Mesmo desenho de caixa_de_criar, em _partes.html.
+  const desenharIdeias = (item) => {
+    const prontas = criar("div", "prontas", "");
+    for (const ideia of item.ideias) {
+      const botao = criar("button", "pronta", ideia);
+      botao.type = "button";
+      botao.dataset.ideia = ideia;
+      botao.dataset.noLugarDe = item.texto;
+      prontas.append(botao);
+    }
+    const detalhes = criar("a", "pronta", "Definir com detalhes");
+    detalhes.href = `${caixa.dataset.detalhes}?${new URLSearchParams({ nome: item.nome })}`;
+    prontas.append(detalhes);
+    const linha = criar("li", "incompleto duvida", `“${item.texto}”: ${item.dica}`);
+    linha.append(prontas);
+    return linha;
+  };
+
   const desenharLinha = (item) => {
+    if (!item.entendi && item.nome) return desenharIdeias(item);
     if (!item.entendi) return criar("li", "duvida suave", `Não entendi “${item.texto}”. ${item.dica}`);
     const texto = criar("span", "entendido-texto", "");
     texto.append(criar("strong", "", item.nome));
@@ -213,6 +232,16 @@ for (const caixa of document.querySelectorAll("form[data-entende]")) {
     espera = setTimeout(atualizar, 150);
   });
 
+  // A ideia só preenche a caixa: a pessoa ainda pode mudar o número antes de criar.
+  lista.addEventListener("click", (evento) => {
+    const { ideia, noLugarDe } = evento.target.dataset;
+    if (!ideia) return;
+    const cabe = campo.value.includes(noLugarDe);
+    campo.value = cabe ? campo.value.replace(noLugarDe, () => ideia) : ideia;
+    campo.focus();
+    atualizar();
+  });
+
   // Apertar Enter duas vezes seguidas criaria tudo em dobro.
   let enviando = false;
   caixa.addEventListener("submit", (evento) => {
@@ -220,6 +249,84 @@ for (const caixa of document.querySelectorAll("form[data-entende]")) {
     enviando = true;
   });
 }
+
+// ---------- Adicionar fotos ao vision board ----------
+// Uso: <form data-fotos>. As fotos vão assim que são escolhidas, soltas em qualquer
+// ponto da página ou coladas com Ctrl + V.
+const envioDeFotos = document.querySelector("form[data-fotos]");
+if (envioDeFotos) {
+  const campo = envioDeFotos.querySelector('input[type="file"]');
+
+  // O tamanho vai junto para o mural reservar o espaço certo de cada foto. Mede uma
+  // por vez: várias fotos de celular abertas ao mesmo tempo ocupam muita memória.
+  const medir = async (arquivo) => {
+    try {
+      const foto = await createImageBitmap(arquivo);
+      const medida = `${foto.width}x${foto.height}`;
+      foto.close();
+      return medida;
+    } catch {
+      return ""; // não é uma foto; quem recusa é o Python
+    }
+  };
+
+  const enviar = async () => {
+    if (campo.files.length === 0) return; // a pessoa abriu a janela e desistiu
+    envioDeFotos.querySelector("[data-status]").textContent = "Enviando…";
+    const medidas = [];
+    for (const arquivo of campo.files) medidas.push(await medir(arquivo));
+    envioDeFotos.elements.medidas.value = medidas.join(",");
+    envioDeFotos.requestSubmit();
+  };
+  campo.addEventListener("change", enviar);
+
+  // Texto arrastado ou colado segue o caminho normal, por exemplo até a legenda.
+  const receber = (evento, dados) => {
+    if (!dados?.files.length) return;
+    evento.preventDefault();
+    campo.files = dados.files;
+    enviar();
+  };
+  const arrastar = (evento, sobre) => {
+    if (!evento.dataTransfer?.types.includes("Files")) return;
+    evento.preventDefault(); // sem isto, soltar a foto abriria ela no lugar do app
+    envioDeFotos.classList.toggle("arrastando", sobre);
+  };
+  addEventListener("dragover", (evento) => arrastar(evento, true));
+  addEventListener("dragleave", (evento) => arrastar(evento, false));
+  addEventListener("drop", (evento) => {
+    arrastar(evento, false);
+    receber(evento, evento.dataTransfer);
+  });
+  addEventListener("paste", (evento) => receber(evento, evento.clipboardData));
+}
+
+// ---------- Escolher fotos da web ----------
+// Uso: <form data-adicionar>. Sem isto a página recarregaria a cada foto; assim, dá
+// para escolher várias seguidas e ver o mural crescer.
+const escolhaDaWeb = document.querySelector("form[data-adicionar]");
+escolhaDaWeb?.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const botao = evento.submitter;
+  const dados = new URLSearchParams(new FormData(escolhaDaWeb, botao));
+  const status = escolhaDaWeb.querySelector("[data-status]");
+  botao.disabled = true;
+  status.textContent = "Adicionando…";
+  try {
+    const resposta = await fetch(escolhaDaWeb.action, { method: "POST", body: dados });
+    const pagina = new DOMParser().parseFromString(await resposta.text(), "text/html");
+    if (resposta.ok) {
+      document.querySelector(".mural").replaceWith(pagina.querySelector(".mural"));
+      status.textContent = "Pronto, está no seu mural.";
+    } else {
+      botao.disabled = false;
+      status.textContent = pagina.querySelector(".erro, .frase")?.textContent ?? "Não deu para adicionar.";
+    }
+  } catch {
+    botao.disabled = false;
+    status.textContent = "Não deu para adicionar. Tente de novo.";
+  }
+});
 
 // ---------- Atualizar um pedaço da página ao mudar uma escolha ----------
 // Uso: <select data-atualiza=".parte">. Busca a página nova e troca só essa parte,

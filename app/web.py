@@ -6,12 +6,13 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import Depends, HTTPException, Request
+from fastapi import Path as DoEndereco
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import config, formatos, repositorio
 from app.banco import obter_conexao
-from app.config import MODO_EXEMPLO, obter_hoje
+from app.config import MODO_EXEMPLO, obter_hoje, obter_pasta_de_fotos
 from app.modelos import CATEGORIAS, Meta
 
 PASTA_APP = Path(__file__).parent
@@ -38,6 +39,11 @@ Visualizacao = Literal["tabela", "galeria", "quadro"]
 
 Conexao = Annotated[sqlite3.Connection, Depends(obter_conexao)]
 Hoje = Annotated[date, Depends(obter_hoje)]
+PastaDeFotos = Annotated[Path, Depends(obter_pasta_de_fotos)]
+
+
+# Número que vem no endereço. O SQLite não guarda inteiros maiores do que este.
+Id = Annotated[int, DoEndereco(le=2**63 - 1)]
 
 
 def obter_meta(slug: str, conexao: Conexao) -> Meta:

@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app import config, repositorio
 from app.banco import atualizar_tabelas, conectar, obter_conexao
-from app.config import obter_hoje
+from app.config import obter_hoje, obter_pasta_de_fotos
 from app.main import app
 
 HOJE = date(2027, 7, 2)
@@ -44,10 +44,17 @@ def livros(conexao):
 
 
 @pytest.fixture
-def cliente(conexao, monkeypatch):
+def pasta_de_fotos(tmp_path):
+    """Pasta temporária, que ainda não existe, como na primeira vez que o app é usado."""
+    return tmp_path / "fotos"
+
+
+@pytest.fixture
+def cliente(conexao, pasta_de_fotos, monkeypatch):
     """Navegador de mentira, usando o banco em memória e uma data fixa."""
     monkeypatch.setattr(config, "AJUDANTE_COM_IA", False)  # não depende do .env de quem testa
     app.dependency_overrides[obter_conexao] = lambda: conexao
     app.dependency_overrides[obter_hoje] = lambda: HOJE
-    yield TestClient(app)
+    app.dependency_overrides[obter_pasta_de_fotos] = lambda: pasta_de_fotos
+    yield TestClient(app, base_url="http://127.0.0.1")
     app.dependency_overrides.clear()

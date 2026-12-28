@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from fastapi.testclient import TestClient
 
 from app import repositorio
 
@@ -256,7 +257,7 @@ def test_navegador_confere_se_o_estilo_mudou(cliente):
 
 
 @pytest.mark.parametrize(
-    ("origem", "status"), [("http://testserver", 200), ("https://outro-site.com", 403), ("null", 403)]
+    ("origem", "status"), [("http://127.0.0.1", 200), ("https://outro-site.com", 403), ("null", 403)]
 )
 def test_formulario_de_outro_site_e_recusado(cliente, origem, status):
     resposta = cliente.post("/ajudante/apagar", headers={"Origin": origem})
@@ -294,3 +295,55 @@ def test_check_sem_habitos_nao_fala_em_editar(cliente, conexao):
     conexao.execute("DELETE FROM habitos")
     assert "Novo hábito" in cliente.get("/semana").text
     assert "Editar hábitos" not in cliente.get("/semana").text
+
+
+# ---------- Entradas que já derrubaram o app ----------
+
+
+@pytest.mark.parametrize(
+    ("campos", "aviso"),
+    [
+        ({"prazo": "9999-12-31"}, "Confira o ano da data: 9999"),
+        ({"data_inicio": "0207-01-01"}, "Confira o ano da data: 0207"),
+        ({"alvo": "0.0000001"}, "perto demais do valor inicial"),
+    ],
+)
+def test_meta_que_nenhuma_tela_conseguiria_mostrar_e_recusada(cliente, conexao, campos, aviso):
+    resposta = cliente.post("/metas", data={**CORRIDA, **campos})
+
+    assert resposta.status_code == 400
+    assert aviso in resposta.text
+    assert repositorio.buscar_meta(conexao, "correr-na-praia") is None
+
+
+def test_registro_com_o_ano_digitado_errado_e_recusado(cliente, conexao, livros):
+    resposta = cliente.post(
+        "/metas/livros/registros", data={"valor": "3", "dia": "0207-07-01", "modo": "total"}
+    )
+
+    assert "Confira o ano da data: 0207" in resposta.text
+    assert repositorio.listar_registros(conexao, livros.id) == []
+
+
+@pytest.mark.parametrize(
+    "endereco", ["/semana/habitos/{}/excluir", "/metas/livros/acoes/{}/alternar", "/metas/livros/registros/{}/excluir"]
+)
+def test_numero_gigante_no_endereco_nao_derruba_o_app(cliente, endereco):
+    assert cliente.post(endereco.format(2**63)).status_code == 422
+
+
+def test_erro_inesperado_mostra_uma_pagina(cliente, monkeypatch):
+    def quebrar(conexao):
+        raise RuntimeError("detalhe interno")
+
+    monkeypatch.setattr(repositorio, "listar_metas", quebrar)
+    resposta = TestClient(cliente.app, base_url="http://127.0.0.1", raise_server_exceptions=False).get("/")
+
+    assert resposta.status_code == 500
+    assert "Algo deu errado por aqui" in resposta.text
+    assert "detalhe interno" not in resposta.text
+
+
+def test_so_responde_pelo_endereco_do_proprio_computador(cliente):
+    assert cliente.get("/", headers={"Host": "localhost:8000"}).status_code == 200
+    assert cliente.get("/", headers={"Host": "site-malicioso.com"}).status_code == 400

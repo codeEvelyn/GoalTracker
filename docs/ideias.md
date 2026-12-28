@@ -28,6 +28,9 @@ Primeira versão pronta. Fica aqui até os ajustes de uso terminarem.
 - [x] **Definir metas na tela**, com 20 modelos e prévia do ritmo.
 - [x] **Criar escrevendo uma frase**, com prévia, alvo sugerido quando falta o número e
   desfazer. Sem IA.
+- [x] **Vision board:** mosaico de fotos com legenda, ligadas às metas, busca no Pixabay
+  e uma faixa na visão geral. O Openverse ficou de fora: sem cadastro, são só 10 buscas
+  por dia. A Wikimedia também: as fotos são de enciclopédia.
 - [x] **Telas mais ricas:** galeria, quadro, gráficos, projeção e simulador.
 - [x] **Ideias para testar:** caminhos prontos para cada tipo de meta.
 - [x] **Ajudante com guias prontos**, de graça, com assuntos que aparecem ao digitar
@@ -46,8 +49,6 @@ Na ordem sugerida.
 
 | Ideia | Espaço | Meta que ajuda | O que o app registra sozinho | Menor versão que já é útil |
 |---|---|---|---|---|
-| Vision board | Central | Todas | Nada: as fotos são escolha da pessoa | Uma página para enviar fotos com legenda e ligar cada uma a uma meta, com uma faixa delas na visão geral |
-| Buscar fotos na web para o vision board | Central | Todas | O crédito de cada foto | Escrever "praia" e escolher entre fotos livres do Openverse, que é gratuito e não pede chave |
 | Registrar escrevendo | Central | Todas | O valor dito na frase | "li 2 livros" ou "guardei 300" soma na meta certa, com prévia e desfazer |
 | Cópia de segurança | Central | Todas | Nada | Um botão que baixa tudo em um arquivo e outro que traz de volta |
 | Timer de estudo | Focar | Horas de estudo | O tempo, por tema | Iniciar, parar e somar as horas à meta |
@@ -56,7 +57,7 @@ Na ordem sugerida.
 | Painel do dinheiro | Guardar | Dinheiro guardado | Nada: o valor é digitado | Separar o total em caixinhas, como viagem e reserva |
 | Sequência dos hábitos | Central | Hábitos | Quantas semanas seguidas a pessoa cumpriu | Mostrar a sequência no check e mudar a frequência sem digitar o nome de novo |
 | Revisão da semana | Central | Todas | O resumo da semana | Mostrar o que andou, o que parou e um próximo passo, com frases prontas |
-| Publicação online | Central | Todas | Nada | O mesmo app na internet, protegido por login. Antes: aceitar só o endereço do site, fechar `/docs` e pôr cabeçalhos de segurança |
+| Publicação online | Central | Todas | Nada | O mesmo app na internet, protegido por login. Antes: pôr o endereço do site na lista de `app/main.py`, fechar `/docs` e pôr cabeçalhos de segurança |
 
 ## Um dia
 

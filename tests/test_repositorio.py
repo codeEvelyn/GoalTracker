@@ -72,3 +72,16 @@ def test_check_marca_e_desmarca(conexao):
 
     repositorio.alternar_check(conexao, pilates.id, DIA)
     assert repositorio.listar_checks(conexao, DIA, DIA) == set()
+
+
+def test_escrever_de_novo_uma_acao_feita_reabre_com_o_prazo_novo(conexao, livros):
+    repositorio.criar_acao(conexao, livros.id, "Montar a fila")
+    [acao] = repositorio.listar_acoes(conexao, livros.id)
+    repositorio.alternar_acao(conexao, livros.id, acao.id)
+
+    repositorio.criar_acao(conexao, livros.id, "Montar a fila")  # vinda de um guia: continua feita
+    assert repositorio.listar_acoes(conexao, livros.id)[0].feita
+
+    repositorio.criar_acao(conexao, livros.id, "Montar a fila", date(2027, 8, 1), reabrir=True)
+    [acao] = repositorio.listar_acoes(conexao, livros.id)
+    assert (acao.feita, acao.prazo) == (False, date(2027, 8, 1))

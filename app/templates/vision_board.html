@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% from "_icone.html" import icone with context %}
+{% from "_partes.html" import barra_de_progresso with context %}
+
+{% set titulo = "Vision board" %}
+{% set icone_pagina = "foto" %}
+
+{% block conteudo %}
+{% if recusadas %}
+<p class="erro" role="alert">
+  Não deu para adicionar {% for nome in recusadas %}“{{ nome }}”{{ ", " if not loop.last }}{% endfor %}.
+  Use fotos JPG, PNG, WebP, AVIF ou GIF de até {{ megas }} MB.
+</p>
+{% endif %}
+
+<div class="montar">
+  <form class="caixa-ajudante-linha" method="get" action="{{ url_for('vision_board') }}" role="search">
+    {{ icone("lupa") }}
+    <input type="search" name="busca" value="{{ busca }}" maxlength="80" placeholder="O que você quer ver em 2027?" aria-label="Buscar fotos na web" autocomplete="off" required>
+    <button class="botao-enviar" type="submit" aria-label="Buscar" title="Buscar">{{ icone("direita") }}</button>
+  </form>
+
+  {# O campo de arquivo, invisível, cobre o botão todo. #}
+  <form method="post" action="{{ url_for('adicionar_fotos') }}" enctype="multipart/form-data" data-fotos>
+    <label class="botao secundario escolher-fotos">
+      <span data-status role="status">Enviar fotos</span>
+      <input type="file" name="arquivos" accept="{{ formatos }}" multiple required>
+    </label>
+    <input type="hidden" name="medidas">
+    <noscript><button class="botao secundario" type="submit">Confirmar</button></noscript>
+  </form>
+</div>
+
+<div class="prontas">
+  {% for sugestao in sugestoes %}
+  <a class="pronta" href="{{ url_for('vision_board') }}?{{ {'busca': sugestao} | urlencode }}">{{ sugestao | capitalize }}</a>
+  {% endfor %}
+</div>
+
+{% if busca %}
+<section class="achadas" aria-labelledby="titulo-achadas">
+  <div class="titulo-com-botao">
+    <h2 id="titulo-achadas">{{ busca | capitalize }}</h2>
+    <a class="suave" href="{{ url_for('vision_board') }}">Fechar busca</a>
+  </div>
+
+  {% if achadas %}
+  <form method="post" action="{{ url_for('adicionar_da_web') }}" data-adicionar>
+    <input type="hidden" name="busca" value="{{ busca }}">
+    <input type="hidden" name="pagina" value="{{ pagina_da_busca }}">
+    <ul class="fileira" tabindex="0" aria-label="Fotos encontradas">
+      {% for foto in achadas %}
+      {% set no_mural = foto.link in ja_no_mural %}
+      <li style="--proporcao: {{ foto.proporcao }}">
+        <button type="submit" name="foto" value="{{ foto.id }}" aria-label="{{ 'No seu mural' if no_mural else 'Adicionar' }}: {{ foto.descricao }}" {% if no_mural %}disabled{% endif %}>
+          <img src="{{ foto.miniatura }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+          <span class="selo">{{ icone("mais") }}{{ icone("marca") }}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="nota" data-status role="status">Clique em uma foto para pôr no seu mural.</p>
+  </form>
+  <p class="nota">
+    Fotos do <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Pixabay</a>.
+    {% if pagina_da_busca > 1 %}<a href="{{ url_for('vision_board') }}?{{ {'busca': busca, 'pagina': pagina_da_busca - 1} | urlencode }}">Anteriores</a>{% endif %}
+    {% if tem_mais %}<a href="{{ url_for('vision_board') }}?{{ {'busca': busca, 'pagina': pagina_da_busca + 1} | urlencode }}">Mais fotos</a>{% endif %}
+  </p>
+  {% elif achadas is not none %}
+  <p class="suave">Nenhuma foto encontrada. Tente uma palavra mais simples, como “praia”.</p>
+  {% elif not busca_ligada %}
+  <p>Abra a busca em
+    <a href="https://br.pinterest.com/search/pins/?{{ {'q': busca} | urlencode }}" target="_blank" rel="noopener noreferrer">Pinterest</a>,
+    <a href="https://www.pexels.com/pt-br/procurar/{{ busca | urlencode }}/" target="_blank" rel="noopener noreferrer">Pexels</a> ou
+    <a href="https://pixabay.com/pt/photos/search/{{ busca | urlencode }}/" target="_blank" rel="noopener noreferrer">Pixabay</a>.
+    Na foto de que gostar, clique com o botão direito, escolha “Copiar imagem”, volte aqui e aperte Ctrl + V.</p>
+  <details>
+    <summary>Quero ver as fotos aqui dentro</summary>
+    <ol class="instrucoes">
+      <li>Crie uma conta gratuita no <a href="https://pixabay.com/accounts/register/" target="_blank" rel="noopener noreferrer">Pixabay</a>.</li>
+      <li>Abra <a href="https://pixabay.com/api/docs/#api_search_images" target="_blank" rel="noopener noreferrer">esta página</a> e copie a chave que aparece ao lado de <code>key</code>.</li>
+      <li>No arquivo <code>.env</code> do projeto, escreva <code>PIXABAY_API_KEY=</code> seguido da chave e reinicie o app.</li>
+    </ol>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+
+{# As fotos ficam em fileiras da mesma altura, cada uma com a sua proporção. #}
+<ul class="fileira mural" aria-label="Seu vision board">
+  {% for foto in fotos %}
+  {% set resumo = resumos.get(foto.meta_id) %}
+  {% set nome = foto.legenda or (resumo.meta.nome if resumo else "Foto sem legenda") %}
+  <li id="foto-{{ foto.id }}" style="--proporcao: {{ foto.proporcao }}">
+    <img src="{{ url_for('abrir_foto', nome=foto.arquivo) }}" alt="{{ nome }}" loading="lazy">
+    {% if foto.legenda or resumo %}
+    <div class="mural-texto">
+      {% if foto.legenda %}<strong>{{ foto.legenda }}</strong>{% endif %}
+      {% if resumo %}
+      <a href="{{ url_for('pagina_da_meta', slug=resumo.meta.slug) }}">{{ resumo.meta.nome }}</a>
+      {{ barra_de_progresso(resumo) }}
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {# Com o mesmo "name", abrir um fecha o outro. #}
+    <details name="editar-foto">
+      <summary class="botao-icone" aria-label="Editar: {{ nome }}" title="Editar">{{ icone("lapis") }}</summary>
+      <div class="painel">
+        <form method="post" action="{{ url_for('editar_foto', foto_id=foto.id) }}">
+          <label>Legenda
+            <input name="legenda" maxlength="120" value="{{ foto.legenda }}" autocomplete="off">
+          </label>
+          <label>Meta
+            <select name="meta_id">
+              <option value="">Nenhuma</option>
+              {% for item in metas_do_menu %}
+              <option value="{{ item.id }}" {% if item.id == foto.meta_id %}selected{% endif %}>{{ item.nome }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <div class="painel-botoes">
+            <button class="botao secundario" type="submit">Salvar</button>
+            {# form="..." liga a lixeira ao formulário de baixo, mesmo estando dentro deste. #}
+            <button class="botao-icone" type="submit" form="excluir-{{ foto.id }}" aria-label="Excluir: {{ nome }}" title="Excluir">{{ icone("lixeira") }}</button>
+          </div>
+        </form>
+        <form id="excluir-{{ foto.id }}" method="post" action="{{ url_for('excluir_foto', foto_id=foto.id) }}" data-confirma="Tirar esta foto do vision board?"></form>
+        {% if foto.link %}<p class="nota">Foto de <a href="{{ foto.link }}" target="_blank" rel="noopener noreferrer">{{ foto.credito }}</a>, no Pixabay</p>{% endif %}
+      </div>
+    </details>
+  </li>
+  {% endfor %}
+</ul>
+
+<p class="nota">{% if not fotos %}Você também pode arrastar fotos para cá ou colar com Ctrl + V. {% endif %}Suas fotos ficam só no seu computador. Ao buscar, só a palavra escrita vai para a internet.</p>
+{% endblock %}

@@ -92,8 +92,9 @@
   <section>
     <h2>E se…</h2>
     <div class="simulador" data-falta="{{ resumo.falta }}" data-prazo="{{ meta.prazo }}" data-inicio="{{ [hoje, meta.data_inicio] | max }}">
+      {# <strong>, e não <output>: o rótulo se ligaria ao <output>, e o controle ficaria sem nome. #}
       <label>
-        <span>Se eu avançar <output data-valor></output> por semana</span>
+        <span>Se eu avançar <strong data-valor></strong> por semana</span>
         <input type="range" min="{{ passo }}" max="{{ [(r * 3 / passo) | round(0, 'ceil'), 4] | max * passo }}" step="{{ passo }}" value="{{ ((r / passo) | round(0, 'ceil')) * passo }}" data-unidade="{{ meta.unidade }}" data-singular="{{ meta.unidade | singular }}">
       </label>
       <p class="simulador-resposta" aria-live="polite">Chego em <strong data-chegada></strong><br><span class="suave" data-folga></span></p>

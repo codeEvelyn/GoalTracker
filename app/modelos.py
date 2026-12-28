@@ -69,6 +69,27 @@ class Habito:
 
 
 @dataclass(frozen=True)
+class Foto:
+    """Foto do vision board."""
+
+    id: int
+    arquivo: str  # nome do arquivo dentro da pasta de fotos
+    legenda: str
+    meta_id: int | None  # a meta que a foto representa, se houver
+    credito: str  # quem fez a foto, se ela veio da web
+    link: str  # página de onde ela veio
+    largura: int | None  # vazio quando o navegador não conseguiu medir
+    altura: int | None
+
+    @property
+    def proporcao(self) -> float:
+        """Largura dividida pela altura, com limites para uma foto muito comprida não dominar o mural."""
+        if not self.largura or not self.altura:
+            return 1
+        return round(min(max(self.largura / self.altura, 0.5), 2.2), 3)
+
+
+@dataclass(frozen=True)
 class Sugestao:
     """Ação proposta pela ajudante. Só entra no plano se a pessoa aceitar."""
 

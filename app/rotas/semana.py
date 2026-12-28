@@ -7,7 +7,7 @@ from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 
 from app import formatos, repositorio, servicos
-from app.web import Conexao, Hoje, Visualizacao, mostrar, voltar_para
+from app.web import Conexao, Hoje, Id, Visualizacao, mostrar, voltar_para
 
 rotas = APIRouter(prefix="/semana")
 
@@ -67,6 +67,6 @@ def salvar_habito(
 
 
 @rotas.post("/habitos/{habito_id}/excluir")
-def excluir_habito(conexao: Conexao, habito_id: int):
+def excluir_habito(conexao: Conexao, habito_id: Id):
     repositorio.excluir_habito(conexao, habito_id)
     return voltar_para("/semana")

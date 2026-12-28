@@ -29,16 +29,27 @@
 
 {#
   Caixa de criar escrevendo. app.js mostra embaixo o que o app entendeu até agora.
-  Usa a aparência e o Enter da caixa da ajudante.
+  Usa a aparência e o Enter da caixa da ajudante. "incompletos" vem depois de enviar
+  só um assunto, como "carreira", e traz jeitos de completar.
 #}
-{% macro caixa_de_criar(texto="") -%}
-<form class="caixa-ajudante" method="post" action="{{ url_for('criar_da_frase') }}" data-entende="{{ url_for('previa_da_frase') }}">
+{% macro caixa_de_criar(texto="", incompletos=[]) -%}
+<form class="caixa-ajudante" method="post" action="{{ url_for('criar_da_frase') }}" data-entende="{{ url_for('previa_da_frase') }}" data-detalhes="{{ url_for('nova_meta') }}">
   <div class="caixa-ajudante-linha">
     {{ icone("lapis") }}
     <textarea name="texto" rows="1" maxlength="1000" required autofocus placeholder="Ler 24 livros, juntar 6 mil até outubro e treinar 3x por semana" aria-label="O que você quer fazer">{{ texto }}</textarea>
     <button class="botao-enviar" type="submit" aria-label="Criar" title="Criar">{{ icone("enviar") }}</button>
   </div>
-  <ul class="entendido" data-entendido aria-live="polite"></ul>
+  <ul class="entendido" data-entendido aria-live="polite">
+    {% for item in incompletos %}
+    <li class="incompleto">
+      “{{ item.texto }}”: {{ item.dica }}
+      <div class="prontas">
+        {% for ideia in item.ideias %}<button type="button" class="pronta" data-ideia="{{ ideia }}" data-no-lugar-de="{{ item.texto }}">{{ ideia }}</button>{% endfor %}
+        <a class="pronta" href="{{ url_for('nova_meta') }}?{{ {'nome': item.nome} | urlencode }}">Definir com detalhes</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
 </form>
 {%- endmacro %}
 
@@ -76,7 +87,7 @@
   <p>“{{ nome }}” continua aqui, porque você já marcou progresso. Para apagar mesmo assim, use Excluir.</p>
   {% endfor %}
   {% if faltou %}
-  <p>Não entendi {% for texto in faltou %}“{{ texto }}”{{ ", " if not loop.last }}{% endfor %}. Tente <a href="{{ url_for('nova_meta') }}">escrever de outro jeito</a> ou <a href="{{ url_for('nova_meta') }}#modelos">escolher um modelo</a>.</p>
+  <p>Falta completar {% for texto in faltou %}<a href="{{ url_for('completar_a_frase') }}?{{ {'texto': texto} | urlencode }}">“{{ texto }}”</a>{{ ", " if not loop.last }}{% endfor %}.</p>
   {% endif %}
 </section>
 {%- endmacro %}

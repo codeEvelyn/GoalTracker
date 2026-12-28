@@ -13,11 +13,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import exemplo
 from app.banco import atualizar_tabelas, conectar
 from app.config import MODO_EXEMPLO
-from app.rotas import ajudante, frase, inicio, metas, radar, semana
+from app.rotas import ajudante, frase, inicio, metas, radar, semana, vision_board
 from app.web import PASTA_APP, templates
 
 
@@ -33,6 +34,9 @@ async def ao_iniciar(app: FastAPI):
 
 
 app = FastAPI(title="Painel 2027", lifespan=ao_iniciar)
+# Sem isto, um site mal-intencionado poderia apontar o endereço dele para este computador
+# e ler as metas pelo navegador. Antes de publicar online, entra aqui o endereço do site.
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 app.mount("/static", StaticFiles(directory=PASTA_APP / "static"), name="static")
 
 app.include_router(inicio.rotas)
@@ -40,6 +44,7 @@ app.include_router(frase.rotas)
 app.include_router(metas.rotas)
 app.include_router(radar.rotas)
 app.include_router(semana.rotas)
+app.include_router(vision_board.rotas)
 app.include_router(ajudante.rotas)
 
 
@@ -89,6 +94,13 @@ def mostrar_erro_de_validacao(request: Request, erro: RequestValidationError):
     return templates.TemplateResponse(
         request, "erro.html", {"mensagem": "Algum valor não foi entendido."}, status_code=422
     )
+
+
+@app.exception_handler(Exception)
+def mostrar_erro_inesperado(request: Request, erro: Exception):
+    """Um bug nosso. Os detalhes continuam aparecendo no terminal."""
+    mensagem = "Algo deu errado por aqui. Suas metas continuam guardadas: volte e tente de novo."
+    return templates.TemplateResponse(request, "erro.html", {"mensagem": mensagem}, status_code=500)
 
 
 def veio_de_outro_site(origem: str | None, host: str | None) -> bool:
