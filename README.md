@@ -1,9 +1,13 @@
 # Painel 2027
 
+**Português** · [English](README.en.md)
+
 App web para cumprir minhas metas de 2027: mostra quanto já avancei, se estou no
 ritmo, o que falta por semana e quais caminhos ainda não tentei.
 
 É também um projeto de estudo, parte do meu caminho para me tornar AI engineer.
+
+![Visão geral: a meta que precisa de foco e a tabela com a situação, o progresso e o ritmo de cada meta](docs/imagens/visao-geral.png)
 
 > Em construção. Todos os números deste repositório são de exemplo.
 
@@ -16,6 +20,9 @@ ritmo, o que falta por semana e quais caminhos ainda não tentei.
   ritmo enquanto você preenche.
 - **Visão geral:** a meta que precisa de foco, os próximos passos e os hábitos de
   hoje. As metas aparecem em tabela, galeria ou quadro.
+- **Vision board:** um mosaico com o que você quer viver em 2027. Dá para buscar fotos
+  na web, enviar as suas ou colar com Ctrl + V, pôr legenda e ligar cada uma a uma meta,
+  para ver na própria foto quanto já avançou. As mais novas aparecem na visão geral.
 - **Página de cada meta:** gráfico de evolução, projeção de chegada, simulador
   "E se…", plano de ação e ideias para testar.
 - **Ajudante:** os assuntos aparecem enquanto você digita, e cada um abre um guia
@@ -24,6 +31,18 @@ ritmo, o que falta por semana e quais caminhos ainda não tentei.
   trocar por uma conversa com IA.
 - **Radar do nicho:** os vídeos mais vistos do YouTube sobre o seu assunto.
 - **Check da semana** e **tema claro e escuro**.
+
+### Escrever em vez de preencher formulário
+
+![A frase "ler 24 livros, juntar 6 mil até outubro e treinar 3x por semana" vira duas metas e um hábito](docs/imagens/criar-escrevendo.png)
+
+### Saber se dá tempo
+
+![Página da meta "Livros lidos", com a projeção de chegada e o gráfico comparado ao plano](docs/imagens/pagina-da-meta.png)
+
+### Pedir ajuda sem depender de IA
+
+![A ajudante responde "estou sem tempo para ler" com um guia e uma análise dos números da meta](docs/imagens/ajudante.png)
 
 ## Por que não usar o Notion?
 
@@ -34,10 +53,11 @@ visão completa está em [docs/visao.md](docs/visao.md).
 
 ## Como rodar
 
-Precisa de Python 3.12 ou mais novo. No Windows, com PowerShell, dentro da pasta
-do projeto:
+Precisa de Python 3.12 ou mais novo. No Windows, com PowerShell:
 
 ```powershell
+git clone https://github.com/codeEvelyn/GoalTracker.git
+cd GoalTracker
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
@@ -49,8 +69,8 @@ inventados e como se hoje fosse 2 de julho de 2027.
 ## Como usar com metas reais
 
 Copie `.env.exemplo` para `.env`, troque para `PAINEL_MODO=real` e reinicie o app.
-Ele abre vazio, pronto para a sua primeira meta. O `.env` e os bancos `.db` estão no
-`.gitignore` e nunca vão para o GitHub.
+Ele abre vazio, pronto para a sua primeira meta. O `.env`, os bancos `.db` e as fotos do
+vision board estão no `.gitignore` e nunca vão para o GitHub.
 
 O app ainda não tem login. Use só no seu computador.
 
@@ -60,12 +80,13 @@ O app funciona inteiro sem eles.
 
 - **Radar do nicho:** precisa de uma `YOUTUBE_API_KEY` no `.env`, com a YouTube Data
   API v3 ativada. É gratuita, com um limite de buscas por dia.
-- **Conversa com IA:** ponha `PAINEL_AJUDANTE=ia` no `.env`. Precisa de acesso à API da
-  Anthropic, que é paga por uso: entre com `ant auth login`
-  ([CLI da Anthropic](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart))
-  ou coloque uma `ANTHROPIC_API_KEY` no `.env`. Nesse modo, vão para a API a sua
-  pergunta, as últimas mensagens da conversa e os dados das metas: números, motivo,
-  nicho, plano e hábitos da semana.
+- **Busca de fotos do vision board:** precisa de uma `PIXABAY_API_KEY` no `.env`. É
+  gratuita e aparece na [documentação do Pixabay](https://pixabay.com/api/docs/) para quem
+  entra na conta. Só a palavra buscada vai para a internet. As fotos escolhidas são
+  baixadas e ficam no seu computador, com o crédito de quem fez.
+- **Conversa com IA:** ponha `PAINEL_AJUDANTE=ia` e uma `ANTHROPIC_API_KEY` no `.env`.
+  A API é paga por uso. Nesse modo, vão para ela a sua pergunta, as últimas mensagens da
+  conversa e os dados das metas: números, motivo, nicho, plano e hábitos da semana.
 
 ## Como testar
 
@@ -73,7 +94,7 @@ O app funciona inteiro sem eles.
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Os testes usam um banco em memória e respostas simuladas da IA e do YouTube. Não
+Os testes usam um banco em memória e respostas simuladas da IA, do YouTube e do Pixabay. Não
 gastam nada nem tocam nos seus dados.
 
 ## Como o código se organiza
@@ -88,6 +109,8 @@ gastam nada nem tocam nos seus dados.
 | `app/interpretar.py` | Transforma uma frase em metas e hábitos |
 | `app/ler_texto.py` | Acha números, prazos e frequências em um texto |
 | `app/criacao.py` | Cria, descreve e desfaz o que veio da frase |
+| `app/fotos.py` | Confere, guarda e apaga as fotos do vision board |
+| `app/fotos_da_web.py` | Busca fotos no Pixabay e baixa a escolhida |
 | `app/busca.py` | Busca por semelhança, escrita do zero |
 | `app/respostas.py` | Guias prontos e escolha da meta |
 | `app/analise.py` | Transforma os números da meta em frases |
@@ -112,8 +135,8 @@ São regras escritas à mão, sem IA:
 4. Acha o modelo parecido pelas palavras de `dados/assuntos.json`, que completa a
    categoria, os primeiros passos e, se faltar o número, um alvo marcado como sugestão.
 
-O que a pessoa escreve vale mais do que o modelo. Quando não entende, o app diz o que
-faltou em vez de inventar.
+O que a pessoa escreve vale mais do que o modelo. Quando só há um assunto, como "carreira"
+ou "moto", o app não inventa: oferece frases prontas e o formulário já com o nome.
 
 A taxa de acerto é medida com frases informais, em
 [tests/frases_de_teste.json](tests/frases_de_teste.json). Uma frase só conta como certa
@@ -122,7 +145,7 @@ se o alvo, a unidade, a categoria, o prazo e a sugestão estiverem todos certos.
 | Grupo | Acertos |
 |---|---|
 | Frases usadas para ajustar as regras | 146 de 146 |
-| **Frases inéditas, medidas uma vez e nunca usadas para corrigir** | **30 de 40** |
+| **Frases inéditas, nunca usadas para corrigir as regras** | **30 de 40** |
 
 O segundo número é o que vale: com uma frase nova, espere que o app acerte cerca de 3 em
 cada 4. Dos 10 erros, 3 são só a categoria trocada, 1 é um pedido que ele diz não ter
